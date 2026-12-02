@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extremal Numbers</title>
+<title>Ramsey Archive</title>
 <style>
 
   :root {
@@ -107,13 +107,28 @@
   .fam .mono { font-size: .8rem; color: var(--muted); }
   .back { font-size: .9rem; }
   .tag { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+  .cform { max-width: 640px; }
+  .cform label { display: block; margin: 14px 0 4px; font-weight: 600; font-size: .92rem; }
+  .cform .opt { font-weight: 400; color: var(--muted); }
+  .cform input[type="text"], .cform select, .cform textarea { width: 100%; font: inherit; font-size: .95rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); }
+  .cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hint { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+  .cerr { color: #b3261e; min-height: 1.3em; margin-top: 12px; font-size: .92rem; }
+  @media (prefers-color-scheme: dark) { .cerr { color: #f2a29b; } }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn { font: inherit; font-size: .95rem; padding: 9px 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .prev { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: .82rem; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 10px; margin: 8px 0 0; }
   .slate { background: var(--panel); border: 1px dashed var(--line); border-radius: 6px; padding: 28px 20px; text-align: center; color: var(--muted); margin: 24px 0; }
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-  <a class="brand" href="#/" id="brand">Extremal Numbers</a>
-  <span class="links"><a href="#/">Families</a><a href="#/sources">Sources</a><a href="#/contribute">Contribute</a></span>
+  <a class="brand" href="#/" id="brand">Ramsey Archive</a>
+  <span class="links"><a href="#/">Browse</a><a href="#/sources">Sources</a><a href="#/contribute">Contribute</a></span>
 </div></div>
 <main class="wrap" id="view"><p class="empty">Loading…</p></main>
 <footer><div class="wrap" id="foot"></div></footer>
@@ -252,12 +267,100 @@
   }
   function viewContribute() {
     document.title = 'Contribute · ' + SITE.title;
-    view.innerHTML = `<header><h1>Contribute</h1></header>
-      <p>Content lives in <code>data/</code>. Each family is one JSON file; shared citations live in <code>data/sources.json</code>.</p>
-      <ol><li>Open an issue with the <em>New bound</em> template, or edit the family file and open a pull request.</li>
-      <li>Add the paper to <code>sources.json</code>, then update the entry and append a <code>history</code> item.</li>
-      <li>CI runs <code>validate.py</code>: source keys exist, lower ≤ upper, history matches the current bound.</li></ol>
-      <p>For computer-assisted claims, link a certificate or verification script.</p>`;
+    const repo = (SITE.repo || '').trim(), mail = (SITE.contactEmail || '').trim();
+    view.innerHTML = `<header><h1>Contribute</h1>
+      <p class="lede">Submit an improved bound, propose a Ramsey number that isn't listed, or flag a correction. A maintainer checks every submission against its source before it appears in the archive.</p></header>
+      <form id="cf" class="card cform" novalidate>
+        <label for="f-type">What are you submitting?</label>
+        <select id="f-type">
+          <option value="update">Update a bound on an existing number</option>
+          <option value="new">Propose a new Ramsey number</option>
+          <option value="correction">Correction or other</option>
+        </select>
+        <label for="f-q">Ramsey number</label>
+        <input id="f-q" type="text" placeholder="R(5,5), or multicolour R(3,3,4)" autocomplete="off">
+        <div class="row2">
+          <div><label for="f-lo">Lower bound</label><input id="f-lo" type="text" placeholder="e.g. 43" autocomplete="off"></div>
+          <div><label for="f-up">Upper bound</label><input id="f-up" type="text" placeholder="e.g. 46" autocomplete="off"></div>
+        </div>
+        <p class="hint">For an exact value, enter it in both boxes. Leave a box empty if you aren't changing that side.</p>
+        <label for="f-src">Source</label>
+        <input id="f-src" type="text" placeholder="arXiv ID, DOI, or URL" autocomplete="off">
+        <label for="f-how">How is it established?</label>
+        <select id="f-how">
+          <option>Proof in the source</option>
+          <option>Computer-assisted (certificate available)</option>
+          <option>Quoted from another paper or survey</option>
+        </select>
+        <label for="f-notes">Certificate link or notes <span class="opt">(optional)</span></label>
+        <textarea id="f-notes" rows="4" placeholder="Where in the paper, what the previous record was, a link to verification code…"></textarea>
+        <label for="f-credit">Name or handle for credit <span class="opt">(optional)</span></label>
+        <input id="f-credit" type="text" autocomplete="off">
+        <div id="cerr" class="cerr" role="alert"></div>
+        <div class="btns">
+          <button type="submit" class="btn primary" ${mail ? '' : 'disabled'}>Send by email</button>
+          <button type="button" class="btn" id="f-copy">Copy as text</button>
+          ${repo ? '<button type="button" class="btn" id="f-gh">Open as GitHub issue</button>' : ''}
+        </div>
+        ${mail ? `<p class="hint">“Send by email” opens your email app with the message filled in. If nothing opens (for example if you use webmail), choose “Copy as text” and send it to <strong>${esc(mail)}</strong>.</p>`
+               : '<p class="hint">Email isn’t connected yet: the maintainer needs to set <code>contactEmail</code> in <code>site.json</code>. You can still copy the text and send it to a maintainer.</p>'}
+        <details><summary>Preview of what will be sent</summary><pre id="f-prev" class="prev"></pre></details>
+      </form>
+      <h2>What happens next</h2>
+      <ol>
+        <li>A maintainer reads the source, confirms the claim, and checks that it beats the current record.</li>
+        <li>If it holds up, they add it to the archive and cite your source. Results that rest on a computer search get their certificate linked.</li>
+        <li>If something is unclear they may email you back, so use an address you check.</li>
+      </ol>
+      <p class="hint">This site stores nothing itself: the form only builds the message in your browser.</p>`;
+    const val = id => $('#f-' + id).value.trim();
+    const TYPES = { update: 'update', new: 'new number', correction: 'correction' };
+    const gather = () => ({ type: val('type'), q: val('q'), lo: val('lo'), up: val('up'), src: val('src'), how: $('#f-how').value, notes: val('notes'), credit: val('credit') });
+    const build = d => {
+      const label = { update: 'Update a bound', new: 'Propose a new Ramsey number', correction: 'Correction or other' }[d.type];
+      const L = [`Type: ${label}`, `Ramsey number: ${d.q || '(not given)'}`];
+      if (d.lo) L.push(`Lower bound: ${d.lo}`);
+      if (d.up) L.push(`Upper bound: ${d.up}`);
+      L.push(`Source: ${d.src || '(not given)'}`, `How established: ${d.how}`);
+      if (d.credit) L.push(`Credit: ${d.credit}`);
+      if (d.notes) L.push('', 'Notes / certificate:', d.notes);
+      return { title: `[${TYPES[d.type]}] ${d.q || 'Ramsey number'}`, body: L.join('\n') };
+    };
+    const check = d => {
+      if (!d.q) return 'Please say which Ramsey number this is about.';
+      if (!d.src) return 'A source is required: an arXiv ID, DOI, or URL.';
+      if (d.type !== 'correction' && !d.lo && !d.up) return 'Enter a lower bound, an upper bound, or both.';
+      if (d.type === 'correction' && !d.notes) return 'Please describe the correction in the notes box.';
+      return '';
+    };
+    const form = $('#cf'), err = $('#cerr'), prev = $('#f-prev');
+    const refresh = () => { const m = build(gather()); prev.textContent = 'Subject: ' + m.title + '\n\n' + m.body; };
+    form.addEventListener('input', () => { err.textContent = ''; refresh(); });
+    form.addEventListener('change', refresh);
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const d = gather(), msg = check(d);
+      if (msg) { err.textContent = msg; return; }
+      if (!mail) return;
+      const m = build(d);
+      window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(m.title) + '&body=' + encodeURIComponent(m.body);
+    });
+    const gh = $('#f-gh');
+    if (gh) gh.addEventListener('click', () => {
+      const d = gather(), msg = check(d);
+      if (msg) { err.textContent = msg; return; }
+      const m = build(d);
+      window.open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(m.title)}&body=${encodeURIComponent(m.body)}&labels=data`, '_blank', 'noopener');
+    });
+    $('#f-copy').addEventListener('click', () => {
+      const d = gather(), msg = check(d);
+      if (msg) { err.textContent = msg; return; }
+      const m = build(d), text = m.title + '\n\n' + m.body;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+        () => { err.textContent = ''; $('#f-copy').textContent = 'Copied'; setTimeout(() => { $('#f-copy').textContent = 'Copy as text'; }, 1500); },
+        () => { prev.parentElement.open = true; err.textContent = 'Couldn’t reach the clipboard. Copy the text from the preview below.'; });
+    });
+    refresh();
   }
 
   /* ---------- router ---------- */
