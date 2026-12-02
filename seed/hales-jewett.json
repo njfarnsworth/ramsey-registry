@@ -1,0 +1,617 @@
+{
+  "id": "hales-jewett",
+  "title": "Hales–Jewett numbers",
+  "description": "HJ(t,r) is the least n such that every r-colouring of the grid [t]^n contains a monochromatic combinatorial line.",
+  "params": [
+    "t",
+    "r"
+  ],
+  "grid": {
+    "rowParam": "t",
+    "rows": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "colParam": "r",
+    "cols": [
+      2,
+      3,
+      4
+    ]
+  },
+  "entries": [
+    {
+      "id": "HJ(2,r)",
+      "status": "exact",
+      "formula": "r",
+      "lower": {
+        "value": "r",
+        "by": "Elementary (sum-type colouring of [2]^(r-1))",
+        "year": 1963,
+        "src": "hj63",
+        "level": "proved",
+        "method": "Colour a point of [2]^(r-1) by its number of 1s."
+      },
+      "upper": {
+        "value": "r",
+        "by": "Pigeonhole on r+1 chain words",
+        "year": 1963,
+        "src": "hj63",
+        "level": "proved",
+        "method": "Words 1^k 2^(r-k) for k=0..r; two share a colour and form a line."
+      },
+      "history": [],
+      "notes": "Holds for every r >= 1. Also true for the interval variant.",
+      "params": {
+        "t": 2
+      }
+    },
+    {
+      "id": "HJ(3,2)",
+      "status": "exact",
+      "lower": {
+        "value": "4",
+        "num": 4,
+        "by": "Explicit line-free 2-colouring of [3]^3",
+        "year": 2014,
+        "src": "ht",
+        "level": "published",
+        "method": "Mouhib's census: exactly 1644 of the 2^27 two-colourings of [3]^3 are line-free."
+      },
+      "upper": {
+        "value": "4",
+        "num": 4,
+        "by": "Hindman & Tressler",
+        "year": 2014,
+        "src": "ht",
+        "level": "published",
+        "method": "Combinatorial argument with computer-assisted verification."
+      },
+      "history": [],
+      "notes": "The only known nontrivial exact value. Think of it as: 4-dimensional 3×3×3×3 tic-tac-toe cannot end in a draw, but 3-dimensional can.",
+      "params": {
+        "t": 3,
+        "r": 2
+      }
+    },
+    {
+      "id": "HJ(3,3)",
+      "status": "bounds",
+      "lower": {
+        "value": "22",
+        "num": 22,
+        "by": "Mouhib–Halbeisen",
+        "year": 2026,
+        "src": "mouhib",
+        "level": "preprint",
+        "method": "Symmetric (one-weight) colouring: weight (0,1,29) with an explicit palette; 253 cells decide all 4,387,586,157,901 lines of [3]^21."
+      },
+      "upper": {
+        "value": "3^36 + 732",
+        "log10": 17.18,
+        "by": "Conlon (as reported)",
+        "year": null,
+        "src": "survey",
+        "level": "secondhand",
+        "method": "Quoted in arXiv:2607.18111 as ≈ 10^17.2. Primary source to be confirmed."
+      },
+      "history": [
+        {
+          "side": "lower",
+          "value": "13",
+          "by": "van der Waerden shadow from W(3,3)=27",
+          "year": 1970,
+          "src": "chvatal"
+        },
+        {
+          "side": "lower",
+          "value": "14",
+          "by": "Farnsworth (SAT + vdW constructions)",
+          "year": 2025,
+          "src": "farns"
+        },
+        {
+          "side": "lower",
+          "value": "22",
+          "by": "Mouhib–Halbeisen (symmetric colourings)",
+          "year": 2026,
+          "src": "mouhib"
+        }
+      ],
+      "notes": "Intermediate certificates in the same paper: 15 (49-cell periodic palette) and 16 (Gallai closed form with S={0,2,5}). Frontier: decide the symmetric instance at n=22 (276 cells, 2024 corner triples). SAT solvers settle n=21 in seconds and stall at n=22.",
+      "params": {
+        "t": 3,
+        "r": 3
+      }
+    },
+    {
+      "id": "HJ(3,4)",
+      "status": "bounds",
+      "lower": {
+        "value": "38",
+        "num": 38,
+        "by": "van der Waerden shadow from W(3,4)=76",
+        "year": null,
+        "src": "mouhib",
+        "level": "preprint",
+        "method": "ceil((W(3,4)-1)/2) = ceil(75/2) = 38. A Gallai-number route gives only 31."
+      },
+      "upper": null,
+      "history": [],
+      "notes": "No improvement over the van der Waerden shadow is recorded here. Finite by Hales–Jewett/Shelah; no explicit numeric upper bound has been entered yet.",
+      "params": {
+        "t": 3,
+        "r": 4
+      }
+    },
+    {
+      "id": "HJ(4,2)",
+      "status": "bounds",
+      "lower": {
+        "value": "14",
+        "num": 14,
+        "by": "Mouhib–Halbeisen",
+        "year": 2026,
+        "src": "mouhib",
+        "level": "preprint",
+        "method": "Weight (0,2,3,5) with a 26-periodic palette; line-free on [4]^13. At n=14 it leaves exactly three monochromatic corner quadruples."
+      },
+      "upper": {
+        "value": "10^11",
+        "num": 100000000000,
+        "by": "Lavrov",
+        "year": 2015,
+        "src": "lavrov",
+        "level": "preprint",
+        "method": "Shows every 2-colouring of [4]^n has a monochromatic line for n >= 10^11. Before this, Shelah's recursion gave a tower between 2↑↑7 and 2↑↑8."
+      },
+      "history": [
+        {
+          "side": "lower",
+          "value": "12",
+          "by": "van der Waerden shadow from W(4,2)=35",
+          "year": 1970,
+          "src": "chvatal"
+        },
+        {
+          "side": "lower",
+          "value": "14",
+          "by": "Mouhib–Halbeisen (symmetric colourings)",
+          "year": 2026,
+          "src": "mouhib"
+        },
+        {
+          "side": "upper",
+          "value": "10^11",
+          "by": "Lavrov",
+          "year": 2015,
+          "src": "lavrov"
+        }
+      ],
+      "notes": "Frontier: if the symmetric instance at n=14 (680 cells, 2380 quadruples) is unsatisfiable, then HJ_sym(4,2)=14, making HJ(4,2)=14 a candidate exact value if symmetric colourings turn out to be extremal.",
+      "params": {
+        "t": 4,
+        "r": 2
+      }
+    },
+    {
+      "id": "HJ(4,3)",
+      "status": "bounds",
+      "lower": {
+        "value": "98",
+        "num": 98,
+        "by": "van der Waerden shadow from W(4,3)=293",
+        "year": null,
+        "src": "mouhib",
+        "level": "preprint",
+        "method": "ceil(292/3) = 98."
+      },
+      "upper": null,
+      "history": [],
+      "notes": "",
+      "params": {
+        "t": 4,
+        "r": 3
+      }
+    },
+    {
+      "id": "HJ(5,2)",
+      "status": "bounds",
+      "lower": {
+        "value": "45",
+        "num": 45,
+        "by": "van der Waerden shadow from W(5,2)=178",
+        "year": null,
+        "src": "mouhib",
+        "level": "preprint",
+        "method": "ceil(177/4) = 45."
+      },
+      "upper": null,
+      "history": [],
+      "notes": "",
+      "params": {
+        "t": 5,
+        "r": 2
+      }
+    },
+    {
+      "id": "HJ(6,2)",
+      "status": "bounds",
+      "lower": {
+        "value": "227",
+        "num": 227,
+        "by": "van der Waerden shadow from W(6,2)=1132",
+        "year": null,
+        "src": "mouhib",
+        "level": "preprint",
+        "method": "ceil(1131/5) = 227."
+      },
+      "upper": null,
+      "history": [],
+      "notes": "",
+      "params": {
+        "t": 6,
+        "r": 2
+      }
+    }
+  ],
+  "general": [
+    {
+      "id": "vdW shadow",
+      "statement": "HJ(t,r) >= ceil((W(t,r) - 1) / (t - 1))",
+      "by": "Classical; letter sums map lines to arithmetic progressions",
+      "src": "mouhib",
+      "level": "proved",
+      "notes": "Tight at every exactly known value until Farnsworth's HJ(3,3) >= 14."
+    },
+    {
+      "id": "Gallai bound",
+      "statement": "HJ(t,r) >= max over |S|=t of ceil((G_r(S) - 1) / D_S)",
+      "by": "Mouhib–Halbeisen",
+      "year": 2026,
+      "src": "mouhib",
+      "level": "preprint",
+      "notes": "G_r(S) is the Gallai homothety number and D_S the diameter of S. Gives HJ(3,3) >= 16 from a single one-line certificate."
+    },
+    {
+      "id": "Exponential lower bound",
+      "statement": "HJ(t,2) = Ω(2^t / t)",
+      "by": "Kozik–Shabanov W(k,r) > c r^(k-1), via the vdW shadow",
+      "src": "mouhib",
+      "level": "preprint",
+      "notes": "Stronger at prime arguments via Berlekamp / Blankenship–Cummings–Taranchuk."
+    },
+    {
+      "id": "Shelah upper bound",
+      "statement": "HJ(t,r) is bounded by a primitive recursive function of t and r",
+      "by": "Shelah",
+      "year": 1988,
+      "src": "shelah88",
+      "level": "published",
+      "notes": "Replaced the Ackermannian bounds from the original proof."
+    },
+    {
+      "id": "Conlon bound for t=3",
+      "statement": "HJ(3,r) <= 2^(2^(c r)) for an absolute constant c",
+      "by": "Conlon",
+      "src": "conlon",
+      "level": "secondhand",
+      "notes": "Primary reference to be added."
+    },
+    {
+      "id": "Shelah 2026 announcement",
+      "statement": "General upper bounds improved to a tower of exponentials (announced)",
+      "by": "Shelah",
+      "year": 2026,
+      "src": "shelah26",
+      "level": "secondhand",
+      "notes": "Only seen as a mention in another paper. Do not rely on this until the source is located."
+    }
+  ],
+  "tables": [
+    {
+      "title": "Density Hales–Jewett and Moser numbers",
+      "desc": "c(n,k) is the size of the largest subset of [k]^n with no combinatorial line. c'(n,3) is the Moser number: largest subset of [3]^n with no geometric line. For k=2 the value is the binomial coefficient C(n, floor(n/2)) (Sperner). Source: [[polymath]].",
+      "columns": [
+        "n",
+        "c(n,3)",
+        "Moser c'(n,3)"
+      ],
+      "rows": [
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "2"
+        ],
+        [
+          "2",
+          "6",
+          "6"
+        ],
+        [
+          "3",
+          "18",
+          "16"
+        ],
+        [
+          "4",
+          "52",
+          "43"
+        ],
+        [
+          "5",
+          "150",
+          "124"
+        ],
+        [
+          "6",
+          "450",
+          "353"
+        ]
+      ]
+    },
+    {
+      "title": "Van der Waerden numbers W(t,r)",
+      "desc": "The classical lower-bound route: HJ(t,r) >= ceil((W(t,r) - 1)/(t - 1)).",
+      "columns": [
+        "t",
+        "r",
+        "W(t,r)",
+        "HJ shadow",
+        "Source"
+      ],
+      "rows": [
+        [
+          "2",
+          "any",
+          "r + 1",
+          "r",
+          "[[mouhib]]"
+        ],
+        [
+          "3",
+          "2",
+          "9",
+          "4",
+          "[[mouhib]]"
+        ],
+        [
+          "3",
+          "3",
+          "27",
+          "13",
+          "[[chvatal]]"
+        ],
+        [
+          "3",
+          "4",
+          "76",
+          "38",
+          "[[mouhib]]"
+        ],
+        [
+          "4",
+          "2",
+          "35",
+          "12",
+          "[[chvatal]]"
+        ],
+        [
+          "4",
+          "3",
+          "293",
+          "98",
+          "[[mouhib]]"
+        ],
+        [
+          "5",
+          "2",
+          "178",
+          "45",
+          "[[mouhib]]"
+        ],
+        [
+          "6",
+          "2",
+          "1132",
+          "227",
+          "[[mouhib]]"
+        ]
+      ]
+    },
+    {
+      "title": "Gallai homothety numbers G_r(S)",
+      "desc": "Least N such that every r-colouring of N consecutive integers has a monochromatic homothet b + kS. Exact values from SAT; avoidance colourings verified by enumeration.",
+      "columns": [
+        "S",
+        "r",
+        "G_r(S)",
+        "Exact?",
+        "Source"
+      ],
+      "rows": [
+        [
+          "{0,1,3}",
+          "3",
+          "42",
+          "exact",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,1,4}",
+          "3",
+          "57",
+          "exact",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,1,5}",
+          "3",
+          "70",
+          "exact",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,2,5}",
+          "3",
+          "77",
+          "exact",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,1,6}",
+          "3",
+          ">= 82",
+          "open",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,1,7}",
+          "3",
+          ">= 87",
+          "open",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,2,7}",
+          "3",
+          ">= 87",
+          "open",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,1,3}",
+          "4",
+          ">= 94",
+          "open",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,2,3,5}",
+          "2",
+          "67",
+          "exact",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,1,5,6}",
+          "2",
+          "80",
+          "exact",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,1,6,7}",
+          "2",
+          "79",
+          "exact",
+          "[[mouhib]]"
+        ],
+        [
+          "{0,3,4,7}",
+          "2",
+          "79",
+          "exact",
+          "[[mouhib]]"
+        ]
+      ]
+    },
+    {
+      "title": "Bracket ceilings κ_sum(t,r)",
+      "desc": "Largest K such that some letter-sum colouring avoids monochromatic lines with at most K active coordinates in every dimension. Always at most HJ(t,r) - 1.",
+      "columns": [
+        "t",
+        "r",
+        "κ_sum",
+        "Source"
+      ],
+      "rows": [
+        [
+          "2",
+          "any",
+          "r - 1",
+          "[[mouhib]]"
+        ],
+        [
+          "3",
+          "2",
+          "3",
+          "[[mouhib]]"
+        ],
+        [
+          "3",
+          "3",
+          "11",
+          "[[mouhib]]"
+        ],
+        [
+          "4",
+          "2",
+          "10",
+          "[[mouhib]]"
+        ],
+        [
+          "4",
+          "3",
+          "96",
+          "[[mouhib]]"
+        ],
+        [
+          "5",
+          "2",
+          ">= 36",
+          "[[mouhib]]"
+        ],
+        [
+          "6",
+          "2",
+          ">= 138",
+          "[[mouhib]]"
+        ]
+      ]
+    },
+    {
+      "title": "Other variants and facts",
+      "desc": "Smaller results that people tend to ask about. Off-diagonal and geometric-line variants are not yet entered: contributions welcome.",
+      "columns": [
+        "Quantity",
+        "Value",
+        "Source"
+      ],
+      "rows": [
+        [
+          "Interval HJ number HJ^(1)(3) (lines whose active set is one interval)",
+          "5, whereas HJ(3) = 4",
+          "[[mouhib]]"
+        ],
+        [
+          "Anti-Hales–Jewett number ah(3,4)",
+          "in [25, 27]",
+          "[[mouhib]]"
+        ],
+        [
+          "Line-free 2-colourings of [3]^3",
+          "1644 of 2^27 (36 symmetric)",
+          "[[mouhib]]"
+        ],
+        [
+          "Bracket result HJ^[12](3,3) and HJ^[12](4,2)",
+          "both infinite",
+          "[[mouhib]]"
+        ],
+        [
+          "Off-diagonal HJ(k,l;2)",
+          "see thesis; not yet entered",
+          "[[farns]]"
+        ]
+      ]
+    }
+  ]
+}

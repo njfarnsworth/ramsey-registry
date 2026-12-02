@@ -1,0 +1,73 @@
+{
+  "hj63": {
+    "short": "Hales–Jewett 1963",
+    "cite": "A. W. Hales and R. I. Jewett, Regularity and positional games, Trans. Amer. Math. Soc. 106 (1963), 222–229."
+  },
+  "ht": {
+    "short": "Hindman–Tressler",
+    "cite": "N. Hindman and E. Tressler, The first nontrivial Hales–Jewett number is four, Ars Combinatoria (c. 2014). Year to be double-checked."
+  },
+  "shelah88": {
+    "short": "Shelah 1988",
+    "cite": "S. Shelah, Primitive recursive bounds for van der Waerden numbers, J. Amer. Math. Soc. 1 (1988), 683–697."
+  },
+  "lavrov": {
+    "short": "Lavrov 2015",
+    "cite": "M. Lavrov, An upper bound for the Hales–Jewett number HJ(4,2), arXiv:1504.02753.",
+    "url": "https://arxiv.org/abs/1504.02753"
+  },
+  "chvatal": {
+    "short": "Chvátal 1970",
+    "cite": "V. Chvátal, Some unknown van der Waerden numbers (1970): W(3,3)=27 and W(4,2)=35."
+  },
+  "farns": {
+    "short": "Farnsworth 2025",
+    "cite": "N. Farnsworth, A Computational Approach to Improving Bounds on the Hales–Jewett Numbers (thesis, Dec 2025; abstract at Rutgers Experimental Mathematics, Mar 2026). First result to beat the van der Waerden shadow: HJ(3,3) >= 14.",
+    "url": "https://njfarnsworth.github.io/Farnsworth%20Math%20Thesis.pdf"
+  },
+  "mouhib": {
+    "short": "Mouhib–Halbeisen 2026",
+    "cite": "Y. Mouhib (arXiv listing also names L. Halbeisen), Lower Bounds for the Hales–Jewett Numbers via Symmetric and One-Weight Colorings, arXiv:2606.22155. Proves HJ(3,3) >= 22 and HJ(4,2) >= 14; certificates at github.com/ysmouhib/hj-certificates.",
+    "url": "https://arxiv.org/abs/2606.22155"
+  },
+  "survey": {
+    "short": "On HJ and Related Numbers",
+    "cite": "On Hales–Jewett and Related Numbers, arXiv:2607.18111 (survey-style paper; attributes HJ(3,3) <= 3^36+732 to Conlon and HJ(4,2) <= 10^11 to Lavrov).",
+    "url": "https://arxiv.org/abs/2607.18111"
+  },
+  "morelb": {
+    "short": "More lower bounds (2026)",
+    "cite": "More lower bounds for Hales–Jewett and van der Waerden numbers, arXiv:2611.22205. Reproduces HJ(3,3) >= 22 and HJ(4,2) >= 14; does not claim them as new.",
+    "url": "https://arxiv.org/abs/2611.22205"
+  },
+  "polymath": {
+    "short": "Polymath 2010",
+    "cite": "D.H.J. Polymath, Density Hales–Jewett and Moser numbers, arXiv:1002.0374.",
+    "url": "https://arxiv.org/abs/1002.0374"
+  },
+  "polymath-dhj": {
+    "short": "Polymath DHJ proof",
+    "cite": "D.H.J. Polymath, A new proof of the density Hales–Jewett theorem, arXiv:0910.3926.",
+    "url": "https://arxiv.org/abs/0910.3926"
+  },
+  "conlon": {
+    "short": "Conlon (as cited)",
+    "cite": "D. Conlon, upper bound HJ(3,r) <= 2^(2^(cr)) for an absolute constant c; cited in arXiv:2606.22155. Primary reference not yet checked."
+  },
+  "lavrov-shelah": {
+    "short": "Shelah recursion (via Lavrov)",
+    "cite": "Lavrov (arXiv:1504.02753) notes Shelah's recursion gives HJ(4,2) between 2↑↑7 and 2↑↑8 when started from HJ(3,2)=4."
+  },
+  "shelah26": {
+    "short": "Shelah 2026 (announced)",
+    "cite": "Mentioned in arXiv:2606.22155 as an announced improvement of the general upper bounds to a tower of exponentials. Not yet verified by the maintainers."
+  },
+  "interval": {
+    "short": "Interval variants",
+    "cite": "Conlon–Kamčev; Leader–Räty; Kamčev–Spiegel (interval Hales–Jewett numbers), as cited in arXiv:2606.22155."
+  },
+  "gallai": {
+    "short": "Brown–Landman–Mishna; Kim–Rho",
+    "cite": "Two-colour Gallai numbers of 3-point sets: Brown–Landman–Mishna and Kim–Rho, as cited in arXiv:2606.22155."
+  }
+}

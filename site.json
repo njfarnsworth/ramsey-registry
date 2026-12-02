@@ -1,0 +1,11 @@
+{
+  "title": "Extremal Numbers",
+  "tagline": "Best known values, bounds and record histories for quantities in extremal combinatorics.",
+  "footer": "Community-maintained. Follow the source links: preprints may change after this site was last edited.",
+  "levels": {
+    "proved": "Established result (theorem / classical computation).",
+    "published": "Appeared in a peer-reviewed venue or standard reference.",
+    "preprint": "arXiv preprint or thesis; not yet peer-reviewed as far as we know.",
+    "secondhand": "Reported in a survey or another paper; primary source not yet checked by a maintainer."
+  }
+}
