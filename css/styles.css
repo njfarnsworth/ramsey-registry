@@ -538,3 +538,50 @@ ol.refs li { margin: 8px 0; }
   color: var(--muted);
   margin: 24px 0;
 }
+
+/* ---------- Refined typography ---------- */
+
+h1 {
+  font-weight: 400;
+}
+
+h2 {
+  font-weight: 400;
+}
+
+h3, h4 {
+  font-weight: 500;
+}
+
+.brand {
+  font-weight: 500;
+}
+
+.cell .big {
+  font-weight: 400;
+}
+
+.bound-row .v {
+  font-weight: 400;
+}
+
+.tl-year,
+.tl-item .mono {
+  font-weight: 400;
+}
+
+th {
+  font-weight: 400;
+}
+
+.cform label {
+  font-weight: 400;
+}
+
+.btn.primary {
+  font-weight: 400;
+}
+
+strong, b {
+  font-weight: 500;
+}
