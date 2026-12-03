@@ -1,6 +1,6 @@
 {
   "title": "Ramsey Registry",
-  "tagline": "Best known values, bounds and record histories for Ramsey numbers.",
+  "tagline": "Best known values, bounds and record histories for parameters arising in extremal combinatorics.",
   "footer": "",
   "contactEmail": "nayda.farnsworth@rutgers.edu",
   "repo": "njfarnsworth/ramsey-registry",
