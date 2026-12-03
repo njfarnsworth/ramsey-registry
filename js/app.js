@@ -1,0 +1,992 @@
+(function () {
+
+  const $ = (s, el = document) => el.querySelector(s);
+
+  const esc = s =>
+    String(s == null ? '' : s).replace(
+      /[&<>"']/g,
+      c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c])
+    );
+
+  const fmt = s => esc(s);
+
+  const mathId = s => fmt('$' + s + '$');
+
+  let SITE = {};
+  let SRC = {};
+  let FAMS = [];
+
+  const view = $('#view');
+
+  let mathQueue = Promise.resolve();
+
+  function typeset(el) {
+    mathQueue = mathQueue.catch(() => {}).then(async () => {
+      if (window.MathJax?.startup?.promise) {
+        await MathJax.startup.promise;
+      }
+
+      if (el.isConnected && window.MathJax?.typesetPromise) {
+        await MathJax.typesetPromise([el]);
+      }
+    }).catch(console.error);
+  }
+
+  function clearMath(el) {
+    if (window.MathJax?.typesetClear) {
+      MathJax.typesetClear([el]);
+    }
+  }
+
+  const j = u =>
+    fetch(u).then(r => {
+      if (!r.ok) {
+        throw new Error(u + ' (' + r.status + ')');
+      }
+      return r.json();
+    });
+
+  const srcLink = k => {
+    const s = SRC[k];
+
+    if (!s) {
+      return '<span class="empty">unknown source</span>';
+    }
+
+    const l = esc(s.short);
+
+    return `<span class="src" title="${esc(s.cite)}">
+      ${s.url
+        ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${l}</a>`
+        : l}
+    </span>`;
+  };
+
+  const withSrc = s =>
+    fmt(s).replace(
+      /\[\[([\w-]+)\]\]/g,
+      (_, k) => srcLink(k)
+    );
+
+  const lv = x =>
+    x
+      ? `<span class="pill lv"
+          title="${esc((SITE.levels || {})[x] || '')}">
+          ${esc(x)}
+        </span>`
+      : '';
+
+  /* ---------- shared renderers ---------- */
+
+  function boundRow(label, b) {
+    if (!b) {
+      return `<div class="bound-row">
+        <div class="k">${label}</div>
+        <div class="v empty"
+             style="font-weight:400;font-size:.95rem">
+          none recorded
+        </div>
+      </div>`;
+    }
+
+    return `<div class="bound-row">
+      <div class="k">${label}</div>
+
+      <div>
+        <div class="v">${fmt(b.value)}</div>
+
+        <div class="meta">
+          ${b.by ? fmt(b.by) : ''}
+          ${b.year ? ' (' + b.year + ')' : ''}
+          ${b.by || b.year ? ' · ' : ''}
+          ${srcLink(b.src)}
+          ${lv(b.level)}
+        </div>
+
+        ${b.method
+          ? `<div class="meta">${fmt(b.method)}</div>`
+          : ''}
+      </div>
+    </div>`;
+  }
+
+  function entryCard(e, anchor, famTitle) {
+    const hist = (e.history || [])
+      .slice()
+      .sort((a, b) => (b.year || 0) - (a.year || 0));
+
+    const rows = e.status === 'exact'
+      ? boundRow('Value', e.lower) +
+        (e.upper && e.lower &&
+         e.upper.value !== e.lower.value
+          ? boundRow('Upper', e.upper)
+          : '')
+      : boundRow('Lower', e.lower) +
+        boundRow('Upper', e.upper);
+
+    return `<article class="card" id="${anchor}">
+      <header>
+        <h3>${mathId(e.id)}</h3>
+
+        <span class="pill ${
+          e.status === 'exact' ? 'exact' : 'bounds'
+        }">
+          ${e.status === 'exact' ? 'exact' : 'bounds'}
+        </span>
+
+        ${famTitle
+          ? `<span class="tag">${esc(famTitle)}</span>`
+          : ''}
+      </header>
+
+      ${rows}
+
+      ${hist.length
+        ? `<details>
+            <summary>History of records</summary>
+            <ul class="hist">
+              ${hist.map(h => `
+                <li>
+                  <span class="mono">
+                    ${h.side === 'lower' ? '≥' : '≤'}
+                    ${fmt(h.value)}
+                  </span>
+                  — ${fmt(h.by)}
+                  ${h.year ? ' (' + h.year + ')' : ''},
+                  ${srcLink(h.src)}
+                </li>
+              `).join('')}
+            </ul>
+          </details>`
+        : ''}
+
+      ${e.notes
+        ? `<p class="note">${fmt(e.notes)}</p>`
+        : ''}
+    </article>`;
+  }
+
+  function generalCard(g, famTitle) {
+    return `<article class="card">
+      <header>
+        <h3>${fmt(g.id)}</h3>
+        ${lv(g.level)}
+
+        ${famTitle
+          ? `<span class="tag">${esc(famTitle)}</span>`
+          : ''}
+      </header>
+
+      <div class="mono" style="font-weight:600">
+        ${fmt(g.statement)}
+      </div>
+
+      <div class="meta">
+        ${fmt(g.by)}
+        ${g.year ? ' (' + g.year + ')' : ''}
+        · ${srcLink(g.src)}
+      </div>
+
+      ${g.notes
+        ? `<p class="note">${fmt(g.notes)}</p>`
+        : ''}
+    </article>`;
+  }
+
+  function tableHtml(t) {
+    return `
+      <h3 style="margin-top:24px">${fmt(t.title)}</h3>
+
+      ${t.desc
+        ? `<p class="meta">${fmt(t.desc)}</p>`
+        : ''}
+
+      <div class="tablewrap">
+        <table>
+          <tr>
+            ${t.columns.map(c =>
+              `<th>${fmt(c)}</th>`
+            ).join('')}
+          </tr>
+
+          ${t.rows.map(r =>
+            `<tr>
+              ${r.map(c =>
+                `<td>${withSrc(c)}</td>`
+              ).join('')}
+            </tr>`
+          ).join('')}
+        </table>
+      </div>`;
+  }
+
+  /* ---------- home ---------- */
+
+  function viewHome() {
+    document.title = SITE.title;
+
+    view.innerHTML = `
+      <header>
+        <h1>${esc(SITE.title)}</h1>
+        <p class="lede">${fmt(SITE.tagline || '')}</p>
+      </header>
+
+      <div class="tools">
+        <input type="search"
+               id="gq"
+               placeholder="Search every family…"
+               aria-label="Search">
+      </div>
+
+      <div id="gres"></div>`;
+
+    const run = () => {
+      const q = $('#gq').value.trim().toLowerCase();
+      const out = $('#gres');
+
+      clearMath(out);
+
+      if (!FAMS.length) {
+        out.innerHTML = `
+          <div class="slate">
+            <strong>No families yet.</strong><br>
+            Add a family file under <code>data/</code>
+            and list it in <code>data/index.json</code>.
+          </div>`;
+        return;
+      }
+
+      if (!q) {
+        out.innerHTML =
+          '<div class="home-grid">' +
+          FAMS.map(f => {
+            const n = (f.entries || []).length;
+
+            const ex = (f.entries || []).filter(
+              e => e.status === 'exact'
+            ).length;
+
+            return `
+              <a class="fam" href="#/f/${esc(f.id)}">
+                <h3>${esc(f.title)}</h3>
+                <p>${fmt(f.description || '')}</p>
+                <span class="mono">
+                  ${n} entries · ${ex} exact
+                </span>
+              </a>`;
+          }).join('') +
+          '</div>';
+
+        typeset(out);
+        return;
+      }
+
+      const hits = [];
+
+      FAMS.forEach(f => {
+        (f.entries || []).forEach(e => {
+          if (matchesEntry(f, e, q)) {
+            hits.push(
+              entryCard(e, 'h-e' + hits.length, f.title)
+            );
+          }
+        });
+
+        (f.general || []).forEach(g => {
+          if (JSON.stringify(g).toLowerCase().includes(q)) {
+            hits.push(generalCard(g, f.title));
+          }
+        });
+      });
+
+      out.innerHTML = hits.length
+        ? hits.join('')
+        : '<p class="empty">No matches.</p>';
+
+      typeset(out);
+    };
+
+    $('#gq').addEventListener('input', run);
+
+    run();
+  }
+
+  /* ---------- symmetry and search ---------- */
+
+  function isSymmetric(f) {
+    return f.grid?.symmetric === true ||
+           f.id === 'classical';
+  }
+
+  function matchesEntry(f, e, q) {
+    if (!q) return true;
+
+    if (JSON.stringify(e).toLowerCase().includes(q)) {
+      return true;
+    }
+
+    if (isSymmetric(f) && e.params && f.grid) {
+      const g = f.grid;
+
+      const a = e.params[g.rowParam];
+      const b = e.params[g.colParam];
+
+      const match = String(e.id).match(
+        /^([^()]+)\([^()]+\)$/
+      );
+
+      if (match && a != null && b != null) {
+        const reversed =
+          `${match[1]}(${b},${a})`.toLowerCase();
+
+        return reversed.includes(q.replace(/\s+/g, ''));
+      }
+    }
+
+    return false;
+  }
+
+  /* ---------- family grid ---------- */
+
+  function renderGrid(f) {
+    const g = f.grid;
+
+    if (!g) return '';
+
+    const symmetric = isSymmetric(f);
+
+    let h = `
+      <div class="grid"
+           style="grid-template-columns:
+             72px repeat(${g.cols.length}, minmax(110px, 1fr))">
+        <div></div>`;
+
+    h += g.cols.map(c =>
+      `<div class="hd">
+        ${mathId(g.colParam + ' = ' + c)}
+      </div>`
+    ).join('');
+
+    g.rows.forEach(r => {
+
+      h += `<div class="hd">
+        ${mathId(g.rowParam + ' = ' + r)}
+      </div>`;
+
+      g.cols.forEach(c => {
+
+        const row = symmetric ? Math.max(r, c) : r;
+        const col = symmetric ? Math.min(r, c) : c;
+
+        const entries = f.entries || [];
+
+        let i = entries.findIndex(e =>
+          e.params &&
+          String(e.params[g.rowParam]) === String(row) &&
+          String(e.params[g.colParam]) === String(col)
+        );
+
+        if (i < 0 && symmetric) {
+          i = entries.findIndex(e =>
+            e.params &&
+            String(e.params[g.rowParam]) === String(col) &&
+            String(e.params[g.colParam]) === String(row)
+          );
+        }
+
+        if (i < 0) {
+          h += `<div class="cell">
+            <span class="big">?</span>
+          </div>`;
+          return;
+        }
+
+        const e = entries[i];
+
+        if (e.status === 'exact') {
+          h += `
+            <button class="cell exact" data-a="e-${i}">
+              <span class="big">
+                ${fmt(e.lower?.value ?? e.upper?.value ?? '?')}
+              </span>
+              <span class="sub">exact</span>
+            </button>`;
+        } else {
+          h += `
+            <button class="cell bounds" data-a="e-${i}">
+              <span class="big">
+                ${e.lower
+                  ? '≥ ' + fmt(e.lower.value)
+                  : '—'}
+              </span>
+
+              <span class="sub">
+                ${e.upper
+                  ? '≤ ' + fmt(e.upper.value)
+                  : 'no upper bound'}
+              </span>
+            </button>`;
+        }
+
+      });
+    });
+
+    return h + `
+      </div>
+
+      <div class="legend">
+        <span>
+          <i class="sw" style="color:var(--exact)"></i>
+          exact
+        </span>
+
+        <span>
+          <i class="sw" style="color:var(--bound)"></i>
+          bounds only
+        </span>
+
+        <span>
+          <i class="sw" style="color:var(--none)"></i>
+          nothing recorded
+        </span>
+      </div>`;
+  }
+
+  /* ---------- family page ---------- */
+
+  function viewFamily(f) {
+    document.title = f.title + ' · ' + SITE.title;
+
+    const items = [];
+
+    (f.entries || []).forEach(e =>
+      (e.history || []).forEach(h =>
+        items.push({ id: e.id, ...h })
+      )
+    );
+
+    items.sort(
+      (a, b) => (b.year || 0) - (a.year || 0)
+    );
+
+    const by = {};
+
+    items.forEach(i => {
+      const year = i.year || 'Undated';
+      (by[year] = by[year] || []).push(i);
+    });
+
+    const years = Object.keys(by).sort(
+      (a, b) =>
+        (isNaN(b) ? -1 : +b) -
+        (isNaN(a) ? -1 : +a)
+    );
+
+    view.innerHTML = `
+      <header>
+        <a class="back" href="#/">← All families</a>
+        <h1>${esc(f.title)}</h1>
+        <p class="lede">${fmt(f.description || '')}</p>
+      </header>
+
+      ${renderGrid(f)}
+
+      <h2>Entries</h2>
+
+      <div class="tools">
+        <input type="search"
+               id="fq"
+               placeholder="Filter entries…"
+               aria-label="Filter">
+
+        <select id="fs">
+          <option value="">All</option>
+          <option value="exact">Exact</option>
+          <option value="bounds">Bounds only</option>
+        </select>
+      </div>
+
+      <div id="fentries"></div>
+
+      ${(f.general || []).length
+        ? '<h2>General results</h2>' +
+          f.general.map(g => generalCard(g)).join('')
+        : ''}
+
+      ${(f.tables || []).map(tableHtml).join('')}
+
+      ${years.length
+        ? `<h2>Record history</h2>
+           <div class="timeline">
+             ${years.map(y =>
+               `<div class="tl-year">${esc(y)}</div>` +
+               by[y].map(i =>
+                 `<div class="tl-item">
+                   <span class="mono">
+                     ${mathId(i.id)}
+                     ${i.side === 'lower' ? '≥' : '≤'}
+                     ${fmt(i.value)}
+                   </span>
+                   — ${fmt(i.by)} · ${srcLink(i.src)}
+                 </div>`
+               ).join('')
+             ).join('')}
+           </div>`
+        : ''}`;
+
+    const run = () => {
+      const q = $('#fq').value.trim().toLowerCase();
+      const st = $('#fs').value;
+
+      const rows = (f.entries || [])
+        .map((e, i) => [e, i])
+        .filter(([e]) =>
+          (!st || e.status === st) &&
+          matchesEntry(f, e, q)
+        );
+
+      const out = $('#fentries');
+
+      clearMath(out);
+
+      out.innerHTML = rows.length
+        ? rows.map(([e, i]) =>
+            entryCard(e, 'e-' + i)
+          ).join('')
+        : '<div class="slate">No entries found.</div>';
+
+      typeset(out);
+    };
+
+    $('#fq').addEventListener('input', run);
+    $('#fs').addEventListener('change', run);
+
+    run();
+
+    const gr = $('.grid');
+
+    if (gr) {
+      gr.addEventListener('click', ev => {
+        const b = ev.target.closest('button.cell');
+
+        if (!b) return;
+
+        $('#fq').value = '';
+        $('#fs').value = '';
+
+        run();
+
+        const el = document.getElementById(b.dataset.a);
+
+        if (el) {
+          el.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        }
+      });
+    }
+  }
+
+  /* ---------- sources ---------- */
+
+  function viewSources() {
+    document.title = 'Sources · ' + SITE.title;
+
+    const ks = Object.keys(SRC);
+
+    view.innerHTML = `
+      <header>
+        <h1>Sources</h1>
+
+        <p class="lede">
+          Every number carries a source key.
+          “Secondhand” means a maintainer has not yet
+          read the primary source.
+        </p>
+      </header>
+
+      <ol class="refs">
+        ${ks.length
+          ? ks.map(k => `
+              <li>
+                ${fmt(SRC[k].cite)}
+
+                ${SRC[k].url
+                  ? `<a href="${esc(SRC[k].url)}"
+                        target="_blank"
+                        rel="noopener">link</a>`
+                  : ''}
+
+                <span class="mono meta">
+                  [${esc(k)}]
+                </span>
+              </li>`
+            ).join('')
+          : '<li class="empty">No sources yet.</li>'}
+      </ol>`;
+  }
+
+  /* ---------- contribute ---------- */
+
+  function viewContribute() {
+    document.title = 'Contribute · ' + SITE.title;
+
+    const repo = (SITE.repo || '').trim();
+    const mail = (SITE.contactEmail || '').trim();
+
+    view.innerHTML = `
+      <header>
+        <h1>Contribute</h1>
+
+        <p class="lede">
+          Submit an improved bound, propose a Ramsey number
+          that isn't listed, or flag a correction.
+          A maintainer checks every submission against its
+          source before it appears in the registry.
+        </p>
+      </header>
+
+      <form id="cf" class="card cform" novalidate>
+
+        <label for="f-type">What are you submitting?</label>
+
+        <select id="f-type">
+          <option value="update">
+            Update a bound on an existing number
+          </option>
+
+          <option value="new">
+            Propose a new Ramsey number
+          </option>
+
+          <option value="correction">
+            Correction or other
+          </option>
+        </select>
+
+        <label for="f-q">Ramsey number</label>
+
+        <input id="f-q"
+               type="text"
+               placeholder="R(5,5), or multicolor R(3,3,4)"
+               autocomplete="off">
+
+        <div class="row2">
+          <div>
+            <label for="f-lo">Lower bound</label>
+
+            <input id="f-lo"
+                   type="text"
+                   placeholder="e.g. 43"
+                   autocomplete="off">
+          </div>
+
+          <div>
+            <label for="f-up">Upper bound</label>
+
+            <input id="f-up"
+                   type="text"
+                   placeholder="e.g. 46"
+                   autocomplete="off">
+          </div>
+        </div>
+
+        <p class="hint">
+          For an exact value, enter it in both boxes.
+          Leave a box empty if you aren't changing that side.
+        </p>
+
+        <label for="f-src">Source</label>
+
+        <input id="f-src"
+               type="text"
+               placeholder="arXiv ID, DOI, or URL"
+               autocomplete="off">
+
+        <label for="f-how">How is it established?</label>
+
+        <select id="f-how">
+          <option>Proof in the source</option>
+
+          <option>
+            Computer-assisted (certificate available)
+          </option>
+
+          <option>
+            Quoted from another paper or survey
+          </option>
+        </select>
+
+        <label for="f-notes">
+          Certificate link or notes
+          <span class="opt">(optional)</span>
+        </label>
+
+        <textarea id="f-notes"
+                  rows="4"
+                  placeholder="Where in the paper, what the previous record was, a link to verification code…"></textarea>
+
+        <label for="f-credit">
+          Name or handle for credit
+          <span class="opt">(optional)</span>
+        </label>
+
+        <input id="f-credit"
+               type="text"
+               autocomplete="off">
+
+        <div id="cerr" class="cerr" role="alert"></div>
+
+        <div class="btns">
+
+          <button type="submit"
+                  class="btn primary"
+                  ${mail ? '' : 'disabled'}>
+            Send by email
+          </button>
+
+          ${repo
+            ? `<button type="button" class="btn" id="f-gh">
+                Open as GitHub issue
+              </button>`
+            : ''}
+
+        </div>
+      </form>`;
+
+    const val = id => $('#f-' + id).value.trim();
+
+    const TYPES = {
+      update: 'update',
+      new: 'new number',
+      correction: 'correction'
+    };
+
+    const gather = () => ({
+      type: val('type'),
+      q: val('q'),
+      lo: val('lo'),
+      up: val('up'),
+      src: val('src'),
+      how: $('#f-how').value,
+      notes: val('notes'),
+      credit: val('credit')
+    });
+
+    const build = d => {
+      const label = {
+        update: 'Update a bound',
+        new: 'Propose a new Ramsey number',
+        correction: 'Correction or other'
+      }[d.type];
+
+      const L = [
+        `Type: ${label}`,
+        `Ramsey number: ${d.q || '(not given)'}`
+      ];
+
+      if (d.lo) L.push(`Lower bound: ${d.lo}`);
+      if (d.up) L.push(`Upper bound: ${d.up}`);
+
+      L.push(
+        `Source: ${d.src || '(not given)'}`,
+        `How established: ${d.how}`
+      );
+
+      if (d.credit) L.push(`Credit: ${d.credit}`);
+
+      if (d.notes) {
+        L.push('', 'Notes / certificate:', d.notes);
+      }
+
+      return {
+        title: `[${TYPES[d.type]}] ${d.q || 'Ramsey number'}`,
+        body: L.join('\n')
+      };
+    };
+
+    const check = d => {
+      if (!d.q) {
+        return 'Please say which Ramsey number this is about.';
+      }
+
+      if (!d.src) {
+        return 'A source is required: an arXiv ID, DOI, or URL.';
+      }
+
+      if (d.type !== 'correction' && !d.lo && !d.up) {
+        return 'Enter a lower bound, an upper bound, or both.';
+      }
+
+      if (d.type === 'correction' && !d.notes) {
+        return 'Please describe the correction in the notes box.';
+      }
+
+      return '';
+    };
+
+    const form = $('#cf');
+    const err = $('#cerr');
+
+    form.addEventListener('input', () => {
+      err.textContent = '';
+    });
+
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+
+      const d = gather();
+      const msg = check(d);
+
+      if (msg) {
+        err.textContent = msg;
+        return;
+      }
+
+      if (!mail) return;
+
+      const m = build(d);
+
+      window.location.href =
+        'mailto:' + mail +
+        '?subject=' + encodeURIComponent(m.title) +
+        '&body=' + encodeURIComponent(m.body);
+    });
+
+    const gh = $('#f-gh');
+
+    if (gh) {
+      gh.addEventListener('click', () => {
+        const d = gather();
+        const msg = check(d);
+
+        if (msg) {
+          err.textContent = msg;
+          return;
+        }
+
+        const m = build(d);
+
+        window.open(
+          `https://github.com/${repo}/issues/new?title=${encodeURIComponent(m.title)}&body=${encodeURIComponent(m.body)}&labels=data`,
+          '_blank',
+          'noopener'
+        );
+      });
+    }
+  }
+
+  /* ---------- router ---------- */
+
+  function route() {
+    const [a, b] = location.hash
+      .replace(/^#\/?/, '')
+      .split('/');
+
+    window.scrollTo({ top: 0 });
+
+    const f = FAMS.find(x => x.id === b);
+
+    clearMath(view);
+
+    if (a === 'f' && f) {
+      viewFamily(f);
+    } else if (a === 'sources') {
+      viewSources();
+    } else if (a === 'contribute') {
+      viewContribute();
+    } else {
+      viewHome();
+    }
+
+    typeset(view);
+  }
+
+  window.addEventListener('hashchange', route);
+
+  /* ---------- last updated ---------- */
+
+  function updateFooter(site) {
+    const foot = $('#foot');
+
+    foot.textContent = site.footer || '';
+
+    if (!site.repo) return;
+
+    fetch(
+      `https://api.github.com/repos/${site.repo}/commits?per_page=1`
+    )
+      .then(r => {
+        if (!r.ok) {
+          throw new Error('Unable to fetch update date');
+        }
+
+        return r.json();
+      })
+      .then(commits => {
+        if (!commits.length) return;
+
+        const date = new Date(
+          commits[0].commit.committer.date
+        );
+
+        const formatted = date.toLocaleDateString(
+          'en-US',
+          {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          }
+        );
+
+        foot.textContent =
+          (site.footer ? site.footer + ' · ' : '') +
+          'Last updated ' + formatted;
+      })
+      .catch(err => {
+        console.warn('Footer date unavailable:', err);
+      });
+  }
+
+  /* ---------- initialize ---------- */
+
+  Promise.all([
+    j('site.json'),
+    j('data/sources.json'),
+    j('data/index.json')
+  ])
+    .then(async ([site, src, idx]) => {
+      SITE = site;
+      SRC = src;
+
+      $('#brand').textContent = site.title;
+
+      updateFooter(site);
+
+      FAMS = await Promise.all(
+        (idx.families || []).map(
+          x => j('data/' + x.file)
+        )
+      );
+
+      route();
+    })
+    .catch(err => {
+      view.innerHTML = `
+        <div id="err">
+          Could not load site data: ${esc(err.message)}.
+
+          If you opened this file directly, serve the folder
+          instead using <code>python3 -m http.server</code>,
+          then visit http://localhost:8000.
+        </div>`;
+    });
+
+})();
