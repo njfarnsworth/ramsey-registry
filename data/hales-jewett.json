@@ -169,7 +169,7 @@
       "status": "bounds",
       "lower": {
         "value": "86",
-        "src": "mouhib-upper-2026",
+        "src": "vdw-construction",
         "level": "secondhand",
         "method": "Derived via the van der Waerden reduction; underlying bound not independently verified.",
         "by": "van der Waerden construction"
