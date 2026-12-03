@@ -17,9 +17,10 @@
     "short": "Lavrov (2016)",
     "cite": "M. Lavrov, An upper bound for the Hales–Jewett number HJ(4,2), SIAM Journal on Discrete Mathematics (2016)."
   },
-  "conlon-2022": {
+ "conlon-2022": {
     "short": "Conlon (2022)",
-    "cite": "D. Conlon, Monochromatic combinatorial lines of length three, Proceedings of the American Mathematical Society (2022)."
+    "cite": "D. Conlon, Monochromatic combinatorial lines of length three.",
+    "url": "https://www.its.caltech.edu/~dconlon/Hales-Jewett.pdf"
   },
   "conlon-farnsworth-robertson-2026": {
     "short": "Conlon, Farnsworth and Robertson (2026)",
