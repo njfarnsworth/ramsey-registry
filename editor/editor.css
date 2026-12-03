@@ -287,3 +287,16 @@ textarea[readonly] {
     flex-wrap: wrap;
   }
 }
+
+/* ---------- Refined editor typography ---------- */
+
+label,
+.cform label {
+  font-weight: 400;
+}
+
+.record-header h3,
+.record-section h4,
+.bound-editor h4 {
+  font-weight: 400;
+}
