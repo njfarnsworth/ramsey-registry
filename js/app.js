@@ -1,5 +1,3 @@
-
-
 (function () {
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -86,6 +84,13 @@
 
   /* ---------- shared renderers ---------- */
 
+  function attribution(b) {
+    if (b.src) return srcLink(b.src);
+    if (b.attribution === 'elementary') return 'Elementary result';
+    if (b.attribution === 'classical') return 'Classical result';
+    return srcLink(b.src);
+  }
+
   function boundRow(label, b) {
     if (!b) {
       return `<div class="bound-row">
@@ -107,7 +112,7 @@
           ${b.by ? fmt(b.by) : ''}
           ${b.year ? ' (' + b.year + ')' : ''}
           ${b.by || b.year ? ' · ' : ''}
-          ${srcLink(b.src)}
+          ${attribution(b)}
           ${lv(b.level)}
         </div>
 
@@ -132,21 +137,17 @@
       : boundRow('Lower', e.lower) +
         boundRow('Upper', e.upper);
 
-    return `<article class="card" id="${anchor}">
-      <header>
-        <h3>${mathId(e.id)}</h3>
+    const value = e.status === 'exact'
+      ? fmt(e.lower?.value ?? e.upper?.value ?? '?')
+      : [e.lower ? '≥ ' + fmt(e.lower.value) : '',
+         e.upper ? '≤ ' + fmt(e.upper.value) : ''].filter(Boolean).join(' · ');
 
-        <span class="pill ${
-          e.status === 'exact' ? 'exact' : 'bounds'
-        }">
-          ${e.status === 'exact' ? 'exact' : 'bounds'}
-        </span>
-
-        ${famTitle
-          ? `<span class="tag">${esc(famTitle)}</span>`
-          : ''}
-      </header>
-
+    return `<details class="card entry-record" id="${anchor}">
+      <summary class="entry-summary">
+        <span>${mathId(e.id)} ${famTitle ? `<small>${esc(famTitle)}</small>` : ''}</span>
+        <span class="entry-value ${e.status === 'exact' ? 'exact' : 'bounds'}">${value}</span>
+      </summary>
+      <div class="entry-body">
       ${rows}
 
       ${hist.length
@@ -171,7 +172,7 @@
       ${e.notes
         ? `<p class="note">${fmt(e.notes)}</p>`
         : ''}
-    </article>`;
+    </div></details>`;
   }
 
   function generalCard(g, famTitle) {
@@ -192,7 +193,7 @@
       <div class="meta">
         ${fmt(g.by)}
         ${g.year ? ' (' + g.year + ')' : ''}
-        · ${srcLink(g.src)}
+        ${g.by || g.year ? " · " : ""}${attribution(g)}
       </div>
 
       ${g.notes
@@ -356,6 +357,16 @@
 
   /* ---------- family grid ---------- */
 
+  function ruleValue(f, params) {
+    for (const rule of f.rules || []) {
+      if (!rule.when || !Object.keys(rule.when).length) continue;
+      if (!Object.entries(rule.when).every(([k,v]) => String(params[k]) === String(v))) continue;
+      const value = rule.value ?? params[rule.valueParam];
+      if (value != null) return { value, label: rule.label || 'Elementary result' };
+    }
+    return null;
+  }
+
   function renderGrid(f) {
     const g = f.grid;
 
@@ -366,7 +377,7 @@
     let h = `
       <div class="grid"
            style="grid-template-columns:
-             44px repeat(${g.cols.length}, minmax(48px, 1fr))">
+             44px repeat(${g.cols.length}, minmax(42px, 1fr))">
         <div></div>`;
 
     h += g.cols.map(c =>
@@ -403,6 +414,11 @@
         }
 
         if (i < 0) {
+          const rule = ruleValue(f, {[g.rowParam]: row, [g.colParam]: col});
+          if (rule) {
+            h += `<button class="cell exact" data-a="general-results" title="${esc(rule.label)}"><span class="big">${fmt(rule.value)}</span></button>`;
+            return;
+          }
           h += `<div class="cell">
             <span class="big">?</span>
           </div>`;
@@ -525,7 +541,7 @@
       <div id="fentries"></div>
 
       ${(f.general || []).length
-        ? '<h2>General results</h2>' +
+        ? '<h2 id="general-results">General results</h2>' +
           f.general.map(g => generalCard(g)).join('')
         : ''}
 
@@ -595,6 +611,7 @@
         const el = document.getElementById(b.dataset.a);
 
         if (el) {
+          if (el.tagName === 'DETAILS') el.open = true;
           el.scrollIntoView({
             behavior: 'smooth',
             block: 'center'
@@ -1000,7 +1017,3 @@
     });
 
 })();
-
-
-
-
