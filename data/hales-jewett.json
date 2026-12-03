@@ -6,8 +6,8 @@
   "grid": {
     "rowParam": "k",
     "colParam": "r",
-    "rows": [2, 3, 4, 5],
-    "cols": [1, 2, 3, 4, 5, 6],
+    "rows": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "cols": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
     "symmetric": false
   },
   "entries": [
@@ -15,71 +15,109 @@
       "id": "HJ(2;1)",
       "params": {"k": 2, "r": 1},
       "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved",
-        "src": "hales-jewett-1963"
-      }
+      "lower": {"value": "1", "level": "proved"}
     },
     {
       "id": "HJ(2;2)",
       "params": {"k": 2, "r": 2},
       "status": "exact",
-      "lower": {
-        "value": "2",
-        "level": "proved",
-        "src": "hales-jewett-1963"
-      }
+      "lower": {"value": "2", "level": "proved"}
     },
     {
       "id": "HJ(2;3)",
       "params": {"k": 2, "r": 3},
       "status": "exact",
-      "lower": {
-        "value": "3",
-        "level": "proved",
-        "src": "hales-jewett-1963"
-      }
+      "lower": {"value": "3", "level": "proved"}
     },
     {
       "id": "HJ(2;4)",
       "params": {"k": 2, "r": 4},
       "status": "exact",
-      "lower": {
-        "value": "4",
-        "level": "proved",
-        "src": "hales-jewett-1963"
-      }
+      "lower": {"value": "4", "level": "proved"}
     },
     {
       "id": "HJ(2;5)",
       "params": {"k": 2, "r": 5},
       "status": "exact",
-      "lower": {
-        "value": "5",
-        "level": "proved",
-        "src": "hales-jewett-1963"
-      }
+      "lower": {"value": "5", "level": "proved"}
     },
     {
       "id": "HJ(2;6)",
       "params": {"k": 2, "r": 6},
       "status": "exact",
-      "lower": {
-        "value": "6",
-        "level": "proved",
-        "src": "hales-jewett-1963"
-      }
+      "lower": {"value": "6", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;7)",
+      "params": {"k": 2, "r": 7},
+      "status": "exact",
+      "lower": {"value": "7", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;8)",
+      "params": {"k": 2, "r": 8},
+      "status": "exact",
+      "lower": {"value": "8", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;9)",
+      "params": {"k": 2, "r": 9},
+      "status": "exact",
+      "lower": {"value": "9", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;10)",
+      "params": {"k": 2, "r": 10},
+      "status": "exact",
+      "lower": {"value": "10", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;11)",
+      "params": {"k": 2, "r": 11},
+      "status": "exact",
+      "lower": {"value": "11", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;12)",
+      "params": {"k": 2, "r": 12},
+      "status": "exact",
+      "lower": {"value": "12", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;13)",
+      "params": {"k": 2, "r": 13},
+      "status": "exact",
+      "lower": {"value": "13", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;14)",
+      "params": {"k": 2, "r": 14},
+      "status": "exact",
+      "lower": {"value": "14", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;15)",
+      "params": {"k": 2, "r": 15},
+      "status": "exact",
+      "lower": {"value": "15", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;16)",
+      "params": {"k": 2, "r": 16},
+      "status": "exact",
+      "lower": {"value": "16", "level": "proved"}
+    },
+    {
+      "id": "HJ(2;17)",
+      "params": {"k": 2, "r": 17},
+      "status": "exact",
+      "lower": {"value": "17", "level": "proved"}
     },
     {
       "id": "HJ(3;1)",
       "params": {"k": 3, "r": 1},
       "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved",
-        "method": "Trivial"
-      }
+      "lower": {"value": "1", "level": "proved"}
     },
     {
       "id": "HJ(3;2)",
@@ -87,8 +125,8 @@
       "status": "exact",
       "lower": {
         "value": "4",
-        "level": "proved",
-        "src": "conlon-farnsworth-robertson-2026"
+        "src": "hindman-tressler-2014",
+        "level": "published"
       }
     },
     {
@@ -108,9 +146,16 @@
         "by": "Mouhib",
         "year": 2026,
         "src": "mouhib-upper-2026",
-        "level": "preprint"
+        "level": "preprint",
+        "method": "Theorem 4"
       },
       "history": [
+        {
+          "side": "lower",
+          "value": "13",
+          "by": "Van der Waerden-derived bound",
+          "src": "conlon-farnsworth-robertson-2026"
+        },
         {
           "side": "lower",
           "value": "14",
@@ -127,58 +172,117 @@
         },
         {
           "side": "upper",
+          "value": "$3^{36}+732$",
+          "by": "David Conlon",
+          "year": 2022,
+          "src": "conlon-2022"
+        },
+        {
+          "side": "upper",
           "value": "571",
           "by": "Mouhib",
           "year": 2026,
           "src": "mouhib-upper-2026"
         }
-      ]
+      ],
+      "notes": "The lower bound of 14 was obtained using a SAT-assisted extension of a van der Waerden coloring. The subsequent lower bound of 22 uses a coordinate-symmetric coloring. The chronology follows the announcement of the results rather than strictly the arXiv submission dates."
     },
     {
       "id": "HJ(3;4)",
       "params": {"k": 3, "r": 4},
       "status": "bounds",
       "lower": {
-        "value": "51",
+        "value": "54",
+        "src": "mouhib-upper-2026",
+        "level": "secondhand",
+        "method": "Reported lower bound; primary attribution pending."
+      },
+      "upper": {
+        "value": "21985372",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-upper-2026",
+        "level": "preprint",
+        "method": "Theorem 4"
+      }
+    },
+    {
+      "id": "HJ(3;5)",
+      "params": {"k": 3, "r": 5},
+      "status": "bounds",
+      "lower": {
+        "value": "86",
+        "src": "mouhib-upper-2026",
+        "level": "secondhand",
+        "method": "Reported lower bound; primary attribution pending."
+      },
+      "upper": {
+        "value": "3240153710264187520",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-upper-2026",
+        "level": "preprint",
+        "method": "Theorem 4"
+      }
+    },
+    {
+      "id": "HJ(3;8)",
+      "params": {"k": 3, "r": 8},
+      "status": "bounds",
+      "lower": {
+        "value": "261",
         "by": "Mouhib",
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "preprint",
-        "method": "Tabu search on the type simplex"
+        "method": "Derived from $W(8,3)>522$."
+      }
+    },
+    {
+      "id": "HJ(3;10)",
+      "params": {"k": 3, "r": 10},
+      "status": "bounds",
+      "lower": {
+        "value": "469",
+        "by": "Derived from Baur",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "secondhand",
+        "method": "Derived from Baur's certificate $W(10,3)>938$."
       },
-      "upper": {
-        "value": "21,985,372",
+      "notes": "The underlying van der Waerden certificate is attributed to Baur. The Hales–Jewett consequence is reported by Mouhib."
+    },
+    {
+      "id": "HJ(3;11)",
+      "params": {"k": 3, "r": 11},
+      "status": "bounds",
+      "lower": {
+        "value": "597",
         "by": "Mouhib",
         "year": 2026,
-        "src": "mouhib-upper-2026",
-        "level": "preprint"
-      },
-      "history": [
-        {
-          "side": "lower",
-          "value": "51",
-          "by": "Mouhib",
-          "year": 2026,
-          "src": "mouhib-more-2026"
-        },
-        {
-          "side": "upper",
-          "value": "21,985,372",
-          "by": "Mouhib",
-          "year": 2026,
-          "src": "mouhib-upper-2026"
-        }
-      ]
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Derived from $W(11,3)>1193$."
+      }
+    },
+    {
+      "id": "HJ(3;17)",
+      "params": {"k": 3, "r": 17},
+      "status": "bounds",
+      "lower": {
+        "value": "1810",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Derived from $W(17,3)>3620$."
+      }
     },
     {
       "id": "HJ(4;1)",
       "params": {"k": 4, "r": 1},
       "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved",
-        "method": "Trivial"
-      }
+      "lower": {"value": "1", "level": "proved"}
     },
     {
       "id": "HJ(4;2)",
@@ -197,14 +301,15 @@
         "by": "Mouhib",
         "year": 2026,
         "src": "mouhib-upper-2026",
-        "level": "preprint"
+        "level": "preprint",
+        "method": "Theorem 17"
       },
       "history": [
         {
           "side": "lower",
           "value": "12",
-          "by": "Van der Waerden bound",
-          "src": "mouhib-halbeisen-2026"
+          "by": "Van der Waerden-derived bound",
+          "src": "conlon-farnsworth-robertson-2026"
         },
         {
           "side": "lower",
@@ -212,6 +317,13 @@
           "by": "Mouhib and Halbeisen",
           "year": 2026,
           "src": "mouhib-halbeisen-2026"
+        },
+        {
+          "side": "upper",
+          "value": "$10^{11}$",
+          "by": "Lavrov",
+          "year": 2016,
+          "src": "lavrov-2016"
         },
         {
           "side": "upper",
@@ -232,17 +344,78 @@
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "preprint",
-        "method": "One-weight coloring"
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(4;4)",
+      "params": {"k": 4, "r": 4},
+      "status": "bounds",
+      "lower": {
+        "value": "762",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(4;5)",
+      "params": {"k": 4, "r": 5},
+      "status": "bounds",
+      "lower": {
+        "value": "1302",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(4;6)",
+      "params": {"k": 4, "r": 6},
+      "status": "bounds",
+      "lower": {
+        "value": "3548",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
       }
     },
     {
       "id": "HJ(5;1)",
       "params": {"k": 5, "r": 1},
       "status": "exact",
+      "lower": {"value": "1", "level": "proved"}
+    },
+    {
+      "id": "HJ(5;2)",
+      "params": {"k": 5, "r": 2},
+      "status": "bounds",
       "lower": {
-        "value": "1",
-        "level": "proved",
-        "method": "Trivial"
+        "value": "84",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(5;3)",
+      "params": {"k": 5, "r": 3},
+      "status": "bounds",
+      "lower": {
+        "value": "1292",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
       }
     },
     {
@@ -255,7 +428,7 @@
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "preprint",
-        "method": "One-weight coloring"
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
       }
     },
     {
@@ -268,7 +441,201 @@
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "preprint",
-        "method": "One-weight coloring"
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(6;1)",
+      "params": {"k": 6, "r": 1},
+      "status": "exact",
+      "lower": {"value": "1", "level": "proved"}
+    },
+    {
+      "id": "HJ(6;2)",
+      "params": {"k": 6, "r": 2},
+      "status": "bounds",
+      "lower": {
+        "value": "504",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(6;3)",
+      "params": {"k": 6, "r": 3},
+      "status": "bounds",
+      "lower": {
+        "value": "6200",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(6;4)",
+      "params": {"k": 6, "r": 4},
+      "status": "bounds",
+      "lower": {
+        "value": "31470",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(7;1)",
+      "params": {"k": 7, "r": 1},
+      "status": "exact",
+      "lower": {"value": "1", "level": "proved"}
+    },
+    {
+      "id": "HJ(7;2)",
+      "params": {"k": 7, "r": 2},
+      "status": "bounds",
+      "lower": {
+        "value": "1362",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(7;3)",
+      "params": {"k": 7, "r": 3},
+      "status": "bounds",
+      "lower": {
+        "value": "19844",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(8;1)",
+      "params": {"k": 8, "r": 1},
+      "status": "exact",
+      "lower": {"value": "1", "level": "proved"}
+    },
+    {
+      "id": "HJ(8;2)",
+      "params": {"k": 8, "r": 2},
+      "status": "bounds",
+      "lower": {
+        "value": "3360",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(8;3)",
+      "params": {"k": 8, "r": 3},
+      "status": "bounds",
+      "lower": {
+        "value": "62402",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(9;1)",
+      "params": {"k": 9, "r": 1},
+      "status": "exact",
+      "lower": {"value": "1", "level": "proved"}
+    },
+    {
+      "id": "HJ(9;2)",
+      "params": {"k": 9, "r": 2},
+      "status": "bounds",
+      "lower": {
+        "value": "7284",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(9;3)",
+      "params": {"k": 9, "r": 3},
+      "status": "bounds",
+      "lower": {
+        "value": "500339",
+        "by": "Derived from Kim",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "secondhand",
+        "method": "Derived from Kim's bound $W(3,9)>4002705$."
+      },
+      "notes": "The underlying van der Waerden bound is attributed to Kim. The Hales–Jewett consequence is reported by Mouhib."
+    },
+    {
+      "id": "HJ(10;1)",
+      "params": {"k": 10, "r": 1},
+      "status": "exact",
+      "lower": {"value": "1", "level": "proved"}
+    },
+    {
+      "id": "HJ(10;2)",
+      "params": {"k": 10, "r": 2},
+      "status": "bounds",
+      "lower": {
+        "value": "15662",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
+      }
+    },
+    {
+      "id": "HJ(10;3)",
+      "params": {"k": 10, "r": 3},
+      "status": "bounds",
+      "lower": {
+        "value": "1115220",
+        "by": "Derived from Kim",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "secondhand",
+        "method": "Derived from Kim's bound $W(3,10)>10036978$."
+      },
+      "notes": "The underlying van der Waerden bound is attributed to Kim. The Hales–Jewett consequence is reported by Mouhib."
+    },
+    {
+      "id": "HJ(11;1)",
+      "params": {"k": 11, "r": 1},
+      "status": "exact",
+      "lower": {"value": "1", "level": "proved"}
+    },
+    {
+      "id": "HJ(11;2)",
+      "params": {"k": 11, "r": 2},
+      "status": "bounds",
+      "lower": {
+        "value": "32174",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
       }
     }
   ],
@@ -282,18 +649,57 @@
       "level": "published"
     },
     {
+      "id": "One-letter alphabet",
+      "statement": "$HJ(1;r)=1$ for all $r\\geq1$.",
+      "level": "proved"
+    },
+    {
       "id": "One-color case",
-      "statement": "$HJ(k;1)=1$ for every positive integer $k$.",
+      "statement": "$HJ(k;1)=1$ for all $k\\geq1$.",
       "level": "proved"
     },
     {
       "id": "Two-letter alphabet",
-      "statement": "$HJ(2;r)=r$ for every positive integer $r$.",
+      "statement": "$HJ(2;r)=r$ for all $r\\geq1$.",
+      "level": "proved",
+      "notes": "The lower bound follows by coloring according to Hamming weight. The upper bound follows by considering a maximal chain in the Boolean lattice."
+    },
+    {
+      "id": "Monotonicity in alphabet size",
+      "statement": "$HJ(k;r)\\leq HJ(k+1;r)$.",
       "level": "proved"
     },
     {
+      "id": "Monotonicity in number of colors",
+      "statement": "$HJ(k;r)\\leq HJ(k;r+1)$.",
+      "level": "proved"
+    },
+    {
+      "id": "Van der Waerden lower bound",
+      "statement": "$HJ(k;r)\\geq\\left\\lfloor\\frac{W(r,k)-2}{k-1}\\right\\rfloor+1$ for $k\\geq2$.",
+      "src": "conlon-farnsworth-robertson-2026",
+      "level": "proved",
+      "notes": "Here $W(r,k)$ denotes the van der Waerden number for $r$ colors and arithmetic progressions of length $k$. The cited paper discusses this classical construction."
+    },
+    {
+      "id": "Three-letter double-exponential upper bound",
+      "statement": "$HJ(3;r)\\leq 2^{2^{cr}}$ for some absolute constant $c>0$.",
+      "by": "David Conlon",
+      "year": 2022,
+      "src": "conlon-2022",
+      "level": "published"
+    },
+    {
       "id": "Three-letter upper bound",
-      "statement": "$HJ(3;r)<r^{2^r}$ for all $r\\geq 2$.",
+      "statement": "$HJ(3;r)<r^{2^r}$ for $r\\geq2$.",
+      "by": "Mouhib",
+      "year": 2026,
+      "src": "mouhib-upper-2026",
+      "level": "preprint"
+    },
+    {
+      "id": "Refined three-letter upper bound",
+      "statement": "$HJ(3;r)\\leq(1+r^{-2})\\Pi_r$, where $\\Pi_r=r^{2^{r-1}}\\prod_{i=1}^{r-1}(r-i)^{2^{r-1-i}}$.",
       "by": "Mouhib",
       "year": 2026,
       "src": "mouhib-upper-2026",
