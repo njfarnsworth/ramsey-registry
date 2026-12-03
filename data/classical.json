@@ -1,4 +1,4 @@
-{
+{ 
   "id": "classical",
   "title": "Classical Graph Ramsey Numbers",
   "description": "R(s,t) is the smallest positive integer N such that every red-blue coloring of the edges of K_N contains a red K_s or a blue K_t.",
