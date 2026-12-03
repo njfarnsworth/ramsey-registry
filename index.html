@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -34,19 +35,21 @@
 
 <body>
 
-<div class="topbar">
+<header class="topbar">
   <div class="wrap">
+
     <a class="brand" href="#/" id="brand">
       Ramsey Registry
     </a>
 
-    <span class="links">
+    <nav class="links" aria-label="Main navigation">
       <a href="#/">Browse</a>
       <a href="#/sources">Sources</a>
       <a href="#/contribute">Contribute</a>
-    </span>
+    </nav>
+
   </div>
-</div>
+</header>
 
 <main class="wrap" id="view">
   <p class="empty">Loading…</p>
@@ -55,6 +58,34 @@
 <footer>
   <div class="wrap" id="foot"></div>
 </footer>
+
+<script>
+  function updateNavigation() {
+    const hash = location.hash || '#/';
+
+    document.querySelectorAll('.links a').forEach(link => {
+      const href = link.getAttribute('href');
+
+      const active = href === hash ||
+        (href === '#/' && hash.startsWith('#/f/'));
+
+      link.classList.toggle('active', active);
+
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    document.body.classList.toggle(
+      'home-page', hash === '#/'
+    );
+  }
+
+  window.addEventListener('hashchange', updateNavigation);
+  updateNavigation();
+</script>
 
 <script src="js/app.js"></script>
 
