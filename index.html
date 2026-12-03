@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -121,7 +122,6 @@
   .btn:hover { border-color: var(--accent); }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
   .btn[disabled] { opacity: .45; cursor: not-allowed; }
-  .prev { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: .82rem; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 10px; margin: 8px 0 0; }
   .slate { background: var(--panel); border: 1px dashed var(--line); border-radius: 6px; padding: 28px 20px; text-align: center; color: var(--muted); margin: 24px 0; }
 </style>
 </head>
@@ -161,6 +161,7 @@
       <div class="meta">${fmt(b.by)}${b.year ? ' (' + b.year + ')' : ''} · ${srcLink(b.src)} ${lv(b.level)}</div>
       ${b.method ? `<div class="meta v2">${fmt(b.method)}</div>` : ''}</div></div>`;
   }
+
   function entryCard(e, anchor, famTitle) {
     const hist = (e.history || []).slice().sort((a, b) => (b.year || 0) - (a.year || 0));
     const rows = e.status === 'exact'
@@ -172,12 +173,14 @@
       ${hist.length ? `<details><summary>History of records</summary><ul class="hist">${hist.map(h => `<li><span class="mono">${h.side === 'lower' ? '≥' : '≤'} ${fmt(h.value)}</span> — ${fmt(h.by)}${h.year ? ' (' + h.year + ')' : ''}, ${srcLink(h.src)}</li>`).join('')}</ul></details>` : ''}
       ${e.notes ? `<p class="note">${fmt(e.notes)}</p>` : ''}</article>`;
   }
+
   function generalCard(g, famTitle) {
     return `<article class="card"><header><h3>${fmt(g.id)}</h3>${lv(g.level)}${famTitle ? `<span class="tag">${esc(famTitle)}</span>` : ''}</header>
       <div class="mono" style="font-weight:600">${fmt(g.statement)}</div>
       <div class="meta">${fmt(g.by)}${g.year ? ' (' + g.year + ')' : ''} · ${srcLink(g.src)}</div>
       ${g.notes ? `<p class="note">${fmt(g.notes)}</p>` : ''}</article>`;
   }
+
   const tableHtml = t => `<h3 style="margin-top:24px">${fmt(t.title)}</h3>${t.desc ? `<p class="meta">${fmt(t.desc)}</p>` : ''}
     <div class="tablewrap"><table><tr>${t.columns.map(c => `<th>${fmt(c)}</th>`).join('')}</tr>
     ${t.rows.map(r => `<tr>${r.map(c => `<td class="${/^[\d>=<≥≤ .\-+^]+$/.test(c) ? 'num' : ''}">${withSrc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
@@ -228,6 +231,7 @@
     });
     return h + '</div><div class="legend"><span><i class="sw" style="color:var(--exact)"></i>exact</span><span><i class="sw" style="color:var(--bound)"></i>bounds only</span><span><i class="sw" style="color:var(--none)"></i>nothing recorded</span></div>';
   }
+
   function viewFamily(f) {
     document.title = f.title + ' · ' + SITE.title;
     const items = [];
@@ -265,6 +269,7 @@
     view.innerHTML = `<header><h1>Sources</h1><p class="lede">Every number carries a source key. “Secondhand” means a maintainer has not yet read the primary source.</p></header>
       <ol class="refs">${ks.length ? ks.map(k => `<li>${fmt(SRC[k].cite)}${SRC[k].url ? ` <a href="${esc(SRC[k].url)}" target="_blank" rel="noopener">link</a>` : ''} <span class="mono meta">[${esc(k)}]</span></li>`).join('') : '<li class="empty">No sources yet.</li>'}</ol>`;
   }
+
   function viewContribute() {
     document.title = 'Contribute · ' + SITE.title;
     const repo = (SITE.repo || '').trim(), mail = (SITE.contactEmail || '').trim();
@@ -301,17 +306,7 @@
           <button type="submit" class="btn primary" ${mail ? '' : 'disabled'}>Send by email</button>
           ${repo ? '<button type="button" class="btn" id="f-gh">Open as GitHub issue</button>' : ''}
         </div>
-        ${mail ? `<p class="hint">“Send by email” opens your email app with the message filled in. If nothing opens (for example if you use webmail), email <strong>${esc(mail)}</strong> and paste in the details from the preview below.</p>`
-               : '<p class="hint">Email isn’t connected yet: the maintainer needs to set <code>contactEmail</code> in <code>site.json</code>.</p>'}
-        <details><summary>Preview of what will be sent</summary><pre id="f-prev" class="prev"></pre></details>
-      </form>
-      <h2>What happens next</h2>
-      <ol>
-        <li>A maintainer reads the source, confirms the claim, and checks that it beats the current record.</li>
-        <li>If it holds up, they add it to the archive and cite your source. Results that rest on a computer search get their certificate linked.</li>
-        <li>If something is unclear they may email you back, so use an address you check.</li>
-      </ol>
-      <p class="hint">This site stores nothing itself: the form only builds the message in your browser.</p>`;
+      </form>`;
     const val = id => $('#f-' + id).value.trim();
     const TYPES = { update: 'update', new: 'new number', correction: 'correction' };
     const gather = () => ({ type: val('type'), q: val('q'), lo: val('lo'), up: val('up'), src: val('src'), how: $('#f-how').value, notes: val('notes'), credit: val('credit') });
@@ -332,10 +327,8 @@
       if (d.type === 'correction' && !d.notes) return 'Please describe the correction in the notes box.';
       return '';
     };
-    const form = $('#cf'), err = $('#cerr'), prev = $('#f-prev');
-    const refresh = () => { const m = build(gather()); prev.textContent = 'Subject: ' + m.title + '\n\n' + m.body; };
-    form.addEventListener('input', () => { err.textContent = ''; refresh(); });
-    form.addEventListener('change', refresh);
+    const form = $('#cf'), err = $('#cerr');
+    form.addEventListener('input', () => { err.textContent = ''; });
     form.addEventListener('submit', ev => {
       ev.preventDefault();
       const d = gather(), msg = check(d);
@@ -351,7 +344,6 @@
       const m = build(d);
       window.open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(m.title)}&body=${encodeURIComponent(m.body)}&labels=data`, '_blank', 'noopener');
     });
-    refresh();
   }
 
   /* ---------- router ---------- */
