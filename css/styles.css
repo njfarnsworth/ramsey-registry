@@ -585,3 +585,61 @@ th {
 strong, b {
   font-weight: 500;
 }
+
+/* ---------- Compact numerical grid ---------- */
+
+.grid {
+  gap: 3px;
+  margin: 12px 0;
+}
+
+.grid .hd {
+  font-size: .75rem;
+  padding: 3px 0;
+  min-width: 0;
+}
+
+.grid .cell {
+  min-height: 44px;
+  min-width: 0;
+  padding: 4px 2px;
+  border-radius: 3px;
+  gap: 1px;
+}
+
+.grid .cell .big,
+.grid .cell .sub {
+  font-size: .76rem;
+  font-weight: 400;
+  line-height: 1.25;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+
+.grid .cell.exact .sub {
+  display: none;
+}
+
+.grid .cell:not(.exact):not(.bounds) {
+  background: transparent;
+  border-color: var(--line);
+  opacity: .5;
+}
+
+.grid-panel {
+  margin: 18px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.grid-panel > summary {
+  font-size: .95rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.grid-panel[open] .show-grid,
+.grid-panel:not([open]) .hide-grid {
+  display: none;
+}
