@@ -104,7 +104,7 @@
         {
           "side": "lower",
           "value": "13",
-          "by": "Van der Waerden-derived bound",
+          "by": "van der Waerden construction",
           "src": "conlon-farnsworth-robertson-2026"
         },
         {
@@ -171,7 +171,8 @@
         "value": "86",
         "src": "mouhib-upper-2026",
         "level": "secondhand",
-        "method": "Reported lower bound; primary attribution pending."
+        "method": "Derived via the van der Waerden reduction; underlying bound not independently verified.",
+        "by": "van der Waerden construction"
       },
       "upper": {
         "value": "3240153710264187520",
@@ -191,7 +192,7 @@
       "status": "bounds",
       "lower": {
         "value": "261",
-        "by": "Mouhib",
+        "by": "van der Waerden construction",
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "preprint",
@@ -207,7 +208,7 @@
       "status": "bounds",
       "lower": {
         "value": "469",
-        "by": "Derived from Baur",
+        "by": "van der Waerden construction",
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "secondhand",
@@ -224,7 +225,7 @@
       "status": "bounds",
       "lower": {
         "value": "597",
-        "by": "Mouhib",
+        "by": "van der Waerden construction",
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "preprint",
@@ -240,7 +241,7 @@
       "status": "bounds",
       "lower": {
         "value": "1810",
-        "by": "Mouhib",
+        "by": "van der Waerden construction",
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "preprint",
@@ -274,7 +275,7 @@
         {
           "side": "lower",
           "value": "12",
-          "by": "Van der Waerden-derived bound",
+          "by": "van der Waerden construction",
           "src": "conlon-farnsworth-robertson-2026"
         },
         {
@@ -565,7 +566,7 @@
       "status": "bounds",
       "lower": {
         "value": "500339",
-        "by": "Derived from Kim",
+        "by": "van der Waerden construction",
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "secondhand",
@@ -598,7 +599,7 @@
       "status": "bounds",
       "lower": {
         "value": "1115220",
-        "by": "Derived from Kim",
+        "by": "van der Waerden construction",
         "year": 2026,
         "src": "mouhib-more-2026",
         "level": "secondhand",
