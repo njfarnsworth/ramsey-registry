@@ -1,0 +1,23 @@
+{
+  "id": "",
+  "params": {},
+  "status": "bounds",
+  "lower": {
+    "value": "",
+    "by": "",
+    "year": null,
+    "src": "",
+    "level": "",
+    "method": ""
+  },
+  "upper": {
+    "value": "",
+    "by": "",
+    "year": null,
+    "src": "",
+    "level": "",
+    "method": ""
+  },
+  "history": [],
+  "notes": ""
+}
