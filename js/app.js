@@ -1,3 +1,42 @@
+
+
+
+
+
+
+R
+(
+m
+,
+n
+)
+N
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -364,7 +403,7 @@
     let h = `
       <div class="grid"
            style="grid-template-columns:
-             72px repeat(${g.cols.length}, minmax(110px, 1fr))">
+             44px repeat(${g.cols.length}, minmax(48px, 1fr))">
         <div></div>`;
 
     h += g.cols.map(c =>
@@ -495,7 +534,15 @@
         <p class="lede">${fmt(f.description || '')}</p>
       </header>
 
-      ${renderGrid(f)}
+      ${f.grid ? `
+  <details class="grid-panel" open>
+    <summary>
+      <span class="show-grid">Show numerical table</span>
+      <span class="hide-grid">Hide numerical table</span>
+    </summary>
+    ${renderGrid(f)}
+  </details>
+` : ''}
 
       <h2>Entries</h2>
 
@@ -990,3 +1037,7 @@
     });
 
 })();
+
+
+
+
