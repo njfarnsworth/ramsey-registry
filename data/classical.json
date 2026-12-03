@@ -5,7 +5,7 @@
   "description": "The Ramsey number $R(m,n)$ is the smallest positive integer $N$ such that every red-blue coloring of the edges of $K_N$ contains a red $K_m$ or a blue $K_n$.",
   "grid": {
     "rowParam": "m",
-    "colParam": "n",
+    "colParam": "n", 
     "rows": [
       3,
       4,
