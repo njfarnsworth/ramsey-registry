@@ -1,0 +1,16 @@
+{
+  "id": "",
+  "title": "",
+  "notation": "",
+  "description": "",
+  "grid": {
+    "rowParam": "",
+    "colParam": "",
+    "rows": [],
+    "cols": [],
+    "symmetric": false
+  },
+  "entries": [],
+  "general": [],
+  "tables": []
+}
