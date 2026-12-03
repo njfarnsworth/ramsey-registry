@@ -1,71 +1,635 @@
 #!/usr/bin/env python3
-"""Validate a data directory (default: data/). Usage: python3 validate.py [dir]
 
-Expects <dir>/sources.json, <dir>/index.json and the family files it lists.
-Exit code 1 on any problem.
+"""Validate Ramsey Registry data.
+
+Usage:
+    python3 validate.py
+    python3 validate.py data
 """
-import json, math, re, sys, os
 
-root = sys.argv[1] if len(sys.argv) > 1 else "data"
-site = json.load(open("site.json", encoding="utf-8"))
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data"
+
+errors = []
+warnings = []
+
+
+# ---------- Reporting ----------
+
+def error(message):
+    errors.append(message)
+
+
+def warn(message):
+    warnings.append(message)
+
+
+# ---------- JSON loading ----------
+
+def unique_keys(pairs):
+    result = {}
+
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+
+        result[key] = value
+
+    return result
+
+
+def load_json(path):
+    try:
+        with path.open(encoding="utf-8") as file:
+            return json.load(
+                file,
+                object_pairs_hook=unique_keys
+            )
+
+    except (OSError, ValueError) as exc:
+        error(f"{path}: {exc}")
+        return None
+
+
+# ---------- Configuration ----------
+
+site = load_json(ROOT / "site.json")
+sources = load_json(DATA / "sources.json")
+index = load_json(DATA / "index.json")
+
+if not isinstance(site, dict):
+    error("Invalid site.json")
+    site = {}
+
+if not isinstance(sources, dict):
+    error("Invalid sources.json")
+    sources = {}
+
+if not isinstance(index, dict):
+    error("Invalid index.json")
+    index = {}
+
 levels = site.get("levels", {})
-errs = []
 
-def load(name):
-    return json.load(open(os.path.join(root, name), encoding="utf-8"))
 
-srcs = load("sources.json")
-index = load("index.json")
-ids = set()
+# ---------- Source validation ----------
 
-def chk_src(where, key):
-    if key not in srcs:
-        errs.append(f"{where}: unknown source key '{key}'")
+def check_source(where, key):
+    if not key:
+        warn(f"{where}: no source specified")
 
-def lg(b):
-    if not b: return None
-    if b.get("num") is not None: return math.log10(b["num"])
-    return b.get("log10")
+    elif key not in sources:
+        error(f"{where}: unknown source '{key}'")
 
-for item in index.get("families", []):
-    f = load(item["file"])
-    fid = f.get("id")
-    if not fid or fid in ids: errs.append(f"{item['file']}: missing or duplicate family id")
-    ids.add(fid)
-    for k in ("title", "entries"):
-        if k not in f: errs.append(f"{fid}: missing '{k}'")
-    for e in f.get("entries", []):
-        i = f"{fid}/{e.get('id', '?')}"
-        if e.get("status") not in ("exact", "bounds"):
-            errs.append(f"{i}: status must be 'exact' or 'bounds'")
-        for side in ("lower", "upper"):
-            b = e.get(side)
-            if b:
-                chk_src(f"{i}.{side}", b.get("src"))
-                if b.get("level") not in levels:
-                    errs.append(f"{i}.{side}: level '{b.get('level')}' not in site.json levels")
-            hs = [h for h in e.get("history", []) if h.get("side") == side]
-            for h in hs: chk_src(f"{i}.history", h.get("src"))
-            if hs and b and hs[-1]["value"] != b["value"]:
-                errs.append(f"{i}: last {side} history item ({hs[-1]['value']}) != current {side} ({b['value']})")
-        lo, up = lg(e.get("lower")), lg(e.get("upper"))
-        if lo is not None and up is not None and lo > up + 1e-9:
-            errs.append(f"{i}: lower bound exceeds upper bound")
-    g = f.get("grid")
-    if g:
-        for k in ("rowParam", "rows", "colParam", "cols"):
-            if k not in g: errs.append(f"{fid}.grid: missing '{k}'")
-    for x in f.get("general", []):
-        chk_src(f"{fid}/general '{x.get('id')}'", x.get("src"))
-    for t in f.get("tables", []):
-        w = len(t.get("columns", []))
-        for r in t.get("rows", []):
-            if len(r) != w:
-                errs.append(f"{fid}/table '{t.get('title')}': row has {len(r)} cells, expected {w}")
-            for c in r:
-                for k in re.findall(r"\[\[([\w-]+)\]\]", c): chk_src(f"{fid}/table '{t.get('title')}'", k)
-        for k in re.findall(r"\[\[([\w-]+)\]\]", t.get("desc", "")): chk_src(f"{fid}/table desc", k)
 
-if errs:
-    print("\n".join("ERROR: " + x for x in errs)); sys.exit(1)
-print(f"{root}: OK ({len(ids)} families, {len(srcs)} sources)")
+def check_inline_sources(where, text):
+    if not isinstance(text, str):
+        return
+
+    for key in re.findall(r"\[\[([\w-]+)\]\]", text):
+        check_source(where, key)
+
+
+# ---------- Numerical utilities ----------
+
+def integer(value):
+    text = str(value).strip()
+
+    if re.fullmatch(r"[0-9]+", text):
+        return int(text)
+
+    return None
+
+
+def log_value(bound):
+    if not isinstance(bound, dict):
+        return None
+
+    value = integer(bound.get("value"))
+
+    if value is not None and value > 0:
+        return math.log10(value)
+
+    num = bound.get("num")
+
+    if isinstance(num, (int, float)) and num > 0:
+        return math.log10(num)
+
+    log10 = bound.get("log10")
+
+    if isinstance(log10, (int, float)):
+        return log10
+
+    return None
+
+
+# ---------- Bound validation ----------
+
+def check_bound(bound, where):
+
+    if not isinstance(bound, dict):
+        error(f"{where}: invalid bound structure")
+        return
+
+    value = bound.get("value")
+
+    if value is None or value == "":
+        error(f"{where}: missing value")
+
+    number = integer(value)
+
+    if number is not None and number < 1:
+        error(f"{where}: value must be positive")
+
+    level = bound.get("level")
+
+    if not level:
+        warn(f"{where}: no verification level")
+
+    elif level not in levels:
+        error(f"{where}: invalid verification level '{level}'")
+
+    check_source(where, bound.get("src"))
+
+
+# ---------- Entry validation ----------
+
+def check_entry(entry, fid, grid, ids, positions):
+
+    if not isinstance(entry, dict):
+        error(f"{fid}: invalid numerical entry")
+        return
+
+    eid = entry.get("id")
+    where = f"{fid}/{eid or '?'}"
+
+    if not isinstance(eid, str) or not eid:
+        error(f"{where}: missing or invalid entry ID")
+
+    elif eid in ids:
+        error(f"{where}: duplicate entry ID")
+
+    else:
+        ids.add(eid)
+
+    status = entry.get("status")
+
+    if status not in ("exact", "bounds"):
+        error(f"{where}: invalid status")
+
+    lower = entry.get("lower")
+    upper = entry.get("upper")
+
+    if lower is None and upper is None:
+        error(f"{where}: no numerical value or bound")
+
+    if status == "exact" and lower is None:
+        error(f"{where}: missing exact value")
+
+    for side in ("lower", "upper"):
+        bound = entry.get(side)
+
+        if bound is not None:
+            check_bound(bound, f"{where}.{side}")
+
+    # Compare integer values directly, without rounding.
+
+    lo = (
+        integer(lower.get("value"))
+        if isinstance(lower, dict)
+        else None
+    )
+
+    up = (
+        integer(upper.get("value"))
+        if isinstance(upper, dict)
+        else None
+    )
+
+    if lo is not None and up is not None:
+
+        if lo > up:
+            error(f"{where}: lower bound exceeds upper bound")
+
+        if status == "exact" and lo != up:
+            error(f"{where}: inconsistent exact values")
+
+        if status == "bounds" and lo == up:
+            warn(f"{where}: matching bounds; consider exact status")
+
+    else:
+        # Retain support for older logarithmic fields.
+
+        log_lo = log_value(lower)
+        log_up = log_value(upper)
+
+        if (
+            log_lo is not None
+            and log_up is not None
+            and log_lo > log_up + 1e-9
+        ):
+            error(f"{where}: lower bound exceeds upper bound")
+
+    # Check grid parameters and symmetric duplicates.
+
+    if grid:
+
+        params = entry.get("params", {})
+
+        if not isinstance(params, dict):
+            error(f"{where}: invalid parameters")
+
+        else:
+            a = params.get(grid.get("rowParam"))
+            b = params.get(grid.get("colParam"))
+
+            if a is None or b is None:
+                error(f"{where}: missing grid parameters")
+
+            elif type(a) is not int or type(b) is not int:
+                error(f"{where}: parameters must be integers")
+
+            elif a < 1 or b < 1:
+                error(f"{where}: parameters must be positive")
+
+            else:
+                position = (a, b)
+
+                if grid.get("symmetric"):
+                    position = tuple(sorted(position))
+
+                    if a < b:
+                        warn(
+                            f"{where}: noncanonical symmetric entry"
+                        )
+
+                if position in positions:
+                    error(f"{where}: duplicate grid position")
+
+                positions.add(position)
+
+    # Check historical records.
+
+    history = entry.get("history", [])
+
+    if not isinstance(history, list):
+        error(f"{where}: history must be an array")
+        return
+
+    valid_history = []
+
+    for record in history:
+
+        if not isinstance(record, dict):
+            error(f"{where}: invalid historical record")
+            continue
+
+        if record.get("side") not in ("lower", "upper"):
+            error(f"{where}: invalid historical bound type")
+            continue
+
+        if record.get("value") is None or record.get("value") == "":
+            error(f"{where}: missing historical value")
+
+        check_source(
+            f"{where}.history",
+            record.get("src")
+        )
+
+        valid_history.append(record)
+
+    for side in ("lower", "upper"):
+
+        records = [
+            h for h in valid_history
+            if h.get("side") == side
+        ]
+
+        current = entry.get(side)
+
+        if records and isinstance(current, dict):
+
+            previous = records[-1].get("value")
+            value = current.get("value")
+
+            if str(previous) != str(value):
+                warn(
+                    f"{where}: last {side} history item "
+                    f"({previous}) differs from current bound "
+                    f"({value})"
+                )
+
+        # Check whether historical bounds improve monotonically.
+
+        previous = None
+
+        for record in records:
+
+            value = integer(record.get("value"))
+
+            if value is None:
+                previous = None
+                continue
+
+            if previous is not None:
+
+                if side == "lower" and value < previous:
+                    warn(
+                        f"{where}: historical lower bound decreases"
+                    )
+
+                if side == "upper" and value > previous:
+                    warn(
+                        f"{where}: historical upper bound increases"
+                    )
+
+            previous = value
+
+    check_inline_sources(
+        f"{where}.notes",
+        entry.get("notes", "")
+    )
+
+
+# ---------- Grid validation ----------
+
+def check_grid(grid, fid):
+
+    if not isinstance(grid, dict):
+        error(f"{fid}: invalid grid")
+        return False
+
+    for key in ("rowParam", "colParam", "rows", "cols"):
+
+        if key not in grid:
+            error(f"{fid}.grid: missing '{key}'")
+
+    if not grid.get("rowParam") or not grid.get("colParam"):
+        error(f"{fid}.grid: missing parameter names")
+        return False
+
+    if grid["rowParam"] == grid["colParam"]:
+        error(f"{fid}.grid: identical parameter names")
+
+    for axis in ("rows", "cols"):
+
+        values = grid.get(axis, [])
+
+        if not isinstance(values, list) or not values:
+            error(f"{fid}.grid: invalid {axis}")
+            continue
+
+        if any(type(x) is not int or x < 1 for x in values):
+            error(f"{fid}.grid: invalid values in {axis}")
+            continue
+
+        if len(values) != len(set(values)):
+            error(f"{fid}.grid: duplicate {axis}")
+
+    return True
+
+
+# ---------- General results ----------
+
+def check_general(results, fid):
+
+    if not isinstance(results, list):
+        error(f"{fid}: general must be an array")
+        return
+
+    ids = set()
+
+    for result in results:
+
+        if not isinstance(result, dict):
+            error(f"{fid}: invalid general result")
+            continue
+
+        rid = result.get("id")
+        where = f"{fid}/general/{rid or '?'}"
+
+        if not isinstance(rid, str) or not rid:
+            error(f"{where}: missing or invalid result name")
+
+        elif rid in ids:
+            error(f"{where}: duplicate general result")
+
+        else:
+            ids.add(rid)
+
+        if not result.get("statement"):
+            error(f"{where}: missing statement")
+
+        level = result.get("level")
+
+        if level and level not in levels:
+            error(f"{where}: invalid verification level")
+
+        check_source(where, result.get("src"))
+
+        check_inline_sources(
+            where,
+            result.get("statement", "")
+        )
+
+        check_inline_sources(
+            where,
+            result.get("notes", "")
+        )
+
+
+# ---------- Supplementary tables ----------
+
+def check_tables(tables, fid):
+
+    if not isinstance(tables, list):
+        error(f"{fid}: tables must be an array")
+        return
+
+    for table in tables:
+
+        if not isinstance(table, dict):
+            error(f"{fid}: invalid table")
+            continue
+
+        title = table.get("title", "?")
+        where = f"{fid}/table/{title}"
+
+        columns = table.get("columns", [])
+        rows = table.get("rows", [])
+
+        if not isinstance(columns, list):
+            error(f"{where}: invalid columns")
+            continue
+
+        if not isinstance(rows, list):
+            error(f"{where}: invalid rows")
+            continue
+
+        width = len(columns)
+
+        for row in rows:
+
+            if not isinstance(row, list):
+                error(f"{where}: invalid table row")
+                continue
+
+            if len(row) != width:
+                error(
+                    f"{where}: row has {len(row)} cells, "
+                    f"expected {width}"
+                )
+
+            for cell in row:
+                check_inline_sources(where, cell)
+
+        check_inline_sources(
+            where,
+            table.get("desc", "")
+        )
+
+
+# ---------- Family validation ----------
+
+def check_family(family, filename):
+
+    if not isinstance(family, dict):
+        error(f"{filename}: invalid family structure")
+        return
+
+    fid = family.get("id", filename)
+
+    for key in ("id", "title", "description"):
+
+        if not family.get(key):
+            error(f"{fid}: missing '{key}'")
+
+    grid = family.get("grid")
+
+    if grid is not None:
+
+        if not check_grid(grid, fid):
+            grid = None
+
+    entries = family.get("entries")
+
+    if not isinstance(entries, list):
+        error(f"{fid}: entries must be an array")
+        entries = []
+
+    ids = set()
+    positions = set()
+
+    for entry in entries:
+
+        check_entry(
+            entry,
+            fid,
+            grid,
+            ids,
+            positions
+        )
+
+    check_general(
+        family.get("general", []),
+        fid
+    )
+
+    check_tables(
+        family.get("tables", []),
+        fid
+    )
+
+    check_inline_sources(
+        fid,
+        family.get("description", "")
+    )
+
+
+# ---------- Main validation ----------
+
+def main():
+
+    family_ids = set()
+    filenames = set()
+
+    families = index.get("families", [])
+
+    if not isinstance(families, list):
+        error("index.json: families must be an array")
+        families = []
+
+    for item in families:
+
+        if not isinstance(item, dict):
+            error("Invalid family index entry")
+            continue
+
+        filename = item.get("file")
+
+        if not isinstance(filename, str) or not filename:
+            error("Missing family filename")
+            continue
+
+        if filename in filenames:
+            error(f"Duplicate family file: {filename}")
+            continue
+
+        filenames.add(filename)
+
+        path = (DATA / filename).resolve()
+
+        if not path.is_relative_to(DATA.resolve()):
+            error(f"Invalid family path: {filename}")
+            continue
+
+        family = load_json(path)
+
+        if family is None:
+            continue
+
+        if isinstance(family, dict):
+
+            fid = family.get("id")
+
+            if not isinstance(fid, str) or not fid:
+                error(f"{filename}: missing or invalid family ID")
+
+            elif fid in family_ids:
+                error(f"Duplicate family ID: {fid}")
+
+            else:
+                family_ids.add(fid)
+
+        check_family(family, filename)
+
+        print(f"Checked {filename}")
+
+    print("\n--- Validation summary ---\n")
+
+    for message in warnings:
+        print(f"WARNING: {message}")
+
+    for message in errors:
+        print(f"ERROR: {message}")
+
+    print(f"\nFamilies: {len(family_ids)}")
+    print(f"Sources: {len(sources)}")
+    print(f"Warnings: {len(warnings)}")
+    print(f"Errors: {len(errors)}")
+
+    if errors:
+        print("\nValidation failed.")
+        sys.exit(1)
+
+    print("\nValidation passed.")
+
+
+if __name__ == "__main__":
+    main()
