@@ -1,12 +1,18 @@
-name: Validate Registry Data
+name: Validate and Deploy Registry
 
 on:
   push:
+    branches: ["main"]
   pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: registry-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
@@ -23,3 +29,40 @@ jobs:
 
       - name: Validate registry
         run: python3 validate.py
+
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+          cp index.html site.json _site/
+          cp -r css js data editor _site/
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
