@@ -105,7 +105,7 @@
           "side": "lower",
           "value": "13",
           "by": "van der Waerden construction",
-          "src": "conlon-farnsworth-robertson-2026"
+          "attribution": "vdw"
         },
         {
           "side": "lower",
@@ -169,10 +169,10 @@
       "status": "bounds",
       "lower": {
         "value": "86",
-        "src": "vdw-construction",
         "level": "secondhand",
         "method": "Derived via the van der Waerden reduction; underlying bound not independently verified.",
-        "by": "van der Waerden construction"
+        "by": "van der Waerden construction",
+        "attribution": "vdw"
       },
       "upper": {
         "value": "3240153710264187520",
@@ -193,10 +193,9 @@
       "lower": {
         "value": "261",
         "by": "van der Waerden construction",
-        "year": 2026,
-        "src": "mouhib-more-2026",
         "level": "preprint",
-        "method": "Derived from $W(8,3)>522$."
+        "method": "Derived from $W(8,3)>522$.",
+        "attribution": "vdw"
       }
     },
     {
@@ -209,10 +208,9 @@
       "lower": {
         "value": "469",
         "by": "van der Waerden construction",
-        "year": 2026,
-        "src": "mouhib-more-2026",
         "level": "secondhand",
-        "method": "Derived from Baur's certificate $W(10,3)>938$."
+        "method": "Derived from Baur's certificate $W(10,3)>938$.",
+        "attribution": "vdw"
       },
       "notes": "The underlying van der Waerden certificate is attributed to Baur. The Hales–Jewett consequence is reported by Mouhib."
     },
@@ -226,10 +224,9 @@
       "lower": {
         "value": "597",
         "by": "van der Waerden construction",
-        "year": 2026,
-        "src": "mouhib-more-2026",
         "level": "preprint",
-        "method": "Derived from $W(11,3)>1193$."
+        "method": "Derived from $W(11,3)>1193$.",
+        "attribution": "vdw"
       }
     },
     {
@@ -242,10 +239,9 @@
       "lower": {
         "value": "1810",
         "by": "van der Waerden construction",
-        "year": 2026,
-        "src": "mouhib-more-2026",
         "level": "preprint",
-        "method": "Derived from $W(17,3)>3620$."
+        "method": "Derived from $W(17,3)>3620$.",
+        "attribution": "vdw"
       }
     },
     {
@@ -276,7 +272,7 @@
           "side": "lower",
           "value": "12",
           "by": "van der Waerden construction",
-          "src": "conlon-farnsworth-robertson-2026"
+          "attribution": "vdw"
         },
         {
           "side": "lower",
@@ -567,10 +563,9 @@
       "lower": {
         "value": "500339",
         "by": "van der Waerden construction",
-        "year": 2026,
-        "src": "mouhib-more-2026",
         "level": "secondhand",
-        "method": "Derived from Kim's bound $W(3,9)>4002705$."
+        "method": "Derived from Kim's bound $W(3,9)>4002705$.",
+        "attribution": "vdw"
       },
       "notes": "The underlying van der Waerden bound is attributed to Kim. The Hales–Jewett consequence is reported by Mouhib."
     },
@@ -600,10 +595,9 @@
       "lower": {
         "value": "1115220",
         "by": "van der Waerden construction",
-        "year": 2026,
-        "src": "mouhib-more-2026",
         "level": "secondhand",
-        "method": "Derived from Kim's bound $W(3,10)>10036978$."
+        "method": "Derived from Kim's bound $W(3,10)>10036978$.",
+        "attribution": "vdw"
       },
       "notes": "The underlying van der Waerden bound is attributed to Kim. The Hales–Jewett consequence is reported by Mouhib."
     },
