@@ -121,9 +121,6 @@
           ${lv(b.level)}
         </div>
 
-        ${b.method
-          ? `<div class="meta">${fmt(b.method)}</div>`
-          : ''}
       </div>
     </div>`;
   }
