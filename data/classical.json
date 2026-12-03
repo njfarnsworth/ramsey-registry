@@ -6,70 +6,2902 @@
   "grid": {
     "rowParam": "m",
     "colParam": "n",
-    "rows": [3, 4, 5],
-    "cols": [3, 4, 5],
+    "rows": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cols": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
     "symmetric": true
   },
   "entries": [
     {
       "id": "R(3,3)",
-      "params": {"m": 3, "n": 3},
+      "params": {
+        "m": 3,
+        "n": 3
+      },
       "status": "exact",
       "lower": {
         "value": "6",
-        "src": "radziszowski"
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia."
       }
     },
     {
       "id": "R(4,3)",
-      "params": {"m": 4, "n": 3},
+      "params": {
+        "m": 4,
+        "n": 3
+      },
       "status": "exact",
       "lower": {
         "value": "9",
-        "src": "radziszowski"
+        "src": "ramsey-gg",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GG]. Primary paper not independently checked.",
+        "by": "R.E. Greenwood and A.M. Gleason",
+        "year": 1955
       }
     },
     {
       "id": "R(4,4)",
-      "params": {"m": 4, "n": 4},
+      "params": {
+        "m": 4,
+        "n": 4
+      },
       "status": "exact",
       "lower": {
         "value": "18",
-        "src": "radziszowski"
+        "src": "ramsey-gg",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GG]. Primary paper not independently checked.",
+        "by": "R.E. Greenwood and A.M. Gleason",
+        "year": 1955
       }
     },
     {
       "id": "R(5,3)",
-      "params": {"m": 5, "n": 3},
+      "params": {
+        "m": 5,
+        "n": 3
+      },
       "status": "exact",
       "lower": {
         "value": "14",
-        "src": "radziszowski"
+        "src": "ramsey-gg",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GG]. Primary paper not independently checked.",
+        "by": "R.E. Greenwood and A.M. Gleason",
+        "year": 1955
       }
     },
     {
       "id": "R(5,4)",
-      "params": {"m": 5, "n": 4},
+      "params": {
+        "m": 5,
+        "n": 4
+      },
       "status": "exact",
       "lower": {
         "value": "25",
-        "src": "radziszowski"
+        "src": "ramsey-ka1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ka1]. Primary paper not independently checked.",
+        "by": "J.G. Kalbfleisch",
+        "year": 1965
+      },
+      "upper": {
+        "value": "25",
+        "src": "ramsey-mr4",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [MR4]. Primary paper not independently checked.",
+        "by": "B.D. McKay and S.P. Radziszowski",
+        "year": 1995
       }
     },
     {
       "id": "R(5,5)",
-      "params": {"m": 5, "n": 5},
+      "params": {
+        "m": 5,
+        "n": 5
+      },
       "status": "bounds",
       "lower": {
         "value": "43",
-        "src": "radziszowski"
+        "src": "ramsey-ex4",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ex4]. Primary paper not independently checked.",
+        "by": "G. Exoo",
+        "year": 1989
       },
       "upper": {
         "value": "46",
-        "src": "radziszowski"
+        "src": "ramsey-anm4",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [AnM4]. Primary paper not independently checked.",
+        "by": "Angeltveit and McKay",
+        "year": 2026
+      },
+      "history": [
+        {
+          "side": "upper",
+          "value": "49",
+          "src": "ramsey-mr5",
+          "year": 1997,
+          "by": "McKay and Radziszowski"
+        },
+        {
+          "side": "upper",
+          "value": "48",
+          "src": "ramsey-anm1",
+          "year": 2016,
+          "by": "Angeltveit and McKay"
+        },
+        {
+          "side": "upper",
+          "value": "46",
+          "src": "ramsey-anm4",
+          "year": 2023,
+          "by": "Angeltveit and McKay"
+        }
+      ]
+    },
+    {
+      "id": "R(6,3)",
+      "params": {
+        "m": 6,
+        "n": 3
+      },
+      "status": "exact",
+      "lower": {
+        "value": "18",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kéry]."
+      }
+    },
+    {
+      "id": "R(6,4)",
+      "params": {
+        "m": 6,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "36",
+        "src": "ramsey-ex19",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ex19]. Primary paper not independently checked.",
+        "by": "G. Exoo",
+        "year": 2012
+      },
+      "upper": {
+        "value": "40",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(6,5)",
+      "params": {
+        "m": 6,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "59",
+        "src": "ramsey-ex25",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ex25]. Primary paper not independently checked.",
+        "by": "G. Exoo",
+        "year": 2023
+      },
+      "upper": {
+        "value": "85",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(6,6)",
+      "params": {
+        "m": 6,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "102",
+        "src": "ramsey-ka2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ka2]. Primary paper not independently checked.",
+        "by": "J.G. Kalbfleisch"
+      },
+      "upper": {
+        "value": "160",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(7,3)",
+      "params": {
+        "m": 7,
+        "n": 3
+      },
+      "status": "exact",
+      "lower": {
+        "value": "23",
+        "src": "ramsey-ka2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ka2]. Primary paper not independently checked.",
+        "by": "J.G. Kalbfleisch"
+      },
+      "upper": {
+        "value": "23",
+        "src": "ramsey-gry",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GrY]. Primary paper not independently checked.",
+        "by": "J.E. Graver and J. Yackel",
+        "year": 1968
+      }
+    },
+    {
+      "id": "R(7,4)",
+      "params": {
+        "m": 7,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "49",
+        "src": "ramsey-ex3",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ex3]. Primary paper not independently checked.",
+        "by": "G. Exoo",
+        "year": 1989
+      },
+      "upper": {
+        "value": "58",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(7,5)",
+      "params": {
+        "m": 7,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "80",
+        "src": "ramsey-caet",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [CaET]. Primary paper not independently checked.",
+        "by": "N.J. Calkin",
+        "year": 1997
+      },
+      "upper": {
+        "value": "133",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(7,6)",
+      "params": {
+        "m": 7,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "115",
+        "src": "ramsey-ext",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [ExT]. Primary paper not independently checked.",
+        "by": "G. Exoo and M. Tatarevic",
+        "year": 2015
+      },
+      "upper": {
+        "value": "270",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(7,7)",
+      "params": {
+        "m": 7,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "205",
+        "src": "ramsey-math",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Math]. Primary paper not independently checked.",
+        "by": "R. Mathon",
+        "year": 1987
+      },
+      "upper": {
+        "value": "492",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(8,3)",
+      "params": {
+        "m": 8,
+        "n": 3
+      },
+      "status": "exact",
+      "lower": {
+        "value": "28",
+        "src": "ramsey-gr",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GR]. Primary paper not independently checked.",
+        "by": "C. Grinstead and S. Roberts",
+        "year": 1982
+      },
+      "upper": {
+        "value": "28",
+        "src": "ramsey-mcz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [McZ]. Primary paper not independently checked.",
+        "by": "B.D. McKay and Zhang Ke Min",
+        "year": 1992
+      }
+    },
+    {
+      "id": "R(8,4)",
+      "params": {
+        "m": 8,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "59",
+        "src": "ramsey-ext",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [ExT]. Primary paper not independently checked.",
+        "by": "G. Exoo and M. Tatarevic",
+        "year": 2015
+      },
+      "upper": {
+        "value": "79",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(8,5)",
+      "params": {
+        "m": 8,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "101",
+        "src": "ramsey-hakr1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HaKr1]. Primary paper not independently checked.",
+        "by": "H. Harborth and S. Krause",
+        "year": 2003
+      },
+      "upper": {
+        "value": "193",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(8,6)",
+      "params": {
+        "m": 8,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "134",
+        "src": "ramsey-ext",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [ExT]. Primary paper not independently checked.",
+        "by": "G. Exoo and M. Tatarevic",
+        "year": 2015
+      },
+      "upper": {
+        "value": "423",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(8,7)",
+      "params": {
+        "m": 8,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "219",
+        "src": "ramsey-tat",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Tat]. Primary paper not independently checked.",
+        "by": "M. Tatarevic",
+        "year": 2020
+      },
+      "upper": {
+        "value": "832",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(8,8)",
+      "params": {
+        "m": 8,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "282",
+        "src": "ramsey-burr",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [BurR]. Primary paper not independently checked.",
+        "by": "J.P. Burling and S.W. Reyner",
+        "year": 1972
+      },
+      "upper": {
+        "value": "1518",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(9,3)",
+      "params": {
+        "m": 9,
+        "n": 3
+      },
+      "status": "exact",
+      "lower": {
+        "value": "36",
+        "src": "ramsey-ka2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ka2]. Primary paper not independently checked.",
+        "by": "J.G. Kalbfleisch"
+      },
+      "upper": {
+        "value": "36",
+        "src": "ramsey-gr",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GR]. Primary paper not independently checked.",
+        "by": "C. Grinstead and S. Roberts",
+        "year": 1982
+      }
+    },
+    {
+      "id": "R(9,4)",
+      "params": {
+        "m": 9,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "73",
+        "src": "ramsey-ex16",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ex16]. Primary paper not independently checked.",
+        "by": "G. Exoo"
+      },
+      "upper": {
+        "value": "105",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(9,5)",
+      "params": {
+        "m": 9,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "133",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "282",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(9,6)",
+      "params": {
+        "m": 9,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "183",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "651",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(9,7)",
+      "params": {
+        "m": 9,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "252",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "1368",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(9,8)",
+      "params": {
+        "m": 9,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "329",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "2662",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(9,9)",
+      "params": {
+        "m": 9,
+        "n": 9
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "565",
+        "src": "ramsey-math",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Math]. Primary paper not independently checked.",
+        "by": "R. Mathon",
+        "year": 1987
+      },
+      "upper": {
+        "value": "4956",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(10,3)",
+      "params": {
+        "m": 10,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "40",
+        "src": "ramsey-ex5",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ex5]. Primary paper not independently checked.",
+        "by": "G. Exoo",
+        "year": 1989
+      },
+      "upper": {
+        "value": "41",
+        "src": "ramsey-ang1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ang1]. Primary paper not independently checked.",
+        "by": "V. Angeltveit",
+        "year": 2025
+      }
+    },
+    {
+      "id": "R(10,4)",
+      "params": {
+        "m": 10,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "92",
+        "src": "ramsey-hakr1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HaKr1]. Primary paper not independently checked.",
+        "by": "H. Harborth and S. Krause",
+        "year": 2003
+      },
+      "upper": {
+        "value": "135",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(10,5)",
+      "params": {
+        "m": 10,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "149",
+        "src": "ramsey-ext",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [ExT]. Primary paper not independently checked.",
+        "by": "G. Exoo and M. Tatarevic",
+        "year": 2015
+      },
+      "upper": {
+        "value": "381",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(10,6)",
+      "params": {
+        "m": 10,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "204",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "944",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(10,7)",
+      "params": {
+        "m": 10,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "292",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "2119",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(10,8)",
+      "params": {
+        "m": 10,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "343",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "4402",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(10,9)",
+      "params": {
+        "m": 10,
+        "n": 9
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "581",
+        "src": "ramsey-xsr2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [XSR2]. Primary paper not independently checked.",
+        "by": "Xiaodong Xu",
+        "year": 2011
+      },
+      "upper": {
+        "value": "8675",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(10,10)",
+      "params": {
+        "m": 10,
+        "n": 10
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "798",
+        "src": "ramsey-math",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Math]. Primary paper not independently checked.",
+        "by": "R. Mathon",
+        "year": 1987
+      },
+      "upper": {
+        "value": "16064",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(11,3)",
+      "params": {
+        "m": 11,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "47",
+        "src": "ramsey-ex20",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Ex20]. Primary paper not independently checked.",
+        "by": "G. Exoo",
+        "year": 2013
+      },
+      "upper": {
+        "value": "50",
+        "src": "ramsey-goer1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GoeR1]. Primary paper not independently checked.",
+        "by": "J. Goedgebeur and S.P. Radziszowski",
+        "year": 2013
+      }
+    },
+    {
+      "id": "R(11,4)",
+      "params": {
+        "m": 11,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "102",
+        "src": "ramsey-ext",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [ExT]. Primary paper not independently checked.",
+        "by": "G. Exoo and M. Tatarevic",
+        "year": 2015
+      },
+      "upper": {
+        "value": "170",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(11,5)",
+      "params": {
+        "m": 11,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "183",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "511",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(11,6)",
+      "params": {
+        "m": 11,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "262",
+        "src": "ramsey-tat",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Tat]. Primary paper not independently checked.",
+        "by": "M. Tatarevic",
+        "year": 2020
+      },
+      "upper": {
+        "value": "1346",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(11,7)",
+      "params": {
+        "m": 11,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "405",
+        "src": "ramsey-xxer",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [XXER]. Primary paper not independently checked.",
+        "by": "Xu Xiaodong",
+        "year": 2004
+      },
+      "upper": {
+        "value": "3197",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(11,8)",
+      "params": {
+        "m": 11,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "457",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [2.3.i]."
+      },
+      "upper": {
+        "value": "7040",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(11,9)",
+      "params": {
+        "m": 11,
+        "n": 9
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "14631",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(11,10)",
+      "params": {
+        "m": 11,
+        "n": 10
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "45881",
+        "src": "ramsey-hwsyzh",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HWSYZH]. Primary paper not independently checked.",
+        "by": "(also abbreviated as HW+) Huang Yi Ru",
+        "year": 2007
+      }
+    },
+    {
+      "id": "R(11,11)",
+      "params": {
+        "m": 11,
+        "n": 11
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1597",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [2.2.c]."
+      }
+    },
+    {
+      "id": "R(12,3)",
+      "params": {
+        "m": 12,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "53",
+        "src": "ramsey-kol1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kol1]. Primary paper not independently checked.",
+        "by": "M. Kolodyazhny",
+        "year": 2015
+      },
+      "upper": {
+        "value": "59",
+        "src": "ramsey-les",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Les]. Primary paper not independently checked.",
+        "by": "A. Lesser",
+        "year": 2001
+      }
+    },
+    {
+      "id": "R(12,4)",
+      "params": {
+        "m": 12,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "128",
+        "src": "ramsey-sull",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [SuLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 1998
+      },
+      "upper": {
+        "value": "210",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(12,5)",
+      "params": {
+        "m": 12,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "203",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "672",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(12,6)",
+      "params": {
+        "m": 12,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "294",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "1855",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(12,7)",
+      "params": {
+        "m": 12,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "417",
+        "src": "ramsey-xsr2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [XSR2]. Primary paper not independently checked.",
+        "by": "Xiaodong Xu",
+        "year": 2011
+      },
+      "upper": {
+        "value": "4665",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(12,8)",
+      "params": {
+        "m": 12,
+        "n": 8
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "10836",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(12,9)",
+      "params": {
+        "m": 12,
+        "n": 9
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "38832",
+        "src": "ramsey-hwsyzh",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HWSYZH]. Primary paper not independently checked.",
+        "by": "(also abbreviated as HW+) Huang Yi Ru",
+        "year": 2007
+      }
+    },
+    {
+      "id": "R(12,10)",
+      "params": {
+        "m": 12,
+        "n": 10
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "81123",
+        "src": "ramsey-hwsyzh",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HWSYZH]. Primary paper not independently checked.",
+        "by": "(also abbreviated as HW+) Huang Yi Ru",
+        "year": 2007
+      }
+    },
+    {
+      "id": "R(12,12)",
+      "params": {
+        "m": 12,
+        "n": 12
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1640",
+        "src": "ramsey-tat",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [Tat]. Primary paper not independently checked.",
+        "by": "M. Tatarevic",
+        "year": 2020
+      }
+    },
+    {
+      "id": "R(13,3)",
+      "params": {
+        "m": 13,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "61",
+        "src": "ramsey-nart",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [NaRT]. Primary paper not independently checked.",
+        "by": "Ansh Nagda",
+        "year": 2026
+      },
+      "upper": {
+        "value": "68",
+        "src": "ramsey-goer1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GoeR1]. Primary paper not independently checked.",
+        "by": "J. Goedgebeur and S.P. Radziszowski",
+        "year": 2013
+      }
+    },
+    {
+      "id": "R(13,4)",
+      "params": {
+        "m": 13,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "139",
+        "src": "ramsey-nart",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [NaRT]. Primary paper not independently checked.",
+        "by": "Ansh Nagda",
+        "year": 2026
+      },
+      "upper": {
+        "value": "256",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(13,5)",
+      "params": {
+        "m": 13,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "233",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "860",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(13,6)",
+      "params": {
+        "m": 13,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "347",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "2499",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(13,7)",
+      "params": {
+        "m": 13,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "511",
+        "src": "ramsey-xuxr",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [XuXR]. Primary paper not independently checked.",
+        "by": "Xu Xiaodong",
+        "year": 2004
+      },
+      "upper": {
+        "value": "6653",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(13,8)",
+      "params": {
+        "m": 13,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "817",
+        "src": "ramsey-xxer",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [XXER]. Primary paper not independently checked.",
+        "by": "Xu Xiaodong",
+        "year": 2004
+      },
+      "upper": {
+        "value": "27485",
+        "src": "ramsey-hwsyzh",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HWSYZH]. Primary paper not independently checked.",
+        "by": "(also abbreviated as HW+) Huang Yi Ru",
+        "year": 2007
+      }
+    },
+    {
+      "id": "R(13,9)",
+      "params": {
+        "m": 13,
+        "n": 9
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "64864",
+        "src": "ramsey-hwsyzh",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HWSYZH]. Primary paper not independently checked.",
+        "by": "(also abbreviated as HW+) Huang Yi Ru",
+        "year": 2007
+      }
+    },
+    {
+      "id": "R(13,13)",
+      "params": {
+        "m": 13,
+        "n": 13
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "2557",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [2.2.c]."
+      }
+    },
+    {
+      "id": "R(14,3)",
+      "params": {
+        "m": 14,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "67",
+        "src": "ramsey-kol2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kol2]. Primary paper not independently checked.",
+        "by": "M. Kolodyazhny",
+        "year": 2016
+      },
+      "upper": {
+        "value": "77",
+        "src": "ramsey-goer1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GoeR1]. Primary paper not independently checked.",
+        "by": "J. Goedgebeur and S.P. Radziszowski",
+        "year": 2013
+      }
+    },
+    {
+      "id": "R(14,4)",
+      "params": {
+        "m": 14,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "148",
+        "src": "ramsey-nart",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [NaRT]. Primary paper not independently checked.",
+        "by": "Ansh Nagda",
+        "year": 2026
+      },
+      "upper": {
+        "value": "307",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(14,5)",
+      "params": {
+        "m": 14,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "267",
+        "src": "ramsey-kuz",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kuz]. Primary paper not independently checked.",
+        "by": "E. Kuznetsov",
+        "year": 2016
+      },
+      "upper": {
+        "value": "1081",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(14,6)",
+      "params": {
+        "m": 14,
+        "n": 6
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "3301",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(14,7)",
+      "params": {
+        "m": 14,
+        "n": 7
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "9260",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(14,8)",
+      "params": {
+        "m": 14,
+        "n": 8
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "41525",
+        "src": "ramsey-hwsyzh",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HWSYZH]. Primary paper not independently checked.",
+        "by": "(also abbreviated as HW+) Huang Yi Ru",
+        "year": 2007
+      }
+    },
+    {
+      "id": "R(14,14)",
+      "params": {
+        "m": 14,
+        "n": 14
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "2989",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [2.2.c]."
+      }
+    },
+    {
+      "id": "R(15,3)",
+      "params": {
+        "m": 15,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "74",
+        "src": "ramsey-kol2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [Kol2]. Primary paper not independently checked.",
+        "by": "M. Kolodyazhny",
+        "year": 2016
+      },
+      "upper": {
+        "value": "87",
+        "src": "ramsey-goer1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [GoeR1]. Primary paper not independently checked.",
+        "by": "J. Goedgebeur and S.P. Radziszowski",
+        "year": 2013
+      }
+    },
+    {
+      "id": "R(15,4)",
+      "params": {
+        "m": 15,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "159",
+        "src": "ramsey-nart",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [NaRT]. Primary paper not independently checked.",
+        "by": "Ansh Nagda",
+        "year": 2026
+      },
+      "upper": {
+        "value": "364",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(15,5)",
+      "params": {
+        "m": 15,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "275",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [2.3.h]."
+      },
+      "upper": {
+        "value": "1341",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(15,6)",
+      "params": {
+        "m": 15,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "401",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [2.3.i]."
+      },
+      "upper": {
+        "value": "4305",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(15,7)",
+      "params": {
+        "m": 15,
+        "n": 7
+      },
+      "status": "bounds",
+      "upper": {
+        "value": "12635",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Computational upper bound reported in Table Ib; collective attribution to AnM2/AnM3, exact communication not individually identified.",
+        "by": "Angeltveit and McKay"
+      }
+    },
+    {
+      "id": "R(15,8)",
+      "params": {
+        "m": 15,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "873",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [2.3.i]."
+      },
+      "upper": {
+        "value": "63609",
+        "src": "ramsey-hwsyzh",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [HWSYZH]. Primary paper not independently checked.",
+        "by": "(also abbreviated as HW+) Huang Yi Ru",
+        "year": 2007
+      }
+    },
+    {
+      "id": "R(15,10)",
+      "params": {
+        "m": 15,
+        "n": 10
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1313",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table Ia, reference [2.3.i]."
+      }
+    },
+    {
+      "id": "R(15,15)",
+      "params": {
+        "m": 15,
+        "n": 15
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "5485",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [2.2.c]."
+      }
+    },
+    {
+      "id": "R(16,3)",
+      "params": {
+        "m": 16,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "82",
+        "src": "ramsey-ex21",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Ex21]. Primary paper not independently checked.",
+        "by": "G. Exoo",
+        "year": 2013
+      },
+      "upper": {
+        "value": "97",
+        "src": "ramsey-back3",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Back3]. Primary paper not independently checked.",
+        "by": "J. Backelin",
+        "year": 2014
+      }
+    },
+    {
+      "id": "R(16,4)",
+      "params": {
+        "m": 16,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "170",
+        "src": "ramsey-tat",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Tat]. Primary paper not independently checked.",
+        "by": "M. Tatarevic",
+        "year": 2020
+      }
+    },
+    {
+      "id": "R(16,5)",
+      "params": {
+        "m": 16,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "293",
+        "src": "ramsey-ext",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [ExT]. Primary paper not independently checked.",
+        "by": "G. Exoo and M. Tatarevic",
+        "year": 2015
+      }
+    },
+    {
+      "id": "R(16,6)",
+      "params": {
+        "m": 16,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "434",
+        "src": "ramsey-slll",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(16,7)",
+      "params": {
+        "m": 16,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "629",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.i]."
+      }
+    },
+    {
+      "id": "R(16,16)",
+      "params": {
+        "m": 16,
+        "n": 16
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "5605",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [2.2.c]."
+      }
+    },
+    {
+      "id": "R(17,3)",
+      "params": {
+        "m": 17,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "92",
+        "src": "ramsey-wwy1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [WWY1]. Primary paper not independently checked.",
+        "by": "Wang Qingxian",
+        "year": 1994
+      },
+      "upper": {
+        "value": "109",
+        "src": "ramsey-back1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Back1]. Primary paper not independently checked.",
+        "by": "J. Backelin"
+      }
+    },
+    {
+      "id": "R(17,4)",
+      "params": {
+        "m": 17,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "200",
+        "src": "ramsey-liawxs",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [LiaWXS]. Primary paper not independently checked.",
+        "by": "Wenzhong Liang",
+        "year": 2011
+      }
+    },
+    {
+      "id": "R(17,5)",
+      "params": {
+        "m": 17,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "388",
+        "src": "ramsey-xsr2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [XSR2]. Primary paper not independently checked.",
+        "by": "Xiaodong Xu",
+        "year": 2011
+      }
+    },
+    {
+      "id": "R(17,6)",
+      "params": {
+        "m": 17,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "548",
+        "src": "ramsey-slll",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(17,7)",
+      "params": {
+        "m": 17,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "729",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.i]."
+      }
+    },
+    {
+      "id": "R(17,8)",
+      "params": {
+        "m": 17,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1005",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.i]."
+      }
+    },
+    {
+      "id": "R(17,9)",
+      "params": {
+        "m": 17,
+        "n": 9
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1411",
+        "src": "ramsey-xuxr",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Section 2.2.g, reference [XuXR]. Primary paper not independently checked.",
+        "by": "Xu Xiaodong",
+        "year": 2004
+      }
+    },
+    {
+      "id": "R(17,17)",
+      "params": {
+        "m": 17,
+        "n": 17
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "8917",
+        "src": "ramsey-lusl",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [LuSL]. Primary paper not independently checked.",
+        "by": "Luo Haipeng",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(18,3)",
+      "params": {
+        "m": 18,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "100",
+        "src": "ramsey-nart",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [NaRT]. Primary paper not independently checked.",
+        "by": "Ansh Nagda",
+        "year": 2026
+      },
+      "upper": {
+        "value": "120",
+        "src": "ramsey-back4",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Back4]. Primary paper not independently checked.",
+        "by": "J. Backelin",
+        "year": 2017
+      }
+    },
+    {
+      "id": "R(18,4)",
+      "params": {
+        "m": 18,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "205",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.e]."
+      }
+    },
+    {
+      "id": "R(18,5)",
+      "params": {
+        "m": 18,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "396",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.h]."
+      }
+    },
+    {
+      "id": "R(18,6)",
+      "params": {
+        "m": 18,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "614",
+        "src": "ramsey-slll",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(18,7)",
+      "params": {
+        "m": 18,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "797",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.i]."
+      }
+    },
+    {
+      "id": "R(18,8)",
+      "params": {
+        "m": 18,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1049",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.2.h]."
+      }
+    },
+    {
+      "id": "R(18,18)",
+      "params": {
+        "m": 18,
+        "n": 18
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "11005",
+        "src": "ramsey-lusl",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [LuSL]. Primary paper not independently checked.",
+        "by": "Luo Haipeng",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(19,3)",
+      "params": {
+        "m": 19,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "106",
+        "src": "ramsey-wwy1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [WWY1]. Primary paper not independently checked.",
+        "by": "Wang Qingxian",
+        "year": 1994
+      },
+      "upper": {
+        "value": "132",
+        "src": "ramsey-back3",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Back3]. Primary paper not independently checked.",
+        "by": "J. Backelin",
+        "year": 2014
+      }
+    },
+    {
+      "id": "R(19,4)",
+      "params": {
+        "m": 19,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "213",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.h]."
+      }
+    },
+    {
+      "id": "R(19,5)",
+      "params": {
+        "m": 19,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "411",
+        "src": "ramsey-xsr2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [XSR2]. Primary paper not independently checked.",
+        "by": "Xiaodong Xu",
+        "year": 2011
+      }
+    },
+    {
+      "id": "R(19,6)",
+      "params": {
+        "m": 19,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "710",
+        "src": "ramsey-slll",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(19,7)",
+      "params": {
+        "m": 19,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "908",
+        "src": "ramsey-slll",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(19,8)",
+      "params": {
+        "m": 19,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1237",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.2.h]."
+      }
+    },
+    {
+      "id": "R(19,19)",
+      "params": {
+        "m": 19,
+        "n": 19
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "17885",
+        "src": "ramsey-lusl",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [LuSL]. Primary paper not independently checked.",
+        "by": "Luo Haipeng",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(20,3)",
+      "params": {
+        "m": 20,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "111",
+        "src": "ramsey-ex16",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Ex16]. Primary paper not independently checked.",
+        "by": "G. Exoo"
+      },
+      "upper": {
+        "value": "145",
+        "src": "ramsey-les",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Les]. Primary paper not independently checked.",
+        "by": "A. Lesser",
+        "year": 2001
+      }
+    },
+    {
+      "id": "R(20,4)",
+      "params": {
+        "m": 20,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "234",
+        "src": "ramsey-ex16",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Ex16]. Primary paper not independently checked.",
+        "by": "G. Exoo"
+      }
+    },
+    {
+      "id": "R(20,5)",
+      "params": {
+        "m": 20,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "424",
+        "src": "ramsey-xsr2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [XSR2]. Primary paper not independently checked.",
+        "by": "Xiaodong Xu",
+        "year": 2011
+      }
+    },
+    {
+      "id": "R(20,6)",
+      "params": {
+        "m": 20,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "878",
+        "src": "ramsey-slll",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(20,20)",
+      "params": {
+        "m": 20,
+        "n": 20
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "21725",
+        "src": "ramsey-ex23",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [Ex23]. Primary paper not independently checked.",
+        "by": "G. Exoo"
+      }
+    },
+    {
+      "id": "R(21,3)",
+      "params": {
+        "m": 21,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "122",
+        "src": "ramsey-wwy1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [WWY1]. Primary paper not independently checked.",
+        "by": "Wang Qingxian",
+        "year": 1994
+      },
+      "upper": {
+        "value": "157",
+        "src": "ramsey-back4",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Back4]. Primary paper not independently checked.",
+        "by": "J. Backelin",
+        "year": 2017
+      }
+    },
+    {
+      "id": "R(21,4)",
+      "params": {
+        "m": 21,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "242",
+        "src": "ramsey-slzl",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLZL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 1999
+      }
+    },
+    {
+      "id": "R(21,5)",
+      "params": {
+        "m": 21,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "441",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.i]."
+      }
+    },
+    {
+      "id": "R(21,6)",
+      "params": {
+        "m": 21,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "888",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.h]."
+      }
+    },
+    {
+      "id": "R(21,7)",
+      "params": {
+        "m": 21,
+        "n": 7
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1214",
+        "src": "ramsey-slll",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(21,8)",
+      "params": {
+        "m": 21,
+        "n": 8
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1617",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.i]."
+      }
+    },
+    {
+      "id": "R(21,21)",
+      "params": {
+        "m": 21,
+        "n": 21
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "30925",
+        "src": "ramsey-ex23",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [Ex23]. Primary paper not independently checked.",
+        "by": "G. Exoo"
+      }
+    },
+    {
+      "id": "R(22,3)",
+      "params": {
+        "m": 22,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "131",
+        "src": "ramsey-wslx2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [WSLX2]. Primary paper not independently checked.",
+        "by": "Kang Wu",
+        "year": 2010
+      },
+      "upper": {
+        "value": "171",
+        "src": "ramsey-back2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Back2]. Primary paper not independently checked.",
+        "by": "J. Backelin",
+        "year": 2013
+      }
+    },
+    {
+      "id": "R(22,4)",
+      "params": {
+        "m": 22,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "314",
+        "src": "ramsey-linca",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [LinCa]. Primary paper not independently checked.",
+        "by": "M. Lindsay and J.W. Cain",
+        "year": 2015
+      }
+    },
+    {
+      "id": "R(22,5)",
+      "params": {
+        "m": 22,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "492",
+        "src": "ramsey-ihr",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Ihr]. Primary paper not independently checked.",
+        "by": "F. Ihringer",
+        "year": 2020
+      }
+    },
+    {
+      "id": "R(22,6)",
+      "params": {
+        "m": 22,
+        "n": 6
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "1070",
+        "src": "ramsey-slll",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [SLLL]. Primary paper not independently checked.",
+        "by": "Su Wenlong",
+        "year": 2002
+      }
+    },
+    {
+      "id": "R(22,22)",
+      "params": {
+        "m": 22,
+        "n": 22
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "39109",
+        "src": "ramsey-ex23",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [Ex23]. Primary paper not independently checked.",
+        "by": "G. Exoo"
+      }
+    },
+    {
+      "id": "R(23,3)",
+      "params": {
+        "m": 23,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "139",
+        "src": "ramsey-xwcs",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [XWCS]. Primary paper not independently checked.",
+        "by": "Chengzhang Xu",
+        "year": 2011
+      },
+      "upper": {
+        "value": "185",
+        "src": "ramsey-back2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [Back2]. Primary paper not independently checked.",
+        "by": "J. Backelin",
+        "year": 2013
+      }
+    },
+    {
+      "id": "R(23,5)",
+      "params": {
+        "m": 23,
+        "n": 5
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "521",
+        "src": "radziszowski",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIa, reference [2.3.i]."
+      }
+    },
+    {
+      "id": "R(23,23)",
+      "params": {
+        "m": 23,
+        "n": 23
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "49421",
+        "src": "ramsey-ex23",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIc, reference [Ex23]. Primary paper not independently checked.",
+        "by": "G. Exoo"
+      }
+    },
+    {
+      "id": "R(24,3)",
+      "params": {
+        "m": 24,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "143",
+        "src": "ramsey-wslx1",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [WSLX1]. Primary paper not independently checked.",
+        "by": "Kang Wu",
+        "year": 2009
+      }
+    },
+    {
+      "id": "R(25,3)",
+      "params": {
+        "m": 25,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "154",
+        "src": "ramsey-wslx2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [WSLX2]. Primary paper not independently checked.",
+        "by": "Kang Wu",
+        "year": 2010
+      }
+    },
+    {
+      "id": "R(25,4)",
+      "params": {
+        "m": 25,
+        "n": 4
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "458",
+        "src": "ramsey-linca",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Section 2.2.g, reference [LinCa]. Primary paper not independently checked.",
+        "by": "M. Lindsay and J.W. Cain",
+        "year": 2015
+      }
+    },
+    {
+      "id": "R(26,3)",
+      "params": {
+        "m": 26,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "161",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(27,3)",
+      "params": {
+        "m": 27,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "172",
+        "src": "ramsey-lili",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiLi]. Primary paper not independently checked.",
+        "by": "Li Mingbo and Li Yusheng",
+        "year": 2015
+      }
+    },
+    {
+      "id": "R(28,3)",
+      "params": {
+        "m": 28,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "179",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(29,3)",
+      "params": {
+        "m": 29,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "190",
+        "src": "ramsey-lili",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiLi]. Primary paper not independently checked.",
+        "by": "Li Mingbo and Li Yusheng",
+        "year": 2015
+      }
+    },
+    {
+      "id": "R(30,3)",
+      "params": {
+        "m": 30,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "197",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(31,3)",
+      "params": {
+        "m": 31,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "208",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(32,3)",
+      "params": {
+        "m": 32,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "217",
+        "src": "ramsey-lili",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiLi]. Primary paper not independently checked.",
+        "by": "Li Mingbo and Li Yusheng",
+        "year": 2015
+      }
+    },
+    {
+      "id": "R(33,3)",
+      "params": {
+        "m": 33,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "227",
+        "src": "ramsey-liax",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiaX]. Primary paper not independently checked.",
+        "by": "Meilian Liang and Xiaodong Xu",
+        "year": 2024
+      }
+    },
+    {
+      "id": "R(34,3)",
+      "params": {
+        "m": 34,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "234",
+        "src": "ramsey-liax",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiaX]. Primary paper not independently checked.",
+        "by": "Meilian Liang and Xiaodong Xu",
+        "year": 2024
+      }
+    },
+    {
+      "id": "R(35,3)",
+      "params": {
+        "m": 35,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "248",
+        "src": "ramsey-liax",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiaX]. Primary paper not independently checked.",
+        "by": "Meilian Liang and Xiaodong Xu",
+        "year": 2024
+      }
+    },
+    {
+      "id": "R(36,3)",
+      "params": {
+        "m": 36,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "255",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(37,3)",
+      "params": {
+        "m": 37,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "267",
+        "src": "ramsey-liax",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiaX]. Primary paper not independently checked.",
+        "by": "Meilian Liang and Xiaodong Xu",
+        "year": 2024
+      }
+    },
+    {
+      "id": "R(38,3)",
+      "params": {
+        "m": 38,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "278",
+        "src": "ramsey-liax",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiaX]. Primary paper not independently checked.",
+        "by": "Meilian Liang and Xiaodong Xu",
+        "year": 2024
+      }
+    },
+    {
+      "id": "R(39,3)",
+      "params": {
+        "m": 39,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "290",
+        "src": "ramsey-liax",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiaX]. Primary paper not independently checked.",
+        "by": "Meilian Liang and Xiaodong Xu",
+        "year": 2024
+      }
+    },
+    {
+      "id": "R(40,3)",
+      "params": {
+        "m": 40,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "298",
+        "src": "ramsey-liax",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [LiaX]. Primary paper not independently checked.",
+        "by": "Meilian Liang and Xiaodong Xu",
+        "year": 2024
+      }
+    },
+    {
+      "id": "R(41,3)",
+      "params": {
+        "m": 41,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "311",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(42,3)",
+      "params": {
+        "m": 42,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "320",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(43,3)",
+      "params": {
+        "m": 43,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "333",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(44,3)",
+      "params": {
+        "m": 44,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "339",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(45,3)",
+      "params": {
+        "m": 45,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "354",
+        "src": "ramsey-jiltx2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [JiLTX2]. Primary paper not independently checked.",
+        "by": "Yu Jiang"
+      }
+    },
+    {
+      "id": "R(46,3)",
+      "params": {
+        "m": 46,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "362",
+        "src": "ramsey-fuls",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [FuLS]. Primary paper not independently checked.",
+        "by": "F. Furini"
+      }
+    },
+    {
+      "id": "R(47,3)",
+      "params": {
+        "m": 47,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "380",
+        "src": "ramsey-jiltx2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [JiLTX2]. Primary paper not independently checked.",
+        "by": "Yu Jiang"
+      }
+    },
+    {
+      "id": "R(48,3)",
+      "params": {
+        "m": 48,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "384",
+        "src": "ramsey-jiltx2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [JiLTX2]. Primary paper not independently checked.",
+        "by": "Yu Jiang"
+      }
+    },
+    {
+      "id": "R(49,3)",
+      "params": {
+        "m": 49,
+        "n": 3
+      },
+      "status": "bounds",
+      "lower": {
+        "value": "402",
+        "src": "ramsey-jiltx2",
+        "level": "secondhand",
+        "method": "Reported in Radziszowski revision 18, Table IIb, reference [JiLTX2]. Primary paper not independently checked.",
+        "by": "Yu Jiang"
       }
     }
   ],
-  "general": [],
+  "general": [
+    {
+      "id": "symmetry",
+      "statement": "$R(m,n)=R(n,m)$.",
+      "src": "radziszowski",
+      "level": "proved"
+    },
+    {
+      "id": "trivial",
+      "statement": "$R(m,1)=1$ and $R(m,2)=m$.",
+      "level": "proved"
+    },
+    {
+      "id": "recursion",
+      "statement": "$R(m,n)\\leq R(m-1,n)+R(m,n-1)$ for $m,n\\geq 3$.",
+      "src": "ramsey-gg",
+      "level": "proved"
+    }
+  ],
   "tables": []
 }
