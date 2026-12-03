@@ -88,6 +88,15 @@ def check_source(where, key):
         error(f"{where}: unknown source '{key}'")
 
 
+def check_record_source(where, record):
+    # Non-bibliographic attributions may omit a source.
+    # Explicit source keys must still resolve to real bibliography entries.
+    if record.get("src") or record.get("attribution") not in (
+        "elementary", "classical", "vdw"
+    ):
+        check_source(where, record.get("src"))
+
+
 def check_inline_sources(where, text):
     if not isinstance(text, str):
         return
@@ -155,7 +164,7 @@ def check_bound(bound, where):
     elif level not in levels:
         error(f"{where}: invalid verification level '{level}'")
 
-    check_source(where, bound.get("src"))
+    check_record_source(where, bound)
 
 
 # ---------- Entry validation ----------
@@ -297,10 +306,7 @@ def check_entry(entry, fid, grid, ids, positions):
         if record.get("value") is None or record.get("value") == "":
             error(f"{where}: missing historical value")
 
-        check_source(
-            f"{where}.history",
-            record.get("src")
-        )
+        check_record_source(f"{where}.history", record)
 
         valid_history.append(record)
 
@@ -431,7 +437,7 @@ def check_general(results, fid):
         if level and level not in levels:
             error(f"{where}: invalid verification level")
 
-        check_source(where, result.get("src"))
+        check_record_source(where, result)
 
         check_inline_sources(
             where,
