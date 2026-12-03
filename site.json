@@ -3,7 +3,7 @@
   "tagline": "Best known values, bounds and record histories for Ramsey numbers.",
   "footer": "",
   "contactEmail": "nayda.farnsworth@rutgers.edu",
-  "repo": "",
+  "repo": "njfarnsworth/ramsey-registry",
   "levels": {
     "proved": "Established result (theorem / classical computation).",
     "published": "Appeared in a peer-reviewed venue or standard reference.",
