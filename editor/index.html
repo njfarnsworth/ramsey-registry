@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ramsey Registry Editor</title>
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../">Ramsey Registry</a>
+    <span class="links">
+      <a href="../">Back to Registry</a>
+    </span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <header>
+    <h1>Registry Editor</h1>
+    <p class="lede">
+      Create and edit mathematical families, numerical
+      records, general results, and sources.
+    </p>
+  </header>
+
+  <section class="card">
+    <h2>Import existing family</h2>
+
+    <input type="file" id="import-family" accept=".json">
+
+    <button class="btn" id="new-family">
+      Create new family
+    </button>
+  </section>
+
+  <section class="card cform">
+    <h2>Family information</h2>
+
+    <label for="family-title">Family title</label>
+    <input type="text" id="family-title"
+           placeholder="van der Waerden Numbers">
+
+    <label for="family-id">Family ID</label>
+    <input type="text" id="family-id"
+           placeholder="van-der-waerden">
+
+    <label for="family-notation">Notation</label>
+    <input type="text" id="family-notation"
+           placeholder="W(r,k)">
+
+    <label for="family-description">
+      Mathematical definition
+    </label>
+    <textarea id="family-description" rows="4"
+              placeholder="LaTeX supported using $...$"></textarea>
+  </section>
+
+  <section class="card cform">
+    <h2>Grid configuration</h2>
+
+    <label for="has-grid">
+      <input type="checkbox" id="has-grid" checked>
+      Display a numerical grid
+    </label>
+
+    <div id="grid-settings">
+
+      <div class="row2">
+        <div>
+          <label for="row-param">Row parameter</label>
+          <input type="text" id="row-param"
+                 placeholder="r">
+
+          <label for="row-values">Row values</label>
+          <input type="text" id="row-values"
+                 placeholder="2,3,4,5">
+        </div>
+
+        <div>
+          <label for="col-param">Column parameter</label>
+          <input type="text" id="col-param"
+                 placeholder="k">
+
+          <label for="col-values">Column values</label>
+          <input type="text" id="col-values"
+                 placeholder="3,4,5,6">
+        </div>
+      </div>
+
+      <label for="symmetric">
+        <input type="checkbox" id="symmetric">
+        Symmetric family
+      </label>
+
+    </div>
+
+    <div id="grid-preview"></div>
+  </section>
+
+  <section class="card">
+    <h2>Numerical records</h2>
+
+    <div id="entries"></div>
+
+    <button class="btn" id="add-entry">
+      + Add numerical record
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>General results</h2>
+
+    <div id="general-results"></div>
+
+    <button class="btn" id="add-general">
+      + Add general result
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>Sources</h2>
+
+    <label for="import-sources">
+      Import existing sources.json
+    </label>
+
+    <input type="file" id="import-sources" accept=".json">
+
+    <div id="sources"></div>
+
+    <button class="btn" id="add-source">
+      + Add source
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>Export</h2>
+
+    <div id="validation-errors" role="alert"></div>
+
+    <h3>Family JSON</h3>
+
+    <textarea id="family-output" rows="16"
+              readonly></textarea>
+
+    <div class="btns">
+      <button class="btn primary" id="download-family">
+        Download family JSON
+      </button>
+
+      <button class="btn" id="copy-family">
+        Copy family JSON
+      </button>
+    </div>
+
+    <h3>Sources JSON</h3>
+
+    <textarea id="sources-output" rows="10"
+              readonly></textarea>
+
+    <div class="btns">
+      <button class="btn primary" id="download-sources">
+        Download sources JSON
+      </button>
+
+      <button class="btn" id="copy-sources">
+        Copy sources JSON
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Ramsey Registry — Maintenance Editor
+  </div>
+</footer>
+
+<script src="editor.js"></script>
+
+</body>
+</html>
