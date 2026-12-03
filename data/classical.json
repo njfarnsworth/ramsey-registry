@@ -1,10 +1,11 @@
 {
   "id": "classical",
-  "title": "Classical Graph Ramsey Numbers",
-  "description": "R(s,t) is the smallest positive integer N such that every red-blue coloring of the edges of K_N contains a red K_s or a blue K_t.",
+  "title": "Ramsey Numbers",
+  "notation": "R(m,n)",
+  "description": "The Ramsey number $R(m,n)$ is the smallest positive integer $N$ such that every red-blue coloring of the edges of $K_N$ contains a red $K_m$ or a blue $K_n$.",
   "grid": {
-    "rowParam": "s",
-    "colParam": "t",
+    "rowParam": "m",
+    "colParam": "n",
     "rows": [3, 4, 5],
     "cols": [3, 4, 5],
     "symmetric": true
@@ -12,7 +13,7 @@
   "entries": [
     {
       "id": "R(3,3)",
-      "params": {"s": 3, "t": 3},
+      "params": {"m": 3, "n": 3},
       "status": "exact",
       "lower": {
         "value": "6",
@@ -21,7 +22,7 @@
     },
     {
       "id": "R(4,3)",
-      "params": {"s": 4, "t": 3},
+      "params": {"m": 4, "n": 3},
       "status": "exact",
       "lower": {
         "value": "9",
@@ -30,7 +31,7 @@
     },
     {
       "id": "R(4,4)",
-      "params": {"s": 4, "t": 4},
+      "params": {"m": 4, "n": 4},
       "status": "exact",
       "lower": {
         "value": "18",
@@ -39,7 +40,7 @@
     },
     {
       "id": "R(5,3)",
-      "params": {"s": 5, "t": 3},
+      "params": {"m": 5, "n": 3},
       "status": "exact",
       "lower": {
         "value": "14",
@@ -48,7 +49,7 @@
     },
     {
       "id": "R(5,4)",
-      "params": {"s": 5, "t": 4},
+      "params": {"m": 5, "n": 4},
       "status": "exact",
       "lower": {
         "value": "25",
@@ -57,7 +58,7 @@
     },
     {
       "id": "R(5,5)",
-      "params": {"s": 5, "t": 5},
+      "params": {"m": 5, "n": 5},
       "status": "bounds",
       "lower": {
         "value": "43",
