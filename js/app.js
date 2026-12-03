@@ -86,6 +86,7 @@
 
   function attribution(b) {
     if (b.attribution === 'elementary') return 'Elementary result';
+    if (b.attribution === 'vdw') return 'van der Waerden construction';
     const source = SRC[b.src];
     const author = b.by ? b.by + (b.year ? ' (' + b.year + ')' : '') : '';
     if (source) {
@@ -118,7 +119,7 @@
 
         <div class="meta">
           ${attribution(b)}
-          ${lv(b.level)}
+          ${b.attribution === 'vdw' ? '' : lv(b.level)}
         </div>
 
       </div>
@@ -179,7 +180,7 @@
     return `<article class="card">
       <header>
         <h3>${fmt(g.id)}</h3>
-        ${lv(g.level)}
+        ${g.attribution === 'vdw' ? '' : lv(g.level)}
 
         ${famTitle
           ? `<span class="tag">${esc(famTitle)}</span>`
