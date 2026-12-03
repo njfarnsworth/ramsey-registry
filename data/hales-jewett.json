@@ -2,126 +2,266 @@
   "id": "hales-jewett",
   "title": "Hales–Jewett Numbers",
   "notation": "HJ(k;r)",
-  "description": "The Hales–Jewett number $HJ(k;r)$ is the smallest positive integer $n$ such that every $r$-coloring of $[k]^n$ contains a monochromatic combinatorial line.",
+  "description": "$HJ(k;r)$ is the smallest positive integer $n$ such that every $r$-coloring of $[k]^n$ contains a monochromatic combinatorial line.",
   "grid": {
     "rowParam": "k",
     "colParam": "r",
-    "rows": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-    "cols": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+    "rows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cols": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
     "symmetric": false
   },
   "entries": [
     {
       "id": "HJ(2;1)",
-      "params": {"k": 2, "r": 1},
+      "params": {
+        "k": 2,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;2)",
-      "params": {"k": 2, "r": 2},
+      "params": {
+        "k": 2,
+        "r": 2
+      },
       "status": "exact",
-      "lower": {"value": "2", "level": "proved"}
+      "lower": {
+        "value": "2",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;3)",
-      "params": {"k": 2, "r": 3},
+      "params": {
+        "k": 2,
+        "r": 3
+      },
       "status": "exact",
-      "lower": {"value": "3", "level": "proved"}
+      "lower": {
+        "value": "3",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;4)",
-      "params": {"k": 2, "r": 4},
+      "params": {
+        "k": 2,
+        "r": 4
+      },
       "status": "exact",
-      "lower": {"value": "4", "level": "proved"}
+      "lower": {
+        "value": "4",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;5)",
-      "params": {"k": 2, "r": 5},
+      "params": {
+        "k": 2,
+        "r": 5
+      },
       "status": "exact",
-      "lower": {"value": "5", "level": "proved"}
+      "lower": {
+        "value": "5",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;6)",
-      "params": {"k": 2, "r": 6},
+      "params": {
+        "k": 2,
+        "r": 6
+      },
       "status": "exact",
-      "lower": {"value": "6", "level": "proved"}
+      "lower": {
+        "value": "6",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;7)",
-      "params": {"k": 2, "r": 7},
+      "params": {
+        "k": 2,
+        "r": 7
+      },
       "status": "exact",
-      "lower": {"value": "7", "level": "proved"}
+      "lower": {
+        "value": "7",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;8)",
-      "params": {"k": 2, "r": 8},
+      "params": {
+        "k": 2,
+        "r": 8
+      },
       "status": "exact",
-      "lower": {"value": "8", "level": "proved"}
+      "lower": {
+        "value": "8",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;9)",
-      "params": {"k": 2, "r": 9},
+      "params": {
+        "k": 2,
+        "r": 9
+      },
       "status": "exact",
-      "lower": {"value": "9", "level": "proved"}
+      "lower": {
+        "value": "9",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;10)",
-      "params": {"k": 2, "r": 10},
+      "params": {
+        "k": 2,
+        "r": 10
+      },
       "status": "exact",
-      "lower": {"value": "10", "level": "proved"}
+      "lower": {
+        "value": "10",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;11)",
-      "params": {"k": 2, "r": 11},
+      "params": {
+        "k": 2,
+        "r": 11
+      },
       "status": "exact",
-      "lower": {"value": "11", "level": "proved"}
+      "lower": {
+        "value": "11",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;12)",
-      "params": {"k": 2, "r": 12},
+      "params": {
+        "k": 2,
+        "r": 12
+      },
       "status": "exact",
-      "lower": {"value": "12", "level": "proved"}
+      "lower": {
+        "value": "12",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;13)",
-      "params": {"k": 2, "r": 13},
+      "params": {
+        "k": 2,
+        "r": 13
+      },
       "status": "exact",
-      "lower": {"value": "13", "level": "proved"}
+      "lower": {
+        "value": "13",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;14)",
-      "params": {"k": 2, "r": 14},
+      "params": {
+        "k": 2,
+        "r": 14
+      },
       "status": "exact",
-      "lower": {"value": "14", "level": "proved"}
+      "lower": {
+        "value": "14",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;15)",
-      "params": {"k": 2, "r": 15},
+      "params": {
+        "k": 2,
+        "r": 15
+      },
       "status": "exact",
-      "lower": {"value": "15", "level": "proved"}
+      "lower": {
+        "value": "15",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;16)",
-      "params": {"k": 2, "r": 16},
+      "params": {
+        "k": 2,
+        "r": 16
+      },
       "status": "exact",
-      "lower": {"value": "16", "level": "proved"}
+      "lower": {
+        "value": "16",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(2;17)",
-      "params": {"k": 2, "r": 17},
+      "params": {
+        "k": 2,
+        "r": 17
+      },
       "status": "exact",
-      "lower": {"value": "17", "level": "proved"}
+      "lower": {
+        "value": "17",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(3;1)",
-      "params": {"k": 3, "r": 1},
+      "params": {
+        "k": 3,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(3;2)",
-      "params": {"k": 3, "r": 2},
+      "params": {
+        "k": 3,
+        "r": 2
+      },
       "status": "exact",
       "lower": {
         "value": "4",
@@ -131,7 +271,10 @@
     },
     {
       "id": "HJ(3;3)",
-      "params": {"k": 3, "r": 3},
+      "params": {
+        "k": 3,
+        "r": 3
+      },
       "status": "bounds",
       "lower": {
         "value": "22",
@@ -189,7 +332,10 @@
     },
     {
       "id": "HJ(3;4)",
-      "params": {"k": 3, "r": 4},
+      "params": {
+        "k": 3,
+        "r": 4
+      },
       "status": "bounds",
       "lower": {
         "value": "54",
@@ -208,7 +354,10 @@
     },
     {
       "id": "HJ(3;5)",
-      "params": {"k": 3, "r": 5},
+      "params": {
+        "k": 3,
+        "r": 5
+      },
       "status": "bounds",
       "lower": {
         "value": "86",
@@ -227,7 +376,10 @@
     },
     {
       "id": "HJ(3;8)",
-      "params": {"k": 3, "r": 8},
+      "params": {
+        "k": 3,
+        "r": 8
+      },
       "status": "bounds",
       "lower": {
         "value": "261",
@@ -240,7 +392,10 @@
     },
     {
       "id": "HJ(3;10)",
-      "params": {"k": 3, "r": 10},
+      "params": {
+        "k": 3,
+        "r": 10
+      },
       "status": "bounds",
       "lower": {
         "value": "469",
@@ -254,7 +409,10 @@
     },
     {
       "id": "HJ(3;11)",
-      "params": {"k": 3, "r": 11},
+      "params": {
+        "k": 3,
+        "r": 11
+      },
       "status": "bounds",
       "lower": {
         "value": "597",
@@ -267,7 +425,10 @@
     },
     {
       "id": "HJ(3;17)",
-      "params": {"k": 3, "r": 17},
+      "params": {
+        "k": 3,
+        "r": 17
+      },
       "status": "bounds",
       "lower": {
         "value": "1810",
@@ -280,13 +441,22 @@
     },
     {
       "id": "HJ(4;1)",
-      "params": {"k": 4, "r": 1},
+      "params": {
+        "k": 4,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(4;2)",
-      "params": {"k": 4, "r": 2},
+      "params": {
+        "k": 4,
+        "r": 2
+      },
       "status": "bounds",
       "lower": {
         "value": "14",
@@ -336,7 +506,10 @@
     },
     {
       "id": "HJ(4;3)",
-      "params": {"k": 4, "r": 3},
+      "params": {
+        "k": 4,
+        "r": 3
+      },
       "status": "bounds",
       "lower": {
         "value": "164",
@@ -349,7 +522,10 @@
     },
     {
       "id": "HJ(4;4)",
-      "params": {"k": 4, "r": 4},
+      "params": {
+        "k": 4,
+        "r": 4
+      },
       "status": "bounds",
       "lower": {
         "value": "762",
@@ -362,7 +538,10 @@
     },
     {
       "id": "HJ(4;5)",
-      "params": {"k": 4, "r": 5},
+      "params": {
+        "k": 4,
+        "r": 5
+      },
       "status": "bounds",
       "lower": {
         "value": "1302",
@@ -375,7 +554,10 @@
     },
     {
       "id": "HJ(4;6)",
-      "params": {"k": 4, "r": 6},
+      "params": {
+        "k": 4,
+        "r": 6
+      },
       "status": "bounds",
       "lower": {
         "value": "3548",
@@ -388,13 +570,22 @@
     },
     {
       "id": "HJ(5;1)",
-      "params": {"k": 5, "r": 1},
+      "params": {
+        "k": 5,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(5;2)",
-      "params": {"k": 5, "r": 2},
+      "params": {
+        "k": 5,
+        "r": 2
+      },
       "status": "bounds",
       "lower": {
         "value": "84",
@@ -407,7 +598,10 @@
     },
     {
       "id": "HJ(5;3)",
-      "params": {"k": 5, "r": 3},
+      "params": {
+        "k": 5,
+        "r": 3
+      },
       "status": "bounds",
       "lower": {
         "value": "1292",
@@ -420,7 +614,10 @@
     },
     {
       "id": "HJ(5;4)",
-      "params": {"k": 5, "r": 4},
+      "params": {
+        "k": 5,
+        "r": 4
+      },
       "status": "bounds",
       "lower": {
         "value": "7418",
@@ -433,7 +630,10 @@
     },
     {
       "id": "HJ(5;6)",
-      "params": {"k": 5, "r": 6},
+      "params": {
+        "k": 5,
+        "r": 6
+      },
       "status": "bounds",
       "lower": {
         "value": "34034",
@@ -446,13 +646,22 @@
     },
     {
       "id": "HJ(6;1)",
-      "params": {"k": 6, "r": 1},
+      "params": {
+        "k": 6,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(6;2)",
-      "params": {"k": 6, "r": 2},
+      "params": {
+        "k": 6,
+        "r": 2
+      },
       "status": "bounds",
       "lower": {
         "value": "504",
@@ -465,7 +674,10 @@
     },
     {
       "id": "HJ(6;3)",
-      "params": {"k": 6, "r": 3},
+      "params": {
+        "k": 6,
+        "r": 3
+      },
       "status": "bounds",
       "lower": {
         "value": "6200",
@@ -478,7 +690,10 @@
     },
     {
       "id": "HJ(6;4)",
-      "params": {"k": 6, "r": 4},
+      "params": {
+        "k": 6,
+        "r": 4
+      },
       "status": "bounds",
       "lower": {
         "value": "31470",
@@ -491,13 +706,22 @@
     },
     {
       "id": "HJ(7;1)",
-      "params": {"k": 7, "r": 1},
+      "params": {
+        "k": 7,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(7;2)",
-      "params": {"k": 7, "r": 2},
+      "params": {
+        "k": 7,
+        "r": 2
+      },
       "status": "bounds",
       "lower": {
         "value": "1362",
@@ -510,7 +734,10 @@
     },
     {
       "id": "HJ(7;3)",
-      "params": {"k": 7, "r": 3},
+      "params": {
+        "k": 7,
+        "r": 3
+      },
       "status": "bounds",
       "lower": {
         "value": "19844",
@@ -523,13 +750,22 @@
     },
     {
       "id": "HJ(8;1)",
-      "params": {"k": 8, "r": 1},
+      "params": {
+        "k": 8,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(8;2)",
-      "params": {"k": 8, "r": 2},
+      "params": {
+        "k": 8,
+        "r": 2
+      },
       "status": "bounds",
       "lower": {
         "value": "3360",
@@ -542,7 +778,10 @@
     },
     {
       "id": "HJ(8;3)",
-      "params": {"k": 8, "r": 3},
+      "params": {
+        "k": 8,
+        "r": 3
+      },
       "status": "bounds",
       "lower": {
         "value": "62402",
@@ -555,13 +794,22 @@
     },
     {
       "id": "HJ(9;1)",
-      "params": {"k": 9, "r": 1},
+      "params": {
+        "k": 9,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(9;2)",
-      "params": {"k": 9, "r": 2},
+      "params": {
+        "k": 9,
+        "r": 2
+      },
       "status": "bounds",
       "lower": {
         "value": "7284",
@@ -574,7 +822,10 @@
     },
     {
       "id": "HJ(9;3)",
-      "params": {"k": 9, "r": 3},
+      "params": {
+        "k": 9,
+        "r": 3
+      },
       "status": "bounds",
       "lower": {
         "value": "500339",
@@ -588,13 +839,22 @@
     },
     {
       "id": "HJ(10;1)",
-      "params": {"k": 10, "r": 1},
+      "params": {
+        "k": 10,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(10;2)",
-      "params": {"k": 10, "r": 2},
+      "params": {
+        "k": 10,
+        "r": 2
+      },
       "status": "bounds",
       "lower": {
         "value": "15662",
@@ -607,7 +867,10 @@
     },
     {
       "id": "HJ(10;3)",
-      "params": {"k": 10, "r": 3},
+      "params": {
+        "k": 10,
+        "r": 3
+      },
       "status": "bounds",
       "lower": {
         "value": "1115220",
@@ -621,13 +884,22 @@
     },
     {
       "id": "HJ(11;1)",
-      "params": {"k": 11, "r": 1},
+      "params": {
+        "k": 11,
+        "r": 1
+      },
       "status": "exact",
-      "lower": {"value": "1", "level": "proved"}
+      "lower": {
+        "value": "1",
+        "level": "proved"
+      }
     },
     {
       "id": "HJ(11;2)",
-      "params": {"k": 11, "r": 2},
+      "params": {
+        "k": 11,
+        "r": 2
+      },
       "status": "bounds",
       "lower": {
         "value": "32174",
