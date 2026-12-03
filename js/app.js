@@ -76,7 +76,7 @@
 
   const lv = x =>
     x
-      ? `<span class="pill lv"
+      ? `<span class="lv" style="font-size:.8em; margin-left:.45em; text-transform:capitalize; opacity:.8"
           title="${esc((SITE.levels || {})[x] || '')}">
           ${esc(x)}
         </span>`
@@ -86,8 +86,16 @@
 
   function attribution(b) {
     if (b.attribution === 'elementary') return 'Elementary result';
-    if (b.src) return srcLink(b.src);
+    const source = SRC[b.src];
+    const author = b.by ? b.by + (b.year ? ' (' + b.year + ')' : '') : '';
+    if (source) {
+      const label = esc(author || source.short || source.cite || b.src);
+      return `<span class="src" title="${esc(source.cite)}">${source.url
+        ? `<a href="${esc(source.url)}" target="_blank" rel="noopener">${label}</a>`
+        : label}</span>`;
+    }
     if (b.attribution === 'classical') return 'Classical result';
+    if (author) return esc(author) + ' · ' + srcLink(b.src);
     return srcLink(b.src);
   }
 
@@ -109,9 +117,6 @@
         <div class="v">${fmt(b.value)}</div>
 
         <div class="meta">
-          ${b.by ? fmt(b.by) : ''}
-          ${b.year ? ' (' + b.year + ')' : ''}
-          ${b.by || b.year ? ' · ' : ''}
           ${attribution(b)}
           ${lv(b.level)}
         </div>
@@ -160,9 +165,7 @@
                     ${h.side === 'lower' ? '≥' : '≤'}
                     ${fmt(h.value)}
                   </span>
-                  — ${fmt(h.by)}
-                  ${h.year ? ' (' + h.year + ')' : ''},
-                  ${srcLink(h.src)}
+                  — ${attribution(h)}
                 </li>
               `).join('')}
             </ul>
@@ -191,9 +194,7 @@
       </div>
 
       <div class="meta">
-        ${fmt(g.by)}
-        ${g.year ? ' (' + g.year + ')' : ''}
-        ${g.by || g.year ? " · " : ""}${attribution(g)}
+        ${attribution(g)}
       </div>
 
       ${g.notes
@@ -550,7 +551,7 @@
                      ${i.side === 'lower' ? '≥' : '≤'}
                      ${fmt(i.value)}
                    </span>
-                   — ${fmt(i.by)} · ${srcLink(i.src)}
+                   — ${attribution(i)}
                  </div>`
                ).join('')
              ).join('')}
