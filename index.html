@@ -361,6 +361,23 @@
   Promise.all([j('site.json'), j('data/sources.json'), j('data/index.json')]).then(async ([site, src, idx]) => {
     SITE = site; SRC = src; $('#brand').textContent = site.title;
     $('#foot').textContent = site.footer || '';
+    if (site.repo) {
+      fetch(`https://api.github.com/repos/${site.repo}/commits?per_page=1`)
+        .then(r => {
+          if (!r.ok) throw new Error('Unable to fetch date');
+          return r.json();
+        })
+        .then(commits => {
+          const date = new Date(commits[0].commit.committer.date);
+          const formatted = date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+          $('#foot').textContent += ' · Last updated ' + formatted;
+        })
+        .catch(() => {});
+    }
     FAMS = await Promise.all((idx.families || []).map(x => j('data/' + x.file)));
     route();
   }).catch(err => {
