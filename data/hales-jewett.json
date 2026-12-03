@@ -39,223 +39,31 @@
     ],
     "symmetric": false
   },
+  "rules": [
+    {
+      "when": {
+        "k": 1
+      },
+      "value": 1,
+      "label": "$HJ(1;r)=1$"
+    },
+    {
+      "when": {
+        "r": 1
+      },
+      "value": 1,
+      "label": "$HJ(k;1)=1$"
+    },
+    {
+      "when": {
+        "k": 2
+      },
+      "valueParam": "r",
+      "label": "$HJ(2;r)=r$",
+      "notes": "The lower bound follows by coloring according to Hamming weight. The upper bound follows by considering a maximal chain in the Boolean lattice."
+    }
+  ],
   "entries": [
-    {
-      "id": "HJ(2;1)",
-      "params": {
-        "k": 2,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;2)",
-      "params": {
-        "k": 2,
-        "r": 2
-      },
-      "status": "exact",
-      "lower": {
-        "value": "2",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;3)",
-      "params": {
-        "k": 2,
-        "r": 3
-      },
-      "status": "exact",
-      "lower": {
-        "value": "3",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;4)",
-      "params": {
-        "k": 2,
-        "r": 4
-      },
-      "status": "exact",
-      "lower": {
-        "value": "4",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;5)",
-      "params": {
-        "k": 2,
-        "r": 5
-      },
-      "status": "exact",
-      "lower": {
-        "value": "5",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;6)",
-      "params": {
-        "k": 2,
-        "r": 6
-      },
-      "status": "exact",
-      "lower": {
-        "value": "6",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;7)",
-      "params": {
-        "k": 2,
-        "r": 7
-      },
-      "status": "exact",
-      "lower": {
-        "value": "7",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;8)",
-      "params": {
-        "k": 2,
-        "r": 8
-      },
-      "status": "exact",
-      "lower": {
-        "value": "8",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;9)",
-      "params": {
-        "k": 2,
-        "r": 9
-      },
-      "status": "exact",
-      "lower": {
-        "value": "9",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;10)",
-      "params": {
-        "k": 2,
-        "r": 10
-      },
-      "status": "exact",
-      "lower": {
-        "value": "10",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;11)",
-      "params": {
-        "k": 2,
-        "r": 11
-      },
-      "status": "exact",
-      "lower": {
-        "value": "11",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;12)",
-      "params": {
-        "k": 2,
-        "r": 12
-      },
-      "status": "exact",
-      "lower": {
-        "value": "12",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;13)",
-      "params": {
-        "k": 2,
-        "r": 13
-      },
-      "status": "exact",
-      "lower": {
-        "value": "13",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;14)",
-      "params": {
-        "k": 2,
-        "r": 14
-      },
-      "status": "exact",
-      "lower": {
-        "value": "14",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;15)",
-      "params": {
-        "k": 2,
-        "r": 15
-      },
-      "status": "exact",
-      "lower": {
-        "value": "15",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;16)",
-      "params": {
-        "k": 2,
-        "r": 16
-      },
-      "status": "exact",
-      "lower": {
-        "value": "16",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(2;17)",
-      "params": {
-        "k": 2,
-        "r": 17
-      },
-      "status": "exact",
-      "lower": {
-        "value": "17",
-        "level": "proved"
-      }
-    },
-    {
-      "id": "HJ(3;1)",
-      "params": {
-        "k": 3,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
     {
       "id": "HJ(3;2)",
       "params": {
@@ -303,29 +111,29 @@
           "side": "lower",
           "value": "14",
           "by": "Conlon, Farnsworth and Robertson",
-          "year": 2026,
-          "src": "conlon-farnsworth-robertson-2026"
+          "src": "conlon-farnsworth-robertson-2026",
+          "year": 2026
         },
         {
           "side": "lower",
           "value": "22",
           "by": "Mouhib and Halbeisen",
-          "year": 2026,
-          "src": "mouhib-halbeisen-2026"
+          "src": "mouhib-halbeisen-2026",
+          "year": 2026
         },
         {
           "side": "upper",
           "value": "$3^{36}+732$",
           "by": "David Conlon",
-          "year": 2022,
-          "src": "conlon-2022"
+          "src": "conlon-2022",
+          "year": 2022
         },
         {
           "side": "upper",
           "value": "571",
           "by": "Mouhib",
-          "year": 2026,
-          "src": "mouhib-upper-2026"
+          "src": "mouhib-upper-2026",
+          "year": 2026
         }
       ],
       "notes": "The lower bound of 14 was obtained using a SAT-assisted extension of a van der Waerden coloring. The subsequent lower bound of 22 uses a coordinate-symmetric coloring. The chronology follows the announcement of the results rather than strictly the arXiv submission dates."
@@ -440,18 +248,6 @@
       }
     },
     {
-      "id": "HJ(4;1)",
-      "params": {
-        "k": 4,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
-    {
       "id": "HJ(4;2)",
       "params": {
         "k": 4,
@@ -485,22 +281,22 @@
           "side": "lower",
           "value": "14",
           "by": "Mouhib and Halbeisen",
-          "year": 2026,
-          "src": "mouhib-halbeisen-2026"
+          "src": "mouhib-halbeisen-2026",
+          "year": 2026
         },
         {
           "side": "upper",
           "value": "$10^{11}$",
           "by": "Lavrov",
-          "year": 2016,
-          "src": "lavrov-2016"
+          "src": "lavrov-2016",
+          "year": 2016
         },
         {
           "side": "upper",
           "value": "134",
           "by": "Mouhib",
-          "year": 2026,
-          "src": "mouhib-upper-2026"
+          "src": "mouhib-upper-2026",
+          "year": 2026
         }
       ]
     },
@@ -569,18 +365,6 @@
       }
     },
     {
-      "id": "HJ(5;1)",
-      "params": {
-        "k": 5,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
-    {
       "id": "HJ(5;2)",
       "params": {
         "k": 5,
@@ -645,18 +429,6 @@
       }
     },
     {
-      "id": "HJ(6;1)",
-      "params": {
-        "k": 6,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
-    {
       "id": "HJ(6;2)",
       "params": {
         "k": 6,
@@ -705,18 +477,6 @@
       }
     },
     {
-      "id": "HJ(7;1)",
-      "params": {
-        "k": 7,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
-    {
       "id": "HJ(7;2)",
       "params": {
         "k": 7,
@@ -749,18 +509,6 @@
       }
     },
     {
-      "id": "HJ(8;1)",
-      "params": {
-        "k": 8,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
-    {
       "id": "HJ(8;2)",
       "params": {
         "k": 8,
@@ -790,18 +538,6 @@
         "src": "mouhib-more-2026",
         "level": "preprint",
         "method": "Generalized Rabung coloring, Proposition 3 and Table 1."
-      }
-    },
-    {
-      "id": "HJ(9;1)",
-      "params": {
-        "k": 9,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
       }
     },
     {
@@ -838,18 +574,6 @@
       "notes": "The underlying van der Waerden bound is attributed to Kim. The Hales–Jewett consequence is reported by Mouhib."
     },
     {
-      "id": "HJ(10;1)",
-      "params": {
-        "k": 10,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
-    {
       "id": "HJ(10;2)",
       "params": {
         "k": 10,
@@ -883,18 +607,6 @@
       "notes": "The underlying van der Waerden bound is attributed to Kim. The Hales–Jewett consequence is reported by Mouhib."
     },
     {
-      "id": "HJ(11;1)",
-      "params": {
-        "k": 11,
-        "r": 1
-      },
-      "status": "exact",
-      "lower": {
-        "value": "1",
-        "level": "proved"
-      }
-    },
-    {
       "id": "HJ(11;2)",
       "params": {
         "k": 11,
@@ -915,67 +627,53 @@
     {
       "id": "Hales–Jewett Theorem",
       "statement": "$HJ(k;r)<\\infty$ for all positive integers $k$ and $r$.",
+      "level": "published",
       "by": "Hales and Jewett",
       "year": 1963,
-      "src": "hales-jewett-1963",
-      "level": "published"
-    },
-    {
-      "id": "One-letter alphabet",
-      "statement": "$HJ(1;r)=1$ for all $r\\geq1$.",
-      "level": "proved"
-    },
-    {
-      "id": "One-color case",
-      "statement": "$HJ(k;1)=1$ for all $k\\geq1$.",
-      "level": "proved"
-    },
-    {
-      "id": "Two-letter alphabet",
-      "statement": "$HJ(2;r)=r$ for all $r\\geq1$.",
-      "level": "proved",
-      "notes": "The lower bound follows by coloring according to Hamming weight. The upper bound follows by considering a maximal chain in the Boolean lattice."
+      "src": "hales-jewett-1963"
     },
     {
       "id": "Monotonicity in alphabet size",
       "statement": "$HJ(k;r)\\leq HJ(k+1;r)$.",
-      "level": "proved"
+      "level": "proved",
+      "attribution": "elementary"
     },
     {
       "id": "Monotonicity in number of colors",
       "statement": "$HJ(k;r)\\leq HJ(k;r+1)$.",
-      "level": "proved"
+      "level": "proved",
+      "attribution": "elementary"
     },
     {
       "id": "Van der Waerden lower bound",
       "statement": "$HJ(k;r)\\geq\\left\\lfloor\\frac{W(r,k)-2}{k-1}\\right\\rfloor+1$ for $k\\geq2$.",
-      "src": "conlon-farnsworth-robertson-2026",
       "level": "proved",
+      "src": "conlon-farnsworth-robertson-2026",
       "notes": "Here $W(r,k)$ denotes the van der Waerden number for $r$ colors and arithmetic progressions of length $k$. The cited paper discusses this classical construction."
     },
     {
       "id": "Three-letter double-exponential upper bound",
       "statement": "$HJ(3;r)\\leq 2^{2^{cr}}$ for some absolute constant $c>0$.",
+      "level": "published",
       "by": "David Conlon",
       "year": 2022,
-      "src": "conlon-2022",
-      "level": "published"
+      "src": "conlon-2022"
     },
     {
       "id": "Three-letter upper bound",
       "statement": "$HJ(3;r)<r^{2^r}$ for $r\\geq2$.",
+      "level": "preprint",
       "by": "Mouhib",
       "year": 2026,
-      "src": "mouhib-upper-2026",
-      "level": "preprint"
+      "src": "mouhib-upper-2026"
     },
     {
       "id": "Refined three-letter upper bound",
       "statement": "$HJ(3;r)\\leq(1+r^{-2})\\Pi_r$, where $\\Pi_r=r^{2^{r-1}}\\prod_{i=1}^{r-1}(r-i)^{2^{r-1-i}}$.",
+      "level": "preprint",
       "by": "Mouhib",
       "year": 2026,
-      "src": "mouhib-upper-2026",
-      "level": "preprint"
+      "src": "mouhib-upper-2026"
     }
   ],
   "tables": []
