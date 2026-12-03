@@ -7,7 +7,7 @@
     "rowParam": "k",
     "colParam": "r",
     "rows": [2, 3, 4, 5],
-    "cols": [1, 2, 3, 4],
+    "cols": [1, 2, 3, 4, 5, 6],
     "symmetric": false
   },
   "entries": [
@@ -52,6 +52,26 @@
       }
     },
     {
+      "id": "HJ(2;5)",
+      "params": {"k": 2, "r": 5},
+      "status": "exact",
+      "lower": {
+        "value": "5",
+        "level": "proved",
+        "src": "hales-jewett-1963"
+      }
+    },
+    {
+      "id": "HJ(2;6)",
+      "params": {"k": 2, "r": 6},
+      "status": "exact",
+      "lower": {
+        "value": "6",
+        "level": "proved",
+        "src": "hales-jewett-1963"
+      }
+    },
+    {
       "id": "HJ(3;1)",
       "params": {"k": 3, "r": 1},
       "status": "exact",
@@ -76,12 +96,19 @@
       "params": {"k": 3, "r": 3},
       "status": "bounds",
       "lower": {
-        "value": "14",
-        "by": "Conlon, Farnsworth and Robertson",
+        "value": "22",
+        "by": "Mouhib and Halbeisen",
         "year": 2026,
-        "src": "conlon-farnsworth-robertson-2026",
+        "src": "mouhib-halbeisen-2026",
         "level": "preprint",
-        "method": "SAT computation"
+        "method": "Coordinate-symmetric coloring"
+      },
+      "upper": {
+        "value": "571",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-upper-2026",
+        "level": "preprint"
       },
       "history": [
         {
@@ -90,6 +117,56 @@
           "by": "Conlon, Farnsworth and Robertson",
           "year": 2026,
           "src": "conlon-farnsworth-robertson-2026"
+        },
+        {
+          "side": "lower",
+          "value": "22",
+          "by": "Mouhib and Halbeisen",
+          "year": 2026,
+          "src": "mouhib-halbeisen-2026"
+        },
+        {
+          "side": "upper",
+          "value": "571",
+          "by": "Mouhib",
+          "year": 2026,
+          "src": "mouhib-upper-2026"
+        }
+      ]
+    },
+    {
+      "id": "HJ(3;4)",
+      "params": {"k": 3, "r": 4},
+      "status": "bounds",
+      "lower": {
+        "value": "51",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "Tabu search on the type simplex"
+      },
+      "upper": {
+        "value": "21,985,372",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-upper-2026",
+        "level": "preprint"
+      },
+      "history": [
+        {
+          "side": "lower",
+          "value": "51",
+          "by": "Mouhib",
+          "year": 2026,
+          "src": "mouhib-more-2026"
+        },
+        {
+          "side": "upper",
+          "value": "21,985,372",
+          "by": "Mouhib",
+          "year": 2026,
+          "src": "mouhib-upper-2026"
         }
       ]
     },
@@ -108,22 +185,55 @@
       "params": {"k": 4, "r": 2},
       "status": "bounds",
       "lower": {
-        "value": "12",
-        "by": "Conlon, Farnsworth and Robertson",
+        "value": "14",
+        "by": "Mouhib and Halbeisen",
         "year": 2026,
-        "src": "conlon-farnsworth-robertson-2026",
+        "src": "mouhib-halbeisen-2026",
         "level": "preprint",
-        "method": "SAT computation"
+        "method": "Coordinate-symmetric coloring"
+      },
+      "upper": {
+        "value": "134",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-upper-2026",
+        "level": "preprint"
       },
       "history": [
         {
           "side": "lower",
           "value": "12",
-          "by": "Conlon, Farnsworth and Robertson",
+          "by": "Van der Waerden bound",
+          "src": "mouhib-halbeisen-2026"
+        },
+        {
+          "side": "lower",
+          "value": "14",
+          "by": "Mouhib and Halbeisen",
           "year": 2026,
-          "src": "conlon-farnsworth-robertson-2026"
+          "src": "mouhib-halbeisen-2026"
+        },
+        {
+          "side": "upper",
+          "value": "134",
+          "by": "Mouhib",
+          "year": 2026,
+          "src": "mouhib-upper-2026"
         }
       ]
+    },
+    {
+      "id": "HJ(4;3)",
+      "params": {"k": 4, "r": 3},
+      "status": "bounds",
+      "lower": {
+        "value": "164",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "One-weight coloring"
+      }
     },
     {
       "id": "HJ(5;1)",
@@ -133,6 +243,32 @@
         "value": "1",
         "level": "proved",
         "method": "Trivial"
+      }
+    },
+    {
+      "id": "HJ(5;4)",
+      "params": {"k": 5, "r": 4},
+      "status": "bounds",
+      "lower": {
+        "value": "7418",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "One-weight coloring"
+      }
+    },
+    {
+      "id": "HJ(5;6)",
+      "params": {"k": 5, "r": 6},
+      "status": "bounds",
+      "lower": {
+        "value": "34034",
+        "by": "Mouhib",
+        "year": 2026,
+        "src": "mouhib-more-2026",
+        "level": "preprint",
+        "method": "One-weight coloring"
       }
     }
   ],
@@ -154,6 +290,14 @@
       "id": "Two-letter alphabet",
       "statement": "$HJ(2;r)=r$ for every positive integer $r$.",
       "level": "proved"
+    },
+    {
+      "id": "Three-letter upper bound",
+      "statement": "$HJ(3;r)<r^{2^r}$ for all $r\\geq 2$.",
+      "by": "Mouhib",
+      "year": 2026,
+      "src": "mouhib-upper-2026",
+      "level": "preprint"
     }
   ],
   "tables": []
