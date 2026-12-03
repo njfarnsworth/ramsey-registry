@@ -299,11 +299,19 @@
         <div id="cerr" class="cerr" role="alert"></div>
         <div class="btns">
           <button type="submit" class="btn primary" ${mail ? '' : 'disabled'}>Send by email</button>
-          <button type="button" class="btn" id="f-copy">Copy as text</button>
           ${repo ? '<button type="button" class="btn" id="f-gh">Open as GitHub issue</button>' : ''}
         </div>
+        ${mail ? `<p class="hint">“Send by email” opens your email app with the message filled in. If nothing opens (for example if you use webmail), email <strong>${esc(mail)}</strong> and paste in the details from the preview below.</p>`
+               : '<p class="hint">Email isn’t connected yet: the maintainer needs to set <code>contactEmail</code> in <code>site.json</code>.</p>'}
         <details><summary>Preview of what will be sent</summary><pre id="f-prev" class="prev"></pre></details>
       </form>
+      <h2>What happens next</h2>
+      <ol>
+        <li>A maintainer reads the source, confirms the claim, and checks that it beats the current record.</li>
+        <li>If it holds up, they add it to the archive and cite your source. Results that rest on a computer search get their certificate linked.</li>
+        <li>If something is unclear they may email you back, so use an address you check.</li>
+      </ol>
+      <p class="hint">This site stores nothing itself: the form only builds the message in your browser.</p>`;
     const val = id => $('#f-' + id).value.trim();
     const TYPES = { update: 'update', new: 'new number', correction: 'correction' };
     const gather = () => ({ type: val('type'), q: val('q'), lo: val('lo'), up: val('up'), src: val('src'), how: $('#f-how').value, notes: val('notes'), credit: val('credit') });
@@ -342,14 +350,6 @@
       if (msg) { err.textContent = msg; return; }
       const m = build(d);
       window.open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(m.title)}&body=${encodeURIComponent(m.body)}&labels=data`, '_blank', 'noopener');
-    });
-    $('#f-copy').addEventListener('click', () => {
-      const d = gather(), msg = check(d);
-      if (msg) { err.textContent = msg; return; }
-      const m = build(d), text = m.title + '\n\n' + m.body;
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
-        () => { err.textContent = ''; $('#f-copy').textContent = 'Copied'; setTimeout(() => { $('#f-copy').textContent = 'Copy as text'; }, 1500); },
-        () => { prev.parentElement.open = true; err.textContent = 'Couldn’t reach the clipboard. Copy the text from the preview below.'; });
     });
     refresh();
   }
