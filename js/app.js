@@ -301,11 +301,7 @@
           }
         });
 
-        (f.general || []).forEach(g => {
-          if (JSON.stringify(g).toLowerCase().includes(q)) {
-            hits.push(generalCard(g, f.title));
-          }
-        });
+
       });
 
       out.innerHTML = hits.length
@@ -576,7 +572,6 @@
 
       clearMath(out);
 
-      const general = (f.general || []).map((g,i) => ({g,i}));
       const rules = (f.rules || []).map((rule,i) => ({rule,i}));
       const matches = x => JSON.stringify(x).toLowerCase().includes(q);
       const ruleCards = st === 'bounds' ? [] : rules.filter(({rule}) => matches(rule)).map(({rule,i}) => `
@@ -584,12 +579,7 @@
           <summary class="entry-summary"><span>${fmt(rule.label || 'Elementary identity')}</span></summary>
           <div class="entry-body">Elementary result · ${lv('proved')}</div>
         </details>`);
-      const generalCards = !st ? general.filter(({g}) => matches(g) && !rules.some(({rule}) => rule.generalId === g.id)).map(({g,i}) => `
-        <details class="card entry-record" id="general-${i}">
-          <summary class="entry-summary"><span>${fmt(g.statement || g.id)}</span></summary>
-          <div class="entry-body">${generalCard(g)}</div>
-        </details>`) : [];
-      const cards = [...ruleCards, ...generalCards, ...rows.map(([e,i]) => entryCard(e, 'e-' + i))];
+      const cards = [...ruleCards, ...rows.map(([e,i]) => entryCard(e, 'e-' + i))];
       out.innerHTML = cards.join('') || '<div class="slate">No entries found.</div>';
 
       typeset(out);
