@@ -358,11 +358,11 @@
   /* ---------- family grid ---------- */
 
   function ruleValue(f, params) {
-    for (const rule of f.rules || []) {
+    for (const [index, rule] of (f.rules || []).entries()) {
       if (!rule.when || !Object.keys(rule.when).length) continue;
       if (!Object.entries(rule.when).every(([k,v]) => String(params[k]) === String(v))) continue;
       const value = rule.value ?? params[rule.valueParam];
-      if (value != null) return { value, label: rule.label || 'Elementary result' };
+      if (value != null) return { value, index, label: rule.label || 'Elementary result' };
     }
     return null;
   }
@@ -416,7 +416,7 @@
         if (i < 0) {
           const rule = ruleValue(f, {[g.rowParam]: row, [g.colParam]: col});
           if (rule) {
-            h += `<button class="cell exact" data-a="general-results" title="${esc(rule.label)}"><span class="big">${fmt(rule.value)}</span></button>`;
+            h += `<button class="cell exact" data-a="rule-${rule.index}" title="${esc(rule.label)}"><span class="big">${fmt(rule.value)}</span></button>`;
             return;
           }
           h += `<div class="cell">
@@ -540,11 +540,6 @@
 
       <div id="fentries"></div>
 
-      ${(f.general || []).length
-        ? '<h2 id="general-results">General results</h2>' +
-          f.general.map(g => generalCard(g)).join('')
-        : ''}
-
       ${(f.tables || []).map(tableHtml).join('')}
 
       ${years.length
@@ -581,11 +576,21 @@
 
       clearMath(out);
 
-      out.innerHTML = rows.length
-        ? rows.map(([e, i]) =>
-            entryCard(e, 'e-' + i)
-          ).join('')
-        : '<div class="slate">No entries found.</div>';
+      const general = (f.general || []).map((g,i) => ({g,i}));
+      const rules = (f.rules || []).map((rule,i) => ({rule,i}));
+      const matches = x => JSON.stringify(x).toLowerCase().includes(q);
+      const ruleCards = st === 'bounds' ? [] : rules.filter(({rule}) => matches(rule)).map(({rule,i}) => `
+        <details class="card entry-record" id="rule-${i}">
+          <summary class="entry-summary"><span>${fmt(rule.label || 'Elementary identity')}</span></summary>
+          <div class="entry-body">Elementary result · ${lv('proved')}</div>
+        </details>`);
+      const generalCards = !st ? general.filter(({g}) => matches(g) && !rules.some(({rule}) => rule.generalId === g.id)).map(({g,i}) => `
+        <details class="card entry-record" id="general-${i}">
+          <summary class="entry-summary"><span>${fmt(g.statement || g.id)}</span></summary>
+          <div class="entry-body">${generalCard(g)}</div>
+        </details>`) : [];
+      const cards = [...ruleCards, ...generalCards, ...rows.map(([e,i]) => entryCard(e, 'e-' + i))];
+      out.innerHTML = cards.join('') || '<div class="slate">No entries found.</div>';
 
       typeset(out);
     };
