@@ -1,0 +1,289 @@
+/* ---------- Editor layout ---------- */
+
+main.wrap {
+  max-width: 1100px;
+}
+
+section.card {
+  margin: 20px 0;
+  padding: 20px;
+}
+
+section.card h2 {
+  margin: 0 0 16px;
+}
+
+section.card h3 {
+  margin: 18px 0 8px;
+}
+
+.cform {
+  max-width: none;
+}
+
+/* ---------- Form controls ---------- */
+
+label {
+  display: block;
+  font-size: .92rem;
+  font-weight: 600;
+  margin: 12px 0 5px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 6px;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  margin: 8px 0 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+textarea[readonly] {
+  font-family: var(--mono);
+  font-size: .82rem;
+}
+
+/* ---------- Editor records ---------- */
+
+.editor-record {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 16px;
+  margin: 14px 0;
+}
+
+.record-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.record-header h3 {
+  margin: 0 !important;
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+
+.record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.record-section {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+
+.record-section h4 {
+  margin: 0 0 8px;
+  font-size: .95rem;
+}
+
+/* ---------- Form grids ---------- */
+
+.row2,
+.row3,
+.row4 {
+  display: grid;
+  gap: 12px;
+}
+
+.row2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.row3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.row4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ---------- Bounds ---------- */
+
+.bound-editor {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.bound-editor h4 {
+  margin: 0 0 8px;
+}
+
+.bound-editor.lower {
+  border-left: 3px solid var(--bound);
+}
+
+.bound-editor.upper {
+  border-left: 3px solid var(--accent);
+}
+
+/* ---------- History ---------- */
+
+.history-record {
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn.small {
+  padding: 5px 10px;
+  font-size: .8rem;
+}
+
+.btn.danger {
+  color: #b3261e;
+}
+
+.btn.danger:hover {
+  border-color: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn.danger {
+    color: #f2a29b;
+  }
+}
+
+#add-entry,
+#add-general,
+#add-source {
+  margin-top: 12px;
+}
+
+/* ---------- Grid preview ---------- */
+
+#grid-preview {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+#grid-preview .grid {
+  min-width: max-content;
+}
+
+#grid-preview .cell {
+  min-width: 90px;
+  min-height: 65px;
+}
+
+#grid-preview .cell .big {
+  font-size: 1.15rem;
+}
+
+/* ---------- Export ---------- */
+
+#family-output,
+#sources-output {
+  width: 100%;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+#validation-errors {
+  margin: 12px 0;
+  font-size: .9rem;
+}
+
+.validation-error {
+  color: #b3261e;
+  margin: 5px 0;
+}
+
+.validation-success {
+  color: var(--exact);
+  margin: 5px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .validation-error {
+    color: #f2a29b;
+  }
+}
+
+/* ---------- Utilities ---------- */
+
+.editor-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  margin: 12px 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Mobile layout ---------- */
+
+@media (max-width: 650px) {
+  .row2,
+  .row3,
+  .row4 {
+    grid-template-columns: 1fr;
+  }
+
+  .record-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  section.card {
+    padding: 14px;
+  }
+
+  .editor-record {
+    padding: 12px;
+  }
+
+  .btns {
+    flex-wrap: wrap;
+  }
+}
