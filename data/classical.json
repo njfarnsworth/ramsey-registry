@@ -1,4 +1,4 @@
-{ 
+{
   "id": "classical",
   "title": "Classical Graph Ramsey Numbers",
   "description": "R(s,t) is the smallest positive integer N such that every red-blue coloring of the edges of K_N contains a red K_s or a blue K_t.",
@@ -6,7 +6,8 @@
     "rowParam": "s",
     "colParam": "t",
     "rows": [3, 4, 5],
-    "cols": [3, 4, 5]
+    "cols": [3, 4, 5],
+    "symmetric": true
   },
   "entries": [
     {
@@ -19,20 +20,11 @@
       }
     },
     {
-      "id": "R(3,4)",
-      "params": {"s": 3, "t": 4},
+      "id": "R(4,3)",
+      "params": {"s": 4, "t": 3},
       "status": "exact",
       "lower": {
         "value": "9",
-        "src": "radziszowski"
-      }
-    },
-    {
-      "id": "R(3,5)",
-      "params": {"s": 3, "t": 5},
-      "status": "exact",
-      "lower": {
-        "value": "14",
         "src": "radziszowski"
       }
     },
@@ -46,8 +38,17 @@
       }
     },
     {
-      "id": "R(4,5)",
-      "params": {"s": 4, "t": 5},
+      "id": "R(5,3)",
+      "params": {"s": 5, "t": 3},
+      "status": "exact",
+      "lower": {
+        "value": "14",
+        "src": "radziszowski"
+      }
+    },
+    {
+      "id": "R(5,4)",
+      "params": {"s": 5, "t": 4},
       "status": "exact",
       "lower": {
         "value": "25",
