@@ -1,389 +1,48 @@
+function renderGrid(f) {
+  const g = f.grid;
+  if (!g) return '';
 
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ramsey Registry</title>
-<style>
+  const symmetric = g.symmetric === true || f.id === 'classical';
 
-  :root {
-    --bg: #faf8f4; --panel: #ffffff; --ink: #1d1b19; --muted: #6b665f; --line: #e4dfd6;
-    --accent: #7a2e1d; --exact: #1f6f4a; --exact-bg: #e3f2ea; --bound: #8a5a00; --bound-bg: #fbf0d9;
-    --none: #8d8880; --none-bg: #f1eee8;
-    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #161513; --panel: #1f1d1a; --ink: #ece8e1; --muted: #a19b91; --line: #34312c;
-      --accent: #e08a6f; --exact: #6fd0a0; --exact-bg: #15342a; --bound: #e8b95a; --bound-bg: #3a2e12;
-      --none: #8d8880; --none-bg: #26241f;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--serif); }
-  a { color: var(--accent); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
-  header { padding: 40px 0 8px; }
-  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.01em; }
-  h1 .hj { color: var(--accent); }
-  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
-  h3 { font-size: 1.05rem; margin: 0 0 4px; }
-  .lede { color: var(--muted); max-width: 62ch; margin: 0 0 16px; }
-  .def { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
-  .def code, code { font-family: var(--mono); font-size: .9em; }
-  .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .9rem; font-family: var(--mono); }
-  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-top: 16px; }
-  nav .wrap { display: flex; gap: 2px; overflow-x: auto; }
-  nav button { background: none; border: 0; padding: 12px 14px; font: inherit; font-size: .95rem; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
-  nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
-  nav button:hover { color: var(--ink); }
-  section.tab { display: none; padding-bottom: 48px; }
-  section.tab.active { display: block; }
+  let h = `<div class="grid" style="grid-template-columns:72px repeat(${g.cols.length}, minmax(110px, 1fr))"><div></div>` +
+    g.cols.map(c => `<div class="hd">$${esc(g.colParam)} = ${esc(c)}$</div>`).join('');
 
-  table { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); font-size: .95rem; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  th { font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; background: var(--bg); }
-  .tablewrap { overflow-x: auto; }
-  td.num, .mono { font-family: var(--mono); }
+  g.rows.forEach(r => {
+    h += `<div class="hd">$${esc(g.rowParam)} = ${esc(r)}$</div>`;
 
-  .grid { display: grid; grid-template-columns: 56px repeat(4, minmax(120px, 1fr)); gap: 6px; margin: 12px 0; overflow-x: auto; }
-  .grid .hd { color: var(--muted); font-family: var(--mono); font-size: .85rem; display: flex; align-items: center; justify-content: center; padding: 6px; }
-  .cell { border: 1px solid var(--line); border-radius: 6px; padding: 10px 8px; text-align: center; font-family: var(--mono); background: var(--none-bg); color: var(--none); cursor: default; font-size: .95rem; min-height: 78px; display: flex; flex-direction: column; justify-content: center; gap: 2px; width: 100%; }
-  button.cell { cursor: pointer; font-family: var(--mono); }
-  button.cell:hover { outline: 2px solid var(--accent); }
-  .cell.exact { background: var(--exact-bg); color: var(--exact); border-color: var(--exact); }
-  .cell.bounds { background: var(--bound-bg); color: var(--bound); border-color: var(--bound); }
-  .cell .big { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
-  .cell .sub { font-size: .72rem; opacity: .85; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .85rem; color: var(--muted); }
-  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid currentColor; }
+    g.cols.forEach(c => {
+      const row = symmetric ? Math.max(r, c) : r;
+      const col = symmetric ? Math.min(r, c) : c;
 
-  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-  input[type="search"], select { font: inherit; font-size: .95rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
-  input[type="search"] { flex: 1 1 220px; }
+      const i = (f.entries || []).findIndex(e =>
+        e.params &&
+        String(e.params[g.rowParam]) === String(row) &&
+        String(e.params[g.colParam]) === String(col)
+      );
 
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin: 12px 0; }
-  .card header { padding: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-  .card h3 { font-family: var(--mono); font-size: 1.1rem; margin: 0; }
-  .pill { font-size: .7rem; font-family: var(--mono); padding: 2px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .04em; border: 1px solid currentColor; }
-  .pill.exact { color: var(--exact); } .pill.bounds { color: var(--bound); }
-  .pill.lv { color: var(--muted); }
-  .bound-row { display: grid; grid-template-columns: 72px 1fr; gap: 4px 12px; padding: 8px 0; border-top: 1px dashed var(--line); }
-  .bound-row .k { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; padding-top: 3px; }
-  .bound-row .v { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; }
-  .meta { color: var(--muted); font-size: .88rem; font-family: var(--serif); font-weight: 400; }
-  .meta .v2 { font-family: var(--serif); }
-  details { margin-top: 8px; font-size: .92rem; }
-  summary { cursor: pointer; color: var(--muted); }
-  ul.hist { margin: 6px 0 0; padding-left: 18px; }
-  .note { margin: 8px 0 0; font-size: .92rem; }
-  .src { font-size: .85rem; }
-
-  .timeline { border-left: 2px solid var(--line); margin: 16px 0 16px 6px; padding-left: 20px; }
-  .tl-year { font-family: var(--mono); font-weight: 700; margin: 18px 0 4px; position: relative; }
-  .tl-year::before { content: ""; position: absolute; left: -27px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .tl-item { margin: 4px 0; }
-  .tl-item .mono { font-weight: 600; }
-
-  .bar { display: inline-block; height: 8px; background: var(--accent); border-radius: 2px; vertical-align: middle; }
-  .empty { color: var(--muted); font-style: italic; }
-  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 20px 0 40px; }
-  sup { font-size: .7em; line-height: 0; }
-  #err { background: var(--bound-bg); color: var(--bound); padding: 12px 16px; border-radius: 4px; display: none; margin-top: 16px; }
-  ol.refs { padding-left: 20px; } ol.refs li { margin: 8px 0; }
-
-  .topbar { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
-  .topbar .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
-  .brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
-  .links a { margin-left: 18px; text-decoration: none; color: var(--muted); font-size: .95rem; }
-  .links a:hover { color: var(--accent); }
-  .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 16px 0; }
-  .fam { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
-  .fam:hover { border-color: var(--accent); }
-  .fam h3 { margin: 0 0 4px; }
-  .fam p { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
-  .fam .mono { font-size: .8rem; color: var(--muted); }
-  .back { font-size: .9rem; }
-  .tag { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
-  .cform { max-width: 640px; }
-  .cform label { display: block; margin: 14px 0 4px; font-weight: 600; font-size: .92rem; }
-  .cform .opt { font-weight: 400; color: var(--muted); }
-  .cform input[type="text"], .cform select, .cform textarea { width: 100%; font: inherit; font-size: .95rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); }
-  .cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .hint { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
-  .cerr { color: #b3261e; min-height: 1.3em; margin-top: 12px; font-size: .92rem; }
-  @media (prefers-color-scheme: dark) { .cerr { color: #f2a29b; } }
-  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .btn { font: inherit; font-size: .95rem; padding: 9px 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
-  .btn[disabled] { opacity: .45; cursor: not-allowed; }
-  .slate { background: var(--panel); border: 1px dashed var(--line); border-radius: 6px; padding: 28px 20px; text-align: center; color: var(--muted); margin: 24px 0; }
-</style>
-</head>
-<body>
-<div class="topbar"><div class="wrap">
-  <a class="brand" href="#/" id="brand">Ramsey Registry</a>
-  <span class="links"><a href="#/">Browse</a><a href="#/sources">Sources</a><a href="#/contribute">Contribute</a></span>
-</div></div>
-<main class="wrap" id="view"><p class="empty">Loading…</p></main>
-<footer><div class="wrap" id="foot"></div></footer>
-
-<script>
-(function () {
-  const $ = (s, el = document) => el.querySelector(s);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  // Escape first, then ^n / ^{..} superscripts and >=, <= symbols. Safe for contributed text.
-  const fmt = s => esc(s).replace(/\^\{([^}]+)\}|\^(-?\d+(?:\.\d+)?)/g, (_, a, b) => '<sup>' + (a || b) + '</sup>')
-                         .replace(/&gt;=/g, '≥').replace(/&lt;=/g, '≤');
-  let SITE = {}, SRC = {}, FAMS = [];
-
-  const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' (' + r.status + ')'); return r.json(); });
-  const srcLink = k => {
-    const s = SRC[k];
-    if (!s) return '<span class="empty">unknown source</span>';
-    const l = esc(s.short);
-    return `<span class="src" title="${esc(s.cite)}">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${l}</a>` : l}</span>`;
-  };
-  const withSrc = s => fmt(s).replace(/\[\[([\w-]+)\]\]/g, (_, k) => srcLink(k));
-  const lv = x => x ? `<span class="pill lv" title="${esc((SITE.levels || {})[x] || '')}">${esc(x)}</span>` : '';
-  const view = $('#view');
-
-  /* ---------- shared renderers ---------- */
-  function boundRow(label, b) {
-    if (!b) return `<div class="bound-row"><div class="k">${label}</div><div class="v empty" style="font-weight:400;font-size:.95rem">none recorded</div></div>`;
-    return `<div class="bound-row"><div class="k">${label}</div><div>
-      <div class="v">${fmt(b.value)}</div>
-      <div class="meta">${fmt(b.by)}${b.year ? ' (' + b.year + ')' : ''} · ${srcLink(b.src)} ${lv(b.level)}</div>
-      ${b.method ? `<div class="meta v2">${fmt(b.method)}</div>` : ''}</div></div>`;
-  }
-
-  function entryCard(e, anchor, famTitle) {
-    const hist = (e.history || []).slice().sort((a, b) => (b.year || 0) - (a.year || 0));
-    const rows = e.status === 'exact'
-      ? boundRow('Value', e.lower) + (e.upper && e.lower && e.upper.value !== e.lower.value ? boundRow('Upper', e.upper) : '')
-      : boundRow('Lower', e.lower) + boundRow('Upper', e.upper);
-    return `<article class="card" id="${anchor}">
-      <header><h3>${fmt(e.id)}</h3><span class="pill ${e.status === 'exact' ? 'exact' : 'bounds'}">${e.status === 'exact' ? 'exact' : 'bounds'}</span>${famTitle ? `<span class="tag">${esc(famTitle)}</span>` : ''}</header>
-      ${rows}
-      ${hist.length ? `<details><summary>History of records</summary><ul class="hist">${hist.map(h => `<li><span class="mono">${h.side === 'lower' ? '≥' : '≤'} ${fmt(h.value)}</span> — ${fmt(h.by)}${h.year ? ' (' + h.year + ')' : ''}, ${srcLink(h.src)}</li>`).join('')}</ul></details>` : ''}
-      ${e.notes ? `<p class="note">${fmt(e.notes)}</p>` : ''}</article>`;
-  }
-
-  function generalCard(g, famTitle) {
-    return `<article class="card"><header><h3>${fmt(g.id)}</h3>${lv(g.level)}${famTitle ? `<span class="tag">${esc(famTitle)}</span>` : ''}</header>
-      <div class="mono" style="font-weight:600">${fmt(g.statement)}</div>
-      <div class="meta">${fmt(g.by)}${g.year ? ' (' + g.year + ')' : ''} · ${srcLink(g.src)}</div>
-      ${g.notes ? `<p class="note">${fmt(g.notes)}</p>` : ''}</article>`;
-  }
-
-  const tableHtml = t => `<h3 style="margin-top:24px">${fmt(t.title)}</h3>${t.desc ? `<p class="meta">${fmt(t.desc)}</p>` : ''}
-    <div class="tablewrap"><table><tr>${t.columns.map(c => `<th>${fmt(c)}</th>`).join('')}</tr>
-    ${t.rows.map(r => `<tr>${r.map(c => `<td class="${/^[\d>=<≥≤ .\-+^]+$/.test(c) ? 'num' : ''}">${withSrc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
-
-  /* ---------- home ---------- */
-  function viewHome() {
-    document.title = SITE.title;
-    view.innerHTML = `<header><h1>${esc(SITE.title)}</h1>
-      <p class="lede">${esc(SITE.tagline || '')}</p></header>
-      <div class="tools"><input type="search" id="gq" placeholder="Search every family…" aria-label="Search"></div>
-      <div id="gres"></div>`;
-    const run = () => {
-      const q = $('#gq').value.trim().toLowerCase(), out = $('#gres');
-      if (!FAMS.length) { out.innerHTML = '<div class="slate"><strong>No families yet.</strong><br>Add a family file under <code>data/</code> and list it in <code>data/index.json</code>. See the README.</div>'; return; }
-      if (!q) {
-        out.innerHTML = '<div class="home-grid">' + FAMS.map(f => {
-          const n = (f.entries || []).length, ex = (f.entries || []).filter(e => e.status === 'exact').length;
-          return `<a class="fam" href="#/f/${esc(f.id)}"><h3>${esc(f.title)}</h3><p>${esc(f.description || '')}</p><span class="mono">${n} entries · ${ex} exact</span></a>`;
-        }).join('') + '</div>';
+      if (i < 0) {
+        h += '<div class="cell"><span class="big">?</span></div>';
         return;
       }
-      const hits = [];
-      FAMS.forEach(f => {
-        (f.entries || []).forEach((e, i) => { if (JSON.stringify(e).toLowerCase().includes(q)) hits.push(entryCard(e, 'h-e' + hits.length, f.title)); });
-        (f.general || []).forEach(g => { if (JSON.stringify(g).toLowerCase().includes(q)) hits.push(generalCard(g, f.title)); });
-      });
-      out.innerHTML = hits.length ? hits.join('') : '<p class="empty">No matches.</p>';
-    };
-    $('#gq').addEventListener('input', run); run();
-  }
 
-  /* ---------- family ---------- */
-  function renderGrid(f) {
-    const g = f.grid; if (!g) return '';
-    const cols = g.cols.length + 1;
-    let h = `<div class="grid" style="grid-template-columns:72px repeat(${g.cols.length}, minmax(110px, 1fr))"><div></div>` +
-      g.cols.map(c => `<div class="hd">${esc(g.colParam)} = ${esc(c)}</div>`).join('');
-    g.rows.forEach(r => {
-      h += `<div class="hd">${esc(g.rowParam)} = ${esc(r)}</div>`;
-      g.cols.forEach(c => {
-        const i = (f.entries || []).findIndex(e => e.params && e.params[g.rowParam] === r && e.params[g.colParam] === c);
-        if (i < 0) { h += '<div class="cell"><span class="big">?</span></div>'; return; }
-        const e = f.entries[i];
-        h += e.status === 'exact'
-          ? `<button class="cell exact" data-a="e-${i}"><span class="big">${fmt(e.lower.value)}</span><span class="sub">exact</span></button>`
-          : `<button class="cell bounds" data-a="e-${i}"><span class="big">${e.lower ? '≥ ' + fmt(e.lower.value) : '—'}</span><span class="sub">${e.upper ? '≤ ' + fmt(e.upper.value) : 'no upper bound'}</span></button>`;
-      });
+      const e = f.entries[i];
+
+      h += e.status === 'exact'
+        ? `<button class="cell exact" data-a="e-${i}">
+            <span class="big">${fmt(e.lower.value)}</span>
+            <span class="sub">exact</span>
+          </button>`
+        : `<button class="cell bounds" data-a="e-${i}">
+            <span class="big">${e.lower ? '≥ ' + fmt(e.lower.value) : '—'}</span>
+            <span class="sub">${e.upper ? '≤ ' + fmt(e.upper.value) : 'no upper bound'}</span>
+          </button>`;
     });
-    return h + '</div><div class="legend"><span><i class="sw" style="color:var(--exact)"></i>exact</span><span><i class="sw" style="color:var(--bound)"></i>bounds only</span><span><i class="sw" style="color:var(--none)"></i>nothing recorded</span></div>';
-  }
-
-  function viewFamily(f) {
-    document.title = f.title + ' · ' + SITE.title;
-    const items = [];
-    (f.entries || []).forEach(e => (e.history || []).forEach(h => items.push({ id: e.id, ...h })));
-    items.sort((a, b) => (b.year || 0) - (a.year || 0));
-    const by = {}; items.forEach(i => { (by[i.year || 'Undated'] = by[i.year || 'Undated'] || []).push(i); });
-    const years = Object.keys(by).sort((a, b) => (isNaN(b) ? -1 : +b) - (isNaN(a) ? -1 : +a));
-    view.innerHTML = `<header><a class="back" href="#/">← All families</a><h1>${esc(f.title)}</h1>
-      <p class="lede">${fmt(f.description || '')}</p></header>
-      ${renderGrid(f)}
-      <h2>Entries</h2>
-      <div class="tools"><input type="search" id="fq" placeholder="Filter entries…" aria-label="Filter"><select id="fs"><option value="">All</option><option value="exact">Exact</option><option value="bounds">Bounds only</option></select></div>
-      <div id="fentries"></div>
-      ${(f.general || []).length ? '<h2>General results</h2>' + f.general.map(g => generalCard(g)).join('') : ''}
-      ${(f.tables || []).map(tableHtml).join('')}
-      ${years.length ? '<h2>Record history</h2><div class="timeline">' + years.map(y => `<div class="tl-year">${esc(y)}</div>` + by[y].map(i => `<div class="tl-item"><span class="mono">${fmt(i.id)} ${i.side === 'lower' ? '≥' : '≤'} ${fmt(i.value)}</span> — ${fmt(i.by)} · ${srcLink(i.src)}</div>`).join('')).join('') + '</div>' : ''}`;
-    const run = () => {
-      const q = $('#fq').value.trim().toLowerCase(), st = $('#fs').value;
-      const rows = (f.entries || []).map((e, i) => [e, i]).filter(([e]) => (!st || e.status === st) && (!q || JSON.stringify(e).toLowerCase().includes(q)));
-      $('#fentries').innerHTML = rows.length ? rows.map(([e, i]) => entryCard(e, 'e-' + i)).join('') : '<div class="slate">No entries yet.</div>';
-    };
-    $('#fq').addEventListener('input', run); $('#fs').addEventListener('change', run); run();
-    const gr = $('.grid');
-    if (gr) gr.addEventListener('click', ev => {
-      const b = ev.target.closest('button.cell'); if (!b) return;
-      $('#fq').value = ''; $('#fs').value = ''; run();
-      const el = document.getElementById(b.dataset.a); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  }
-
-  /* ---------- sources & contribute ---------- */
-  function viewSources() {
-    document.title = 'Sources · ' + SITE.title;
-    const ks = Object.keys(SRC);
-    view.innerHTML = `<header><h1>Sources</h1><p class="lede">Every number carries a source key. “Secondhand” means a maintainer has not yet read the primary source.</p></header>
-      <ol class="refs">${ks.length ? ks.map(k => `<li>${fmt(SRC[k].cite)}${SRC[k].url ? ` <a href="${esc(SRC[k].url)}" target="_blank" rel="noopener">link</a>` : ''} <span class="mono meta">[${esc(k)}]</span></li>`).join('') : '<li class="empty">No sources yet.</li>'}</ol>`;
-  }
-
-  function viewContribute() {
-    document.title = 'Contribute · ' + SITE.title;
-    const repo = (SITE.repo || '').trim(), mail = (SITE.contactEmail || '').trim();
-    view.innerHTML = `<header><h1>Contribute</h1>
-      <p class="lede">Submit an improved bound, propose a Ramsey number that isn't listed, or flag a correction. A maintainer checks every submission against its source before it appears in the registry.</p></header>
-      <form id="cf" class="card cform" novalidate>
-        <label for="f-type">What are you submitting?</label>
-        <select id="f-type">
-          <option value="update">Update a bound on an existing number</option>
-          <option value="new">Propose a new Ramsey number</option>
-          <option value="correction">Correction or other</option>
-        </select>
-        <label for="f-q">Ramsey number</label>
-        <input id="f-q" type="text" placeholder="R(5,5), or multicolour R(3,3,4)" autocomplete="off">
-        <div class="row2">
-          <div><label for="f-lo">Lower bound</label><input id="f-lo" type="text" placeholder="e.g. 43" autocomplete="off"></div>
-          <div><label for="f-up">Upper bound</label><input id="f-up" type="text" placeholder="e.g. 46" autocomplete="off"></div>
-        </div>
-        <p class="hint">For an exact value, enter it in both boxes. Leave a box empty if you aren't changing that side.</p>
-        <label for="f-src">Source</label>
-        <input id="f-src" type="text" placeholder="arXiv ID, DOI, or URL" autocomplete="off">
-        <label for="f-how">How is it established?</label>
-        <select id="f-how">
-          <option>Proof in the source</option>
-          <option>Computer-assisted (certificate available)</option>
-          <option>Quoted from another paper or survey</option>
-        </select>
-        <label for="f-notes">Certificate link or notes <span class="opt">(optional)</span></label>
-        <textarea id="f-notes" rows="4" placeholder="Where in the paper, what the previous record was, a link to verification code…"></textarea>
-        <label for="f-credit">Name or handle for credit <span class="opt">(optional)</span></label>
-        <input id="f-credit" type="text" autocomplete="off">
-        <div id="cerr" class="cerr" role="alert"></div>
-        <div class="btns">
-          <button type="submit" class="btn primary" ${mail ? '' : 'disabled'}>Send by email</button>
-          ${repo ? '<button type="button" class="btn" id="f-gh">Open as GitHub issue</button>' : ''}
-        </div>
-      </form>`;
-    const val = id => $('#f-' + id).value.trim();
-    const TYPES = { update: 'update', new: 'new number', correction: 'correction' };
-    const gather = () => ({ type: val('type'), q: val('q'), lo: val('lo'), up: val('up'), src: val('src'), how: $('#f-how').value, notes: val('notes'), credit: val('credit') });
-    const build = d => {
-      const label = { update: 'Update a bound', new: 'Propose a new Ramsey number', correction: 'Correction or other' }[d.type];
-      const L = [`Type: ${label}`, `Ramsey number: ${d.q || '(not given)'}`];
-      if (d.lo) L.push(`Lower bound: ${d.lo}`);
-      if (d.up) L.push(`Upper bound: ${d.up}`);
-      L.push(`Source: ${d.src || '(not given)'}`, `How established: ${d.how}`);
-      if (d.credit) L.push(`Credit: ${d.credit}`);
-      if (d.notes) L.push('', 'Notes / certificate:', d.notes);
-      return { title: `[${TYPES[d.type]}] ${d.q || 'Ramsey number'}`, body: L.join('\n') };
-    };
-    const check = d => {
-      if (!d.q) return 'Please say which Ramsey number this is about.';
-      if (!d.src) return 'A source is required: an arXiv ID, DOI, or URL.';
-      if (d.type !== 'correction' && !d.lo && !d.up) return 'Enter a lower bound, an upper bound, or both.';
-      if (d.type === 'correction' && !d.notes) return 'Please describe the correction in the notes box.';
-      return '';
-    };
-    const form = $('#cf'), err = $('#cerr');
-    form.addEventListener('input', () => { err.textContent = ''; });
-    form.addEventListener('submit', ev => {
-      ev.preventDefault();
-      const d = gather(), msg = check(d);
-      if (msg) { err.textContent = msg; return; }
-      if (!mail) return;
-      const m = build(d);
-      window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(m.title) + '&body=' + encodeURIComponent(m.body);
-    });
-    const gh = $('#f-gh');
-    if (gh) gh.addEventListener('click', () => {
-      const d = gather(), msg = check(d);
-      if (msg) { err.textContent = msg; return; }
-      const m = build(d);
-      window.open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(m.title)}&body=${encodeURIComponent(m.body)}&labels=data`, '_blank', 'noopener');
-    });
-  }
-
-  /* ---------- router ---------- */
-  function route() {
-    const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
-    window.scrollTo({ top: 0 });
-    const f = FAMS.find(x => x.id === b);
-    if (a === 'f' && f) return viewFamily(f);
-    if (a === 'sources') return viewSources();
-    if (a === 'contribute') return viewContribute();
-    viewHome();
-  }
-  window.addEventListener('hashchange', route);
-
-  Promise.all([j('site.json'), j('data/sources.json'), j('data/index.json')]).then(async ([site, src, idx]) => {
-    SITE = site; SRC = src; $('#brand').textContent = site.title;
-    $('#foot').textContent = site.footer || '';
-    if (site.repo) {
-      fetch(`https://api.github.com/repos/${site.repo}/commits?per_page=1`)
-        .then(r => {
-          if (!r.ok) throw new Error('Unable to fetch date');
-          return r.json();
-        })
-        .then(commits => {
-          const date = new Date(commits[0].commit.committer.date);
-          const formatted = date.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-          });
-          $('#foot').textContent += ' · Last updated ' + formatted;
-        })
-        .catch(() => {});
-    }
-    FAMS = await Promise.all((idx.families || []).map(x => j('data/' + x.file)));
-    route();
-  }).catch(err => {
-    view.innerHTML = `<div id="err" style="display:block">Could not load site data: ${esc(err.message)}. If you opened this file directly, serve the folder instead: <code>python3 -m http.server</code>, then visit http://localhost:8000.</div>`;
   });
-})();
-</script>
-</body>
-</html>
+
+  return h + `</div>
+    <div class="legend">
+      <span><i class="sw" style="color:var(--exact)"></i>exact</span>
+      <span><i class="sw" style="color:var(--bound)"></i>bounds only</span>
+      <span><i class="sw" style="color:var(--none)"></i>nothing recorded</span>
+    </div>`;
+}
