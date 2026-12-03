@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ramsey Archive</title>
+<title>Ramsey Registry</title>
 <style>
 
   :root {
@@ -127,7 +127,7 @@
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-  <a class="brand" href="#/" id="brand">Ramsey Archive</a>
+  <a class="brand" href="#/" id="brand">Ramsey Registry</a>
   <span class="links"><a href="#/">Browse</a><a href="#/sources">Sources</a><a href="#/contribute">Contribute</a></span>
 </div></div>
 <main class="wrap" id="view"><p class="empty">Loading…</p></main>
@@ -274,7 +274,7 @@
     document.title = 'Contribute · ' + SITE.title;
     const repo = (SITE.repo || '').trim(), mail = (SITE.contactEmail || '').trim();
     view.innerHTML = `<header><h1>Contribute</h1>
-      <p class="lede">Submit an improved bound, propose a Ramsey number that isn't listed, or flag a correction. A maintainer checks every submission against its source before it appears in the archive.</p></header>
+      <p class="lede">Submit an improved bound, propose a Ramsey number that isn't listed, or flag a correction. A maintainer checks every submission against its source before it appears in the registry.</p></header>
       <form id="cf" class="card cform" novalidate>
         <label for="f-type">What are you submitting?</label>
         <select id="f-type">
