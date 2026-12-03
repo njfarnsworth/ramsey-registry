@@ -1,0 +1,160 @@
+{
+  "id": "hales-jewett",
+  "title": "Hales–Jewett Numbers",
+  "notation": "HJ(k;r)",
+  "description": "The Hales–Jewett number $HJ(k;r)$ is the smallest positive integer $n$ such that every $r$-coloring of $[k]^n$ contains a monochromatic combinatorial line.",
+  "grid": {
+    "rowParam": "k",
+    "colParam": "r",
+    "rows": [2, 3, 4, 5],
+    "cols": [1, 2, 3, 4],
+    "symmetric": false
+  },
+  "entries": [
+    {
+      "id": "HJ(2;1)",
+      "params": {"k": 2, "r": 1},
+      "status": "exact",
+      "lower": {
+        "value": "1",
+        "level": "proved",
+        "src": "hales-jewett-1963"
+      }
+    },
+    {
+      "id": "HJ(2;2)",
+      "params": {"k": 2, "r": 2},
+      "status": "exact",
+      "lower": {
+        "value": "2",
+        "level": "proved",
+        "src": "hales-jewett-1963"
+      }
+    },
+    {
+      "id": "HJ(2;3)",
+      "params": {"k": 2, "r": 3},
+      "status": "exact",
+      "lower": {
+        "value": "3",
+        "level": "proved",
+        "src": "hales-jewett-1963"
+      }
+    },
+    {
+      "id": "HJ(2;4)",
+      "params": {"k": 2, "r": 4},
+      "status": "exact",
+      "lower": {
+        "value": "4",
+        "level": "proved",
+        "src": "hales-jewett-1963"
+      }
+    },
+    {
+      "id": "HJ(3;1)",
+      "params": {"k": 3, "r": 1},
+      "status": "exact",
+      "lower": {
+        "value": "1",
+        "level": "proved",
+        "method": "Trivial"
+      }
+    },
+    {
+      "id": "HJ(3;2)",
+      "params": {"k": 3, "r": 2},
+      "status": "exact",
+      "lower": {
+        "value": "4",
+        "level": "proved",
+        "src": "conlon-farnsworth-robertson-2026"
+      }
+    },
+    {
+      "id": "HJ(3;3)",
+      "params": {"k": 3, "r": 3},
+      "status": "bounds",
+      "lower": {
+        "value": "14",
+        "by": "Conlon, Farnsworth and Robertson",
+        "year": 2026,
+        "src": "conlon-farnsworth-robertson-2026",
+        "level": "preprint",
+        "method": "SAT computation"
+      },
+      "history": [
+        {
+          "side": "lower",
+          "value": "14",
+          "by": "Conlon, Farnsworth and Robertson",
+          "year": 2026,
+          "src": "conlon-farnsworth-robertson-2026"
+        }
+      ]
+    },
+    {
+      "id": "HJ(4;1)",
+      "params": {"k": 4, "r": 1},
+      "status": "exact",
+      "lower": {
+        "value": "1",
+        "level": "proved",
+        "method": "Trivial"
+      }
+    },
+    {
+      "id": "HJ(4;2)",
+      "params": {"k": 4, "r": 2},
+      "status": "bounds",
+      "lower": {
+        "value": "12",
+        "by": "Conlon, Farnsworth and Robertson",
+        "year": 2026,
+        "src": "conlon-farnsworth-robertson-2026",
+        "level": "preprint",
+        "method": "SAT computation"
+      },
+      "history": [
+        {
+          "side": "lower",
+          "value": "12",
+          "by": "Conlon, Farnsworth and Robertson",
+          "year": 2026,
+          "src": "conlon-farnsworth-robertson-2026"
+        }
+      ]
+    },
+    {
+      "id": "HJ(5;1)",
+      "params": {"k": 5, "r": 1},
+      "status": "exact",
+      "lower": {
+        "value": "1",
+        "level": "proved",
+        "method": "Trivial"
+      }
+    }
+  ],
+  "general": [
+    {
+      "id": "Hales–Jewett Theorem",
+      "statement": "$HJ(k;r)<\\infty$ for all positive integers $k$ and $r$.",
+      "by": "Hales and Jewett",
+      "year": 1963,
+      "src": "hales-jewett-1963",
+      "level": "published"
+    },
+    {
+      "id": "One-color case",
+      "statement": "$HJ(k;1)=1$ for every positive integer $k$.",
+      "level": "proved"
+    },
+    {
+      "id": "Two-letter alphabet",
+      "statement": "$HJ(2;r)=r$ for every positive integer $r$.",
+      "level": "proved"
+    }
+  ],
+  "tables": []
+}
