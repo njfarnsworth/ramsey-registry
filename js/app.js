@@ -659,8 +659,7 @@
   function viewContribute() {
     document.title = 'Contribute · ' + SITE.title;
 
-    const repo = (SITE.repo || '').trim();
-    const mail = (SITE.contactEmail || '').trim();
+    const endpoint = 'https://formspree.io/f/mkjbwbpq';
 
     view.innerHTML = `
       <header>
@@ -765,21 +764,12 @@
 
         <div id="cerr" class="cerr" role="alert"></div>
 
-        <div class="btns">
-
-          <button type="submit"
-                  class="btn primary"
-                  ${mail ? '' : 'disabled'}>
-            Send by email
-          </button>
-
-          ${repo
-            ? `<button type="button" class="btn" id="f-gh">
-                Open as GitHub issue
-              </button>`
-            : ''}
-
-        </div>
+      <div class="btns">
+        <button type="submit" class="btn primary" id="f-send">
+          Send contribution
+        </button>
+      </div>
+      <p id="csuccess" role="status" aria-live="polite"></p>
       </form>`;
 
     const val = id => $('#f-' + id).value.trim();
@@ -860,48 +850,60 @@
       err.textContent = '';
     });
 
-    form.addEventListener('submit', ev => {
-      ev.preventDefault();
+     form.addEventListener('submit', async ev => {
+  ev.preventDefault();
 
-      const d = gather();
-      const msg = check(d);
+  const d = gather();
+  const msg = check(d);
+  const success = $('#csuccess');
+  const button = $('#f-send');
 
-      if (msg) {
-        err.textContent = msg;
-        return;
-      }
+  err.textContent = '';
+  success.textContent = '';
 
-      if (!mail) return;
+  if (msg) {
+    err.textContent = msg;
+    return;
+  }
 
-      const m = build(d);
+  const m = build(d);
 
-      window.location.href =
-        'mailto:' + mail +
-        '?subject=' + encodeURIComponent(m.title) +
-        '&body=' + encodeURIComponent(m.body);
+  button.disabled = true;
+  button.textContent = 'Sending…';
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        subject: m.title,
+        message: m.body,
+        ...d
+      })
     });
 
-    const gh = $('#f-gh');
-
-    if (gh) {
-      gh.addEventListener('click', () => {
-        const d = gather();
-        const msg = check(d);
-
-        if (msg) {
-          err.textContent = msg;
-          return;
-        }
-
-        const m = build(d);
-
-        window.open(
-          `https://github.com/${repo}/issues/new?title=${encodeURIComponent(m.title)}&body=${encodeURIComponent(m.body)}&labels=data`,
-          '_blank',
-          'noopener'
-        );
-      });
+    if (!response.ok) {
+      throw new Error('Submission failed');
     }
+
+    form.reset();
+
+    success.textContent =
+      'Thank you! Your contribution has been submitted successfully.';
+
+    success.style.color = 'var(--exact)';
+
+  } catch (error) {
+    err.textContent =
+      'Unable to send your contribution. Please try again.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Send contribution';
+  }
+});
   }
 
   /* ---------- router ---------- */
@@ -912,9 +914,7 @@
       .split('/');
 
     window.scrollTo({ top: 0 });
-
     const f = FAMS.find(x => x.id === b);
-
     clearMath(view);
 
     if (a === 'f' && f) {
