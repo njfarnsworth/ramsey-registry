@@ -1,42 +1,5 @@
 
 
-
-
-
-
-R
-(
-m
-,
-n
-)
-N
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 (function () {
 
   const $ = (s, el = document) => el.querySelector(s);
