@@ -302,17 +302,8 @@
           <button type="button" class="btn" id="f-copy">Copy as text</button>
           ${repo ? '<button type="button" class="btn" id="f-gh">Open as GitHub issue</button>' : ''}
         </div>
-        ${mail ? `<p class="hint">“Send by email” opens your email app with the message filled in. If nothing opens (for example if you use webmail), choose “Copy as text” and send it to <strong>${esc(mail)}</strong>.</p>`
-               : '<p class="hint">Email isn’t connected yet: the maintainer needs to set <code>contactEmail</code> in <code>site.json</code>. You can still copy the text and send it to a maintainer.</p>'}
         <details><summary>Preview of what will be sent</summary><pre id="f-prev" class="prev"></pre></details>
       </form>
-      <h2>What happens next</h2>
-      <ol>
-        <li>A maintainer reads the source, confirms the claim, and checks that it beats the current record.</li>
-        <li>If it holds up, they add it to the archive and cite your source. Results that rest on a computer search get their certificate linked.</li>
-        <li>If something is unclear they may email you back, so use an address you check.</li>
-      </ol>
-      <p class="hint">This site stores nothing itself: the form only builds the message in your browser.</p>`;
     const val = id => $('#f-' + id).value.trim();
     const TYPES = { update: 'update', new: 'new number', correction: 'correction' };
     const gather = () => ({ type: val('type'), q: val('q'), lo: val('lo'), up: val('up'), src: val('src'), how: $('#f-how').value, notes: val('notes'), credit: val('credit') });
