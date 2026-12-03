@@ -1,6 +1,6 @@
 {
   "radziszowski": {
-    "short": "Radziszowski (2026), rev. 18",
+    "short": "Radziszowski (2026)",
     "cite": "S. P. Radziszowski, Small Ramsey Numbers, Electronic Journal of Combinatorics, DS1.18 (2026).",
     "url": "https://doi.org/10.37236/21"
   },
@@ -17,7 +17,7 @@
     "cite": "M. Lavrov, An upper bound for the Hales–Jewett number HJ(4,2), SIAM Journal on Discrete Mathematics (2016)."
   },
   "conlon-2022": {
-    "short": "D. Conlon (2022)",
+    "short": "Conlon (2022)",
     "cite": "D. Conlon, Monochromatic combinatorial lines of length three, Proceedings of the American Mathematical Society (2022)."
   },
   "conlon-farnsworth-robertson-2026": {
@@ -31,12 +31,12 @@
     "url": "https://arxiv.org/abs/2606.22155"
   },
   "mouhib-more-2026": {
-    "short": "Mouhib (2026), Lower bounds",
+    "short": "Mouhib (2026)",
     "cite": "Mouhib, More lower bounds for Hales–Jewett and van der Waerden numbers, arXiv:2611.22205 (2026).",
     "url": "https://arxiv.org/abs/2611.22205"
   },
   "mouhib-upper-2026": {
-    "short": "Mouhib (2026), Upper bounds",
+    "short": "Mouhib (2026)",
     "cite": "Mouhib, Upper bounds and bracket ceilings for Hales–Jewett numbers, arXiv:2612.00469 (2026).",
     "url": "https://arxiv.org/abs/2612.00469"
   },
@@ -155,7 +155,7 @@
     "cite": "Su Wenlong, Luo Haipeng and Li Qiao, New Lower Bounds of Classical Ramsey Numbers R(4,12), R(5,11) and R(5,12), Chinese Science Bulletin, 43(6) (1998), 528."
   },
   "ramsey-ex4": {
-    "short": "Exoo (1989), R(5,5)",
+    "short": "Exoo (1989)",
     "cite": "G. Exoo, A Lower Bound for R(5,5), Journal of Graph Theory, 13 (1989), 97–98."
   },
   "ramsey-anm4": {
@@ -226,7 +226,7 @@
     "cite": "Lingsheng Shi, Upper Bounds for Ramsey Numbers, Discrete Mathematics, 270 (2003), 251–265."
   },
   "ramsey-ex21": {
-    "short": "Exoo (2013), p-groups",
+    "short": "Exoo (2013)",
     "cite": "G. Exoo, Ramsey Colorings from p-Groups, work in preparation (2013), reported in Radziszowski, Small Ramsey Numbers."
   },
   "ramsey-back3": {
