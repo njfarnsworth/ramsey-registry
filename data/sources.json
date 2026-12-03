@@ -10,7 +10,8 @@
   },
   "hindman-tressler-2014": {
     "short": "Hindman and Tressler (2014)",
-    "cite": "Hindman and Tressler, The first nontrivial Hales–Jewett number is four, Ars Combinatoria (2014)."
+    "cite": "Hindman and Tressler, The first nontrivial Hales–Jewett number is four, Ars Combinatoria (2014).",
+    "url": "https://nhindman.us/research/hjnumb.pdf"
   },
   "lavrov-2016": {
     "short": "Lavrov (2016)",
@@ -313,5 +314,9 @@
   "ramsey-anm1": {
     "short": "Angeltveit and McKay (2018)",
     "cite": "V. Angeltveit and B. D. McKay, R(5,5) ≤ 48, Journal of Graph Theory, 89 (2018), 5–13."
+  },
+  "vdw-construction": {
+    "short": "van der Waerden construction",
+    "cite": "Lower bound obtained via the van der Waerden reduction; primary numerical certificate not yet verified."
   }
 }
