@@ -729,3 +729,7 @@ strong, b {
 #view:has(#gq) > header > h1 {
   display: none;
 }
+
+.topbar .brand {
+  font-size: 2rem;
+}
