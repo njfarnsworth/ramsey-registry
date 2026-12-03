@@ -442,7 +442,7 @@
               <span class="sub">
                 ${e.upper
                   ? '≤ ' + fmt(e.upper.value)
-                  : 'no upper bound'}
+                  : ''}
               </span>
             </button>`;
         }
