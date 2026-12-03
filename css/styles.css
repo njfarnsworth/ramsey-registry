@@ -643,3 +643,72 @@ strong, b {
 .grid-panel:not([open]) .hide-grid {
   display: none;
 }
+
+/* ---------- Compact entry records ---------- */
+
+.entry-record {
+  padding: 0;
+  margin: 5px 0;
+  border-radius: 4px;
+}
+
+.entry-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 400;
+}
+
+.entry-summary::before {
+  content: "▸";
+  opacity: .6;
+}
+
+.entry-record[open] > .entry-summary::before {
+  content: "▾";
+}
+
+.entry-summary > span:first-of-type {
+  flex: 1;
+}
+
+.entry-summary small {
+  margin-left: 8px;
+  opacity: .6;
+}
+
+.entry-value {
+  font-family: var(--mono, monospace);
+  font-size: .85rem;
+  font-weight: 400;
+  text-align: right;
+}
+
+.entry-value.exact {
+  color: var(--exact);
+}
+
+.entry-value.bounds {
+  color: var(--bound);
+}
+
+.entry-body {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.entry-record[open] {
+  margin-bottom: 10px;
+}
+
+.entry-record > summary:hover {
+  background: rgba(128, 128, 128, .05);
+}
+
+.entry-record > summary::-webkit-details-marker {
+  display: none;
+}
