@@ -85,8 +85,8 @@
   /* ---------- shared renderers ---------- */
 
   function attribution(b) {
-    if (b.src) return srcLink(b.src);
     if (b.attribution === 'elementary') return 'Elementary result';
+    if (b.src) return srcLink(b.src);
     if (b.attribution === 'classical') return 'Classical result';
     return srcLink(b.src);
   }
@@ -997,6 +997,22 @@
           x => j('data/' + x.file)
         )
       );
+
+      FAMS = FAMS.map(f => {
+        if (f.id !== 'hales-jewett') return f;
+        const rules = [
+          {when: {k: 1}, value: 1, label: '$HJ(1;r)=1$'},
+          {when: {r: 1}, value: 1, label: '$HJ(k;1)=1$'},
+          {when: {k: 2}, valueParam: 'r', label: '$HJ(2;r)=r$'}
+        ];
+        const normalized = {...f, rules};
+        normalized.entries = (f.entries || []).filter(e => {
+          const rule = ruleValue(normalized, e.params || {});
+          if (!rule || e.status !== 'exact') return true;
+          return String(e.lower?.value ?? e.upper?.value) !== String(rule.value);
+        });
+        return normalized;
+      });
 
       route();
     })
