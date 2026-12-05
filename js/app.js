@@ -75,7 +75,7 @@
     );
 
   const lv = x =>
-    x
+    x && x !== 'secondhand' && x !== 'firsthand'
       ? `<span class="lv" style="font-size:.8em; margin-left:.45em; text-transform:capitalize; opacity:.8"
           title="${esc((SITE.levels || {})[x] || '')}">
           ${esc(x)}
@@ -86,17 +86,21 @@
 
   function attribution(b) {
     if (b.attribution === 'elementary') return 'Elementary result';
-    if (b.attribution === 'vdw') return 'van der Waerden construction';
+    const isVdw = b.attribution === 'vdw';
+    if (isVdw && (!b.by || b.by === 'van der Waerden construction')) {
+      return 'van der Waerden construction';
+    }
+    const suffix = isVdw ? ', via van der Waerden' : '';
     const source = SRC[b.src];
     const author = b.by ? b.by + (b.year ? ' (' + b.year + ')' : '') : '';
     if (source) {
       const label = esc(author || source.short || source.cite || b.src);
       return `<span class="src" title="${esc(source.cite)}">${source.url
         ? `<a href="${esc(source.url)}" target="_blank" rel="noopener">${label}</a>`
-        : label}</span>`;
+        : label}</span>${suffix}`;
     }
     if (b.attribution === 'classical') return 'Classical result';
-    if (author) return esc(author) + ' · ' + srcLink(b.src);
+    if (author) return esc(author) + suffix + ' · ' + srcLink(b.src);
     return srcLink(b.src);
   }
 
@@ -623,8 +627,7 @@
 
         <p class="lede">
           Every number carries a source key.
-          “Secondhand” means a maintainer has not yet
-          read the primary source.
+
         </p>
       </header>
 
