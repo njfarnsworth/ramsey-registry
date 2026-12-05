@@ -778,3 +778,19 @@ strong, b {
   color: var(--muted);
   margin: 10px 0 6px;
 }
+
+/* Compact header on family pages */
+
+body:has(#view .back) .topbar .brand {
+  font-size: 1.5rem;
+}
+
+body:has(#view .back) .topbar .wrap {
+  gap: 5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+#view:has(.back) > header {
+  padding-top: 16px;
+}
