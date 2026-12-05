@@ -508,7 +508,7 @@
       </header>
 
       ${f.grid ? `
-  <details class="grid-panel" open>
+  <details class="grid-panel">
     <summary>
       <span class="show-grid">Show numerical table</span>
       <span class="hide-grid">Hide numerical table</span>
