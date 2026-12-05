@@ -686,5 +686,13 @@
       "src": "mouhib-upper-2026"
     }
   ],
-  "tables": []
+  "tables": [],
+  "notes": [
+    {
+      "id": "vdw-construction",
+      "title": "Van der Waerden construction",
+      "text": "Let $W(k;r)$ denote the van der Waerden number for $k$-term arithmetic progressions in $r$ colors. Given an $r$-coloring $\\chi$ of $[n(k-1)+1]$ with no monochromatic $k$-term arithmetic progression, define an $r$-coloring of $[k]^n$ by $$c(x_1,\\ldots,x_n)=\\chi\\left(1+\\sum_{i=1}^{n}(x_i-1)\\right).$$ Since every combinatorial line maps to a $k$-term arithmetic progression under the coordinate sum, this coloring contains no monochromatic combinatorial line. Consequently, for $k\\geq 2$, $$HJ(k;r)\\geq\\left\\lceil\\frac{W(k;r)-1}{k-1}\\right\\rceil.$$",
+      "src": "robertson-fundamentals"
+    }
+]
 }
