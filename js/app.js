@@ -269,17 +269,12 @@
           '<div class="home-grid">' +
           FAMS.map(f => {
             const n = (f.entries || []).length;
-
-            const ex = (f.entries || []).filter(
-              e => e.status === 'exact'
-            ).length;
-
             return `
               <a class="fam" href="#/f/${esc(f.id)}">
                 <h3>${esc(f.title)}</h3>
                 <p>${fmt(f.description || '')}</p>
                 <span class="mono">
-                  ${n} entries · ${ex} exact
+                  ${n} recorded entries 
                 </span>
               </a>`;
           }).join('') +
