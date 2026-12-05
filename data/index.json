@@ -1,9 +1,6 @@
 {
   "families": [
     {
-      "file": "classical.json"
-    },
-    {
       "file": "hales-jewett.json"
     }
   ]
