@@ -525,27 +525,36 @@
                placeholder="Filter entries…"
                aria-label="Filter">
 
-        <select id="fs">
-          <option value="">All</option>
-          <option value="exact">Exact</option>
-          <option value="bounds">Bounds only</option>
-        </select>
+        <div class="entry-filters" role="group" aria-label="Entry type">
+          <button type="button" data-filter="" aria-pressed="true">All</button>
+          <button type="button" data-filter="exact" aria-pressed="false">Exact</button>
+          <button type="button" data-filter="bounds" aria-pressed="false">Bounds only</button>
+          <button type="button" data-filter="elementary" aria-pressed="false">Elementary</button>
+        </div>
       </div>
 
       <div id="fentries"></div>
 
-      ${(f.tables || []).map(tableHtml).join('')}
+      ${(f.tables || []).map(tableHtml).join('')}`;
 
-
+    let st = '';
+    const setFilter = value => {
+      st = value;
+      view.querySelectorAll('.entry-filters button').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === st));
+      });
+    };
 
     const run = () => {
       const q = $('#fq').value.trim().toLowerCase();
-      const st = $('#fs').value;
+
 
       const rows = (f.entries || [])
         .map((e, i) => [e, i])
         .filter(([e]) =>
-          (!st || e.status === st) &&
+          (!st || (st === 'elementary'
+            ? [e, e.lower, e.upper].some(b => b && (b.attribution === 'elementary' || b.level === 'elementary'))
+            : e.status === st)) &&
           matchesEntry(f, e, q)
         );
 
@@ -567,7 +576,12 @@
     };
 
     $('#fq').addEventListener('input', run);
-    $('#fs').addEventListener('change', run);
+    view.querySelectorAll('.entry-filters button').forEach(button => {
+      button.addEventListener('click', () => {
+        setFilter(button.dataset.filter);
+        run();
+      });
+    });
 
     run();
 
@@ -580,7 +594,7 @@
         if (!b) return;
 
         $('#fq').value = '';
-        $('#fs').value = '';
+        setFilter('');
 
         run();
 
