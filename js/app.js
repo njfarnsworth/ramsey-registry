@@ -538,7 +538,7 @@
 
       <div id="fentries"></div>
 
-      ${(f.tables || []).map(tableHtml).join('')}`;
+      ${(f.tables || []).map(tableHtml).join('')}
       ${(f.notes || []).length ? `
         <section class="family-notes">
           <h2>Notes</h2>
@@ -555,7 +555,7 @@
             </section>
           `).join('')}
         </section>
-      ` : ''}
+      ` : ''}`;
 
     let st = '';
     const setFilter = value => {
