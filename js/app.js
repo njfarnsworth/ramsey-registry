@@ -513,6 +513,9 @@
       <span class="show-grid">Show numerical table</span>
       <span class="hide-grid">Hide numerical table</span>
     </summary>
+    <p class="grid-hint">
+      Click any recorded value to view its bounds, sources, and history.
+    </p>
     ${renderGrid(f)}
   </details>
 ` : ''}
