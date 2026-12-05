@@ -536,24 +536,7 @@
 
       ${(f.tables || []).map(tableHtml).join('')}
 
-      ${years.length
-        ? `<h2>Record history</h2>
-           <div class="timeline">
-             ${years.map(y =>
-               `<div class="tl-year">${esc(y)}</div>` +
-               by[y].map(i =>
-                 `<div class="tl-item">
-                   <span class="mono">
-                     ${mathId(i.id)}
-                     ${i.side === 'lower' ? '≥' : '≤'}
-                     ${fmt(i.value)}
-                   </span>
-                   — ${attribution(i)}
-                 </div>`
-               ).join('')
-             ).join('')}
-           </div>`
-        : ''}`;
+
 
     const run = () => {
       const q = $('#fq').value.trim().toLowerCase();
