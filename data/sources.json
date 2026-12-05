@@ -22,6 +22,11 @@
     "cite": "D. Conlon, Monochromatic combinatorial lines of length three.",
     "url": "https://www.its.caltech.edu/~dconlon/Hales-Jewett.pdf"
   },
+  "conlon-farnsworth-robertson-2026": {
+    "short": "Conlon, Farnsworth and Robertson (2026)",
+    "cite": "D. Conlon, N. Farnsworth and A. Robertson, On Hales–Jewett and Related Numbers, arXiv:2607.18111 (2026).",
+    "url": "https://arxiv.org/abs/2607.18111"
+  },
   "robertson-fundamentals": {
     "short": "Robertson (2021)",
     "cite": "A. Robertson, Fundamentals of Ramsey Theory, CRC Press, 2021.",
