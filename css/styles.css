@@ -761,3 +761,14 @@ strong, b {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* ---------- Family page header ---------- */
+
+#view > header:has(.back) > h1 {
+  font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+}
+
+#view > header > .back {
+  display: inline-block;
+  margin-bottom: 10px;
+}
