@@ -319,5 +319,9 @@
   "vdw-construction": {
     "short": "van der Waerden construction",
     "cite": "Lower bound obtained via the van der Waerden reduction; primary numerical certificate not yet verified."
-  }
+  },
+  "robertson-fundamentals": {
+  "short": "Robertson (2021)",
+  "cite": "A. Robertson, Fundamentals of Ramsey Theory, CRC Press, 2021."
+}
 }
