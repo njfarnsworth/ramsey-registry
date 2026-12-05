@@ -539,6 +539,23 @@
       <div id="fentries"></div>
 
       ${(f.tables || []).map(tableHtml).join('')}`;
+      ${(f.notes || []).length ? `
+        <section class="family-notes">
+          <h2>Notes</h2>
+
+          ${f.notes.map(n => `
+            <section id="note-${esc(n.id)}">
+              <h3>${fmt(n.title)}</h3>
+              <p>${fmt(n.text)}</p>
+              ${n.src ? `
+                <p class="meta">
+                  Reference: ${srcLink(n.src)}
+                </p>
+              ` : ''}
+            </section>
+          `).join('')}
+        </section>
+      ` : ''}
 
     let st = '';
     const setFilter = value => {
