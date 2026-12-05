@@ -772,3 +772,9 @@ strong, b {
   display: inline-block;
   margin-bottom: 10px;
 }
+
+.grid-hint {
+  font-size: .85rem;
+  color: var(--muted);
+  margin: 10px 0 6px;
+}
