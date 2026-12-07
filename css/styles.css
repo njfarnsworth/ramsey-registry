@@ -224,7 +224,7 @@ input[type="search"] {
   border-radius: 6px;
   padding: 14px 16px;
   margin: 12px 0;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 16px;
 }
 
 .card header {
@@ -367,9 +367,7 @@ ol.refs li { margin: 8px 0; }
 .topbar {
   border-bottom: 1px solid var(--line);
   background: var(--bg);
-  position: sticky;
-  top: 0;
-  z-index: 5;
+  position: static;
 }
 
 .topbar .wrap {
@@ -713,26 +711,39 @@ strong, b {
   display: none;
 }
 
-/* ---------- Navigation below title ---------- */
+/* ---------- Clean navigation header ---------- */
 
-.topbar .wrap {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+.topbar {
+  position: static;
 }
 
-.links a {
-  margin-left: 0;
-  margin-right: 18px;
+.topbar .wrap {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.topbar .brand {
+  font-size: 1.4rem;
+}
+
+.topbar .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.topbar .links a {
+  margin: 0;
 }
 
 #view:has(#gq) > header > h1 {
   display: none;
 }
 
-.topbar .brand {
-  font-size: 2.25rem;
-}
 /* ---------- Entry filters ---------- */
 .entry-filters {
   display: flex;
@@ -779,18 +790,18 @@ strong, b {
   margin: 10px 0 6px;
 }
 
-/* Compact header on family pages */
+/* ---------- Family page spacing ---------- */
 
-body:has(#view .back) .topbar .brand {
-  font-size: 1.5rem;
+#view > header:has(.back) {
+  padding-top: 28px;
+  padding-bottom: 8px;
 }
 
-body:has(#view .back) .topbar .wrap {
-  gap: 5px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+#view:has(> header > .back) .grid-panel {
+  margin: 12px 0 18px;
 }
 
-#view:has(.back) > header {
-  padding-top: 16px;
+@media (max-width: 480px) {
+  .topbar .wrap { gap: 8px; }
+  .topbar .links { gap: 16px; }
 }
