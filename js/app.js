@@ -701,33 +701,83 @@
       return {f, base, sorted};
     });
     view.innerHTML = `
-      <header><h1>Sources</h1>
+      <header class="sources-header"><h1>Sources</h1>
         <p class="lede">Bibliography of results recorded in the registry.</p>
       </header>
-      <div class="tools"><input type="search" id="sq" placeholder="Search by author, title, or year…" aria-label="Search sources"></div>
+      <div class="tools">
+        <input type="search" id="sq" placeholder="Search by author, title, or year…" aria-label="Search sources">
+        <div class="entry-filters" role="group" aria-label="Source type">
+          ${[['','All'],['paper','Papers'],['book','Books'],['other','Other']].map(([value,label]) => `<button type="button" data-filter="${value}" aria-pressed="${!value}">${label}</button>`).join('')}
+        </div>
+      </div>
       <div id="source-results"></div>`;
+    let filter = '';
+    const expanded = new Set();
+    const collapsed = new Set();
+    const limit = 8;
+    const kind = s => ['paper','book'].includes(s.type) ? s.type : 'other';
+    const authors = s => Array.isArray(s.authors) ? s.authors.join(', ') : (s.authors || '');
+    const normalize = s => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
     const run = () => {
-      const q = $('#sq').value.trim().toLowerCase();
+      const q = normalize($('#sq').value.trim());
       const out = $('#source-results');
       clearMath(out);
-      out.innerHTML = groups.map(({f,base,sorted}) => {
-        const rows = sorted.filter(([k]) => `${SRC[k].short || ''} ${SRC[k].cite || ''}`.toLowerCase().includes(q));
+      out.innerHTML = groups.map(({f,base,sorted}, index) => {
+        const rows = sorted.filter(([k]) => {
+          const s = SRC[k];
+          const haystack = normalize([s.short,s.cite,s.title,authors(s),s.year,s.publication].join(' '));
+          return (!filter || kind(s) === filter) && q.split(/\s+/).every(word => haystack.includes(word));
+        });
         if (!rows.length) return '';
-        return `<section><h2>${esc(f.title)}</h2>${rows.map(([k,related]) => {
-          const source = SRC[k];
-          const citation = fmt(source.cite || source.short);
-          const links = [...related.values()].map(({label,target}) => target
-            ? `<a href="${esc(base + '/' + encodeURIComponent(target))}">${fmt(label)}</a>`
-            : fmt(label));
-          return `<article style="padding:14px 0;border-top:1px solid var(--line)">
-            <div>${source.url ? `<a href="${esc(source.url)}" target="_blank" rel="noopener">${citation}</a>` : citation}</div>
-            ${links.length ? `<div class="meta" style="margin-top:5px">Related: ${links.join(' · ')}</div>` : ''}
-          </article>`;
-        }).join('')}</section>`;
+        const limited = !q && !filter && rows.length > limit;
+        const all = expanded.has(index);
+        const visible = limited && !all ? rows.slice(0,limit) : rows;
+        return `<details class="grid-panel source-family" data-group="${index}" ${q || filter || !collapsed.has(index) ? 'open' : ''}>
+          <summary>${esc(f.title)} <span class="meta">(${rows.length})</span></summary>
+          <div class="source-list" id="source-list-${index}">${visible.map(([k,related]) => {
+            const source = SRC[k];
+            const links = [...related.values()].map(({label,target}) => target
+              ? `<a href="${esc(base + '/' + encodeURIComponent(target))}">${fmt(label)}</a>` : fmt(label));
+            const structured = !!source.title;
+            const publication = [source.publication,source.year].filter(Boolean).join(' · ');
+            const url = /^https?:\/\//i.test(source.url || '') ? source.url : '';
+            return `<article class="source-record">
+              <div class="source-heading"><div class="source-title">${fmt(source.title || source.cite || source.short)}</div>
+                ${url ? `<a class="source-external" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${kind(source)==='paper'?'View paper':kind(source)==='book'?'View book':'View source'} ↗</a>` : ''}</div>
+              ${structured && authors(source) ? `<div class="source-authors meta">${esc(authors(source))}</div>` : ''}
+              ${structured && publication ? `<div class="source-publication meta">${fmt(publication)}</div>` : ''}
+              ${links.length ? `<div class="source-related meta">Related: ${links.join(' · ')}</div>` : ''}
+            </article>`;
+          }).join('')}</div>
+          ${limited ? `<div class="entry-pagination source-pagination"><span class="meta" role="status">Showing ${visible.length} of ${rows.length} sources</span><button type="button" class="btn source-toggle" data-group="${index}" aria-controls="source-list-${index}" aria-expanded="${all}">${all?'Show less':'Show all sources'}</button></div>` : ''}
+        </details>`;
       }).join('') || '<p class="empty">No matching sources.</p>';
+      out.querySelectorAll('.source-family').forEach(section => {
+        section.querySelector('summary').addEventListener('click', () => {
+          const index = Number(section.dataset.group);
+          if (section.open) collapsed.add(index); else collapsed.delete(index);
+        });
+      });
+      out.querySelectorAll('.source-toggle').forEach(button => {
+        button.addEventListener('click', () => {
+          const index = Number(button.dataset.group);
+          if (expanded.has(index)) expanded.delete(index); else expanded.add(index);
+          collapsed.delete(index);
+          run();
+          const next = out.querySelector(`.source-toggle[data-group="${index}"]`);
+          if (next) { next.focus({preventScroll:true}); if (!expanded.has(index)) next.scrollIntoView({block:'nearest'}); }
+        });
+      });
       typeset(out);
     };
     $('#sq').addEventListener('input', run);
+    view.querySelectorAll('.entry-filters button').forEach(button => {
+      button.addEventListener('click', () => {
+        filter = button.dataset.filter;
+        view.querySelectorAll('.entry-filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+        run();
+      });
+    });
     run();
   }
 
