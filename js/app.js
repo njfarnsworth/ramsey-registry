@@ -472,7 +472,7 @@
 
   /* ---------- family page ---------- */
 
-  function viewFamily(f) {
+  function viewFamily(f, target) {
     document.title = f.title + ' · ' + SITE.title;
 
     const items = [];
@@ -559,7 +559,7 @@
       ` : ''}`;
 
     let st = '';
-    let expanded = false;
+    let expanded = !!target;
     const entryLimit = 8;
     const setFilter = value => {
       st = value;
@@ -623,6 +623,19 @@
     });
 
     run();
+    if (target) {
+      const el = document.getElementById(target);
+      if (el) {
+        if (el.tagName === 'DETAILS') {
+          el.open = true;
+          const history = el.querySelector('.entry-body details');
+          if (history) history.open = true;
+        }
+        mathQueue.then(() => {
+          if (el.isConnected) el.scrollIntoView({block: 'center'});
+        });
+      }
+    }
 
     const gr = $('.grid');
 
@@ -655,38 +668,67 @@
 
   function viewSources() {
     document.title = 'Sources · ' + SITE.title;
-
-    const ks = Object.keys(SRC);
-
+    const groups = FAMS.map(f => {
+      const refs = new Map();
+      const base = '#/f/' + encodeURIComponent(f.id);
+      function collect(obj, label, target) {
+        const keys = new Set();
+        function walk(x) {
+          if (typeof x === 'string') {
+            for (const m of x.matchAll(/\[\[([\w-]+)\]\]/g)) keys.add(m[1]);
+          } else if (x && typeof x === 'object') {
+            if (x.src) keys.add(x.src);
+            Object.values(x).forEach(walk);
+          }
+        }
+        walk(obj);
+        for (const k of keys) {
+          if (!Object.hasOwn(SRC, k)) continue;
+          if (!refs.has(k)) refs.set(k, new Map());
+          if (label) refs.get(k).set(target || label, {label, target});
+        }
+      }
+      collect(f.description);
+      (f.entries || []).forEach((e,i) => collect(e, '$' + e.id + '$', 'e-' + i));
+      (f.rules || []).forEach((r,i) => collect(r, r.label || 'Elementary identity', 'rule-' + i));
+      (f.notes || []).forEach(n => collect(n, n.title, 'note-' + n.id));
+      (f.general || []).forEach(g => collect(g, g.id));
+      (f.tables || []).forEach(t => collect(t, t.title));
+      const sorted = [...refs].sort(([a],[b]) => {
+        const key = k => (SRC[k].short || SRC[k].cite || '').replace(/^(?:[A-Z]\.\s*)+/, '');
+        return key(a).localeCompare(key(b));
+      });
+      return {f, base, sorted};
+    });
     view.innerHTML = `
-      <header>
-        <h1>Sources</h1>
-
-        <p class="lede">
-          Every number carries a source key.
-
-        </p>
+      <header><h1>Sources</h1>
+        <p class="lede">Bibliography of results recorded in the registry.</p>
       </header>
-
-      <ol class="refs">
-        ${ks.length
-          ? ks.map(k => `
-              <li>
-                ${fmt(SRC[k].cite)}
-
-                ${SRC[k].url
-                  ? `<a href="${esc(SRC[k].url)}"
-                        target="_blank"
-                        rel="noopener">link</a>`
-                  : ''}
-
-                <span class="mono meta">
-                  [${esc(k)}]
-                </span>
-              </li>`
-            ).join('')
-          : '<li class="empty">No sources yet.</li>'}
-      </ol>`;
+      <div class="tools"><input type="search" id="sq" placeholder="Search by author, title, or year…" aria-label="Search sources"></div>
+      <div id="source-results"></div>`;
+    const run = () => {
+      const q = $('#sq').value.trim().toLowerCase();
+      const out = $('#source-results');
+      clearMath(out);
+      out.innerHTML = groups.map(({f,base,sorted}) => {
+        const rows = sorted.filter(([k]) => `${SRC[k].short || ''} ${SRC[k].cite || ''}`.toLowerCase().includes(q));
+        if (!rows.length) return '';
+        return `<section><h2>${esc(f.title)}</h2>${rows.map(([k,related]) => {
+          const source = SRC[k];
+          const citation = fmt(source.cite || source.short);
+          const links = [...related.values()].map(({label,target}) => target
+            ? `<a href="${esc(base + '/' + encodeURIComponent(target))}">${fmt(label)}</a>`
+            : fmt(label));
+          return `<article style="padding:14px 0;border-top:1px solid var(--line)">
+            <div>${source.url ? `<a href="${esc(source.url)}" target="_blank" rel="noopener">${citation}</a>` : citation}</div>
+            ${links.length ? `<div class="meta" style="margin-top:5px">Related: ${links.join(' · ')}</div>` : ''}
+          </article>`;
+        }).join('')}</section>`;
+      }).join('') || '<p class="empty">No matching sources.</p>';
+      typeset(out);
+    };
+    $('#sq').addEventListener('input', run);
+    run();
   }
 
   /* ---------- contribute ---------- */
@@ -944,7 +986,7 @@
   /* ---------- router ---------- */
 
   function route() {
-    const [a, b] = location.hash
+    const [a, b, target] = location.hash
       .replace(/^#\/?/, '')
       .split('/');
 
@@ -953,7 +995,7 @@
     clearMath(view);
 
     if (a === 'f' && f) {
-      viewFamily(f);
+      viewFamily(f, target ? decodeURIComponent(target) : null);
     } else if (a === 'sources') {
       viewSources();
     } else if (a === 'contribute') {
