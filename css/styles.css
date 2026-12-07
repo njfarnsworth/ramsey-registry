@@ -854,3 +854,79 @@ body:has(#gq) .topbar .links a {
 #view > header > .back {
   display: none;
 }
+
+/* ---------- Sources page ---------- */
+#view > header.sources-header {
+  padding-top: 28px;
+  padding-bottom: 8px;
+}
+#view > header.sources-header > h1 {
+  font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+}
+#source-results .source-family {
+  margin: 18px 0;
+  padding: 12px 0;
+}
+#source-results .source-family > summary {
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+#source-results .source-family > summary .meta {
+  margin-left: 4px;
+  font-size: .8rem;
+}
+.source-list { margin-top: 10px; }
+.source-record {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.source-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+.source-title {
+  font-size: 1.13rem;
+  font-weight: 400;
+  line-height: 1.35;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.source-authors { font-size: .88rem; margin-top: 4px; }
+.source-publication { font-size: .82rem; margin-top: 2px; }
+.source-external {
+  flex-shrink: 0;
+  font-size: .8rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.source-related { font-size: .8rem; margin-top: 6px; }
+.source-related a { text-decoration: none; }
+.source-external:hover, .source-related a:hover { text-decoration: underline; }
+.source-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.source-toggle {
+  font-size: .85rem;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+.source-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--panel);
+}
+@media (max-width: 480px) {
+  .source-heading { flex-wrap: wrap; gap: 4px 12px; }
+  .source-title { flex: 1 1 100%; }
+}
