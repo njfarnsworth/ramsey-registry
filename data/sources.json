@@ -2,327 +2,485 @@
   "radziszowski": {
     "short": "Radziszowski (2026)",
     "cite": "S. P. Radziszowski, Small Ramsey Numbers, Electronic Journal of Combinatorics, DS1.18 (2026).",
-    "url": "https://doi.org/10.37236/21"  
+    "url": "https://doi.org/10.37236/21",
+    "title": "Small Ramsey Numbers",
+    "authors": [
+      "Stanisław P. Radziszowski"
+    ],
+    "publication": "Electronic Journal of Combinatorics, DS1.18",
+    "type": "paper",
+    "year": 2026
   },
   "hales-jewett-1963": {
     "short": "Hales and Jewett (1963)",
-    "cite": "A. W. Hales and R. I. Jewett, Regularity and positional games, Transactions of the American Mathematical Society 106 (1963), 222–229."
+    "cite": "A. W. Hales and R. I. Jewett, Regularity and positional games, Transactions of the American Mathematical Society 106 (1963), 222–229.",
+    "title": "Regularity and positional games",
+    "authors": [
+      "Alfred W. Hales",
+      "Robert I. Jewett"
+    ],
+    "publication": "Transactions of the American Mathematical Society 106, 222–229",
+    "type": "paper",
+    "year": 1963,
+    "url": "https://doi.org/10.2307/1993764"
   },
   "hindman-tressler-2014": {
     "short": "Hindman and Tressler (2014)",
     "cite": "Hindman and Tressler, The first nontrivial Hales–Jewett number is four, Ars Combinatoria (2014).",
-    "url": "https://nhindman.us/research/hjnumb.pdf"
+    "url": "https://nhindman.us/research/hjnumb.pdf",
+    "title": "The first nontrivial Hales–Jewett number is four",
+    "authors": [
+      "Neil Hindman",
+      "Eric Tressler"
+    ],
+    "publication": "Ars Combinatoria 113, 385–390",
+    "type": "paper",
+    "year": 2014
   },
   "lavrov-2016": {
     "short": "Lavrov (2016)",
-    "cite": "M. Lavrov, An upper bound for the Hales–Jewett number HJ(4,2), SIAM Journal on Discrete Mathematics (2016)."
+    "cite": "M. Lavrov, An upper bound for the Hales–Jewett number HJ(4,2), SIAM Journal on Discrete Mathematics (2016).",
+    "title": "An upper bound for the Hales–Jewett number HJ(4,2)",
+    "authors": [
+      "Mikhail Lavrov"
+    ],
+    "publication": "SIAM Journal on Discrete Mathematics 30(2), 1333–1342",
+    "type": "paper",
+    "year": 2016,
+    "url": "https://doi.org/10.1137/15M1016485"
   },
- "conlon-2022": {
+  "conlon-2022": {
     "short": "Conlon (2022)",
     "cite": "D. Conlon, Monochromatic combinatorial lines of length three.",
-    "url": "https://www.its.caltech.edu/~dconlon/Hales-Jewett.pdf"
+    "url": "https://www.its.caltech.edu/~dconlon/Hales-Jewett.pdf",
+    "title": "Monochromatic combinatorial lines of length three",
+    "authors": [
+      "David Conlon"
+    ],
+    "publication": "",
+    "type": "paper",
+    "year": 2022
   },
   "conlon-farnsworth-robertson-2026": {
     "short": "Conlon, Farnsworth and Robertson (2026)",
-    "cite": "D. Conlon, N. Farnsworth and A. Robertson, On Hales–Jewett and Related Numbers, arXiv:2607.18111 (2026).",
-    "url": "https://arxiv.org/abs/2607.18111"
+    "cite": "N. Conlon, N. Farnsworth and A. Robertson, On Hales–Jewett and Related Numbers, arXiv:2607.18111 (2026).",
+    "url": "https://arxiv.org/abs/2607.18111",
+    "title": "On Hales–Jewett and Related Numbers",
+    "authors": [
+      "Nathan Conlon",
+      "Nayda Farnsworth",
+      "Aaron Robertson"
+    ],
+    "publication": "arXiv:2607.18111",
+    "type": "paper",
+    "year": 2026
   },
   "robertson-fundamentals": {
     "short": "Robertson (2021)",
     "cite": "A. Robertson, Fundamentals of Ramsey Theory, CRC Press, 2021.",
-    "url": "https://www.routledge.com/Fundamentals-of-Ramsey-Theory/Robertson/p/book/9781032018027"
+    "url": "https://www.routledge.com/Fundamentals-of-Ramsey-Theory/Robertson/p/book/9781032018027",
+    "title": "Fundamentals of Ramsey Theory",
+    "authors": [
+      "Aaron Robertson"
+    ],
+    "publication": "CRC Press",
+    "type": "book",
+    "year": 2021
   },
   "mouhib-halbeisen-2026": {
     "short": "Mouhib and Halbeisen (2026)",
     "cite": "Mouhib and Halbeisen, Improved Lower Bounds for the Hales–Jewett Numbers via Symmetric Colorings, arXiv:2606.22155 (2026).",
-    "url": "https://arxiv.org/abs/2606.22155"
+    "url": "https://arxiv.org/abs/2606.22155",
+    "title": "Improved Lower Bounds for the Hales–Jewett Numbers via Symmetric Colorings",
+    "authors": [
+      "Younes Mouhib",
+      "Lorenz Halbeisen"
+    ],
+    "publication": "arXiv:2606.22155",
+    "type": "paper",
+    "year": 2026
   },
   "mouhib-more-2026": {
     "short": "Mouhib (2026)",
     "cite": "Mouhib, More lower bounds for Hales–Jewett and van der Waerden numbers, arXiv:2611.22205 (2026).",
-    "url": "https://arxiv.org/abs/2611.22205"
+    "url": "https://arxiv.org/abs/2611.22205",
+    "title": "More lower bounds for Hales–Jewett and van der Waerden numbers",
+    "authors": [
+      "Younes Mouhib"
+    ],
+    "publication": "arXiv:2611.22205",
+    "type": "paper",
+    "year": 2026
   },
   "mouhib-upper-2026": {
     "short": "Mouhib (2026)",
     "cite": "Mouhib, Upper bounds and bracket ceilings for Hales–Jewett numbers, arXiv:2612.00469 (2026).",
-    "url": "https://arxiv.org/abs/2612.00469"
+    "url": "https://arxiv.org/abs/2612.00469",
+    "title": "Upper bounds and bracket ceilings for Hales–Jewett numbers: HJ(4,2) ≤ 134, HJ_sym(4,2) ≤ 48, and HJ(3,r) < r^(2^r)",
+    "authors": [
+      "Younes Mouhib"
+    ],
+    "publication": "arXiv:2612.00469",
+    "type": "paper",
+    "year": 2026
   },
   "baur-2026": {
     "short": "Baur (2026)",
     "cite": "Baur, An explicit ten-color certificate for the van der Waerden lower bound (2026).",
-    "url": "https://doi.org/10.5281/zenodo.23853961"
+    "url": "https://doi.org/10.5281/zenodo.23853961",
+    "title": "An explicit ten-color certificate for the van der Waerden lower bound",
+    "authors": [
+      "Baur"
+    ],
+    "publication": "Zenodo",
+    "type": "other",
+    "year": 2026
   },
   "kim-2026": {
     "short": "Kim (2026)",
     "cite": "Kim, Polychromatic blocks and explicit lower bounds for multicolour van der Waerden numbers, arXiv:2610.32000 (2026).",
-    "url": "https://arxiv.org/abs/2610.32000"
+    "url": "https://arxiv.org/abs/2610.32000",
+    "title": "Polychromatic blocks and explicit lower bounds for multicolour van der Waerden numbers",
+    "authors": [
+      "Seonbin Kim"
+    ],
+    "publication": "arXiv:2610.32000",
+    "type": "paper",
+    "year": 2026
   },
   "ramsey-gg": {
     "short": "Greenwood and Gleason (1955)",
-    "cite": "R. E. Greenwood and A. M. Gleason, Combinatorial Relations and Chromatic Graphs, Canadian Journal of Mathematics, 7 (1955), 1–7."
+    "cite": "R. E. Greenwood and A. M. Gleason, Combinatorial Relations and Chromatic Graphs, Canadian Journal of Mathematics, 7 (1955), 1–7.",
+    "type": "paper"
   },
   "ramsey-ka2": {
     "short": "Kalbfleisch (1966)",
-    "cite": "J. G. Kalbfleisch, Chromatic Graphs and Ramsey’s Theorem, Ph.D. thesis, University of Waterloo, January 1966."
+    "cite": "J. G. Kalbfleisch, Chromatic Graphs and Ramsey’s Theorem, Ph.D. thesis, University of Waterloo, January 1966.",
+    "type": "other"
   },
   "ramsey-gry": {
     "short": "Graver and Yackel (1968)",
-    "cite": "J. E. Graver and J. Yackel, Some Graph Theoretic Results Associated with Ramsey’s Theorem, Journal of Combinatorial Theory, 4 (1968), 125–175."
+    "cite": "J. E. Graver and J. Yackel, Some Graph Theoretic Results Associated with Ramsey’s Theorem, Journal of Combinatorial Theory, 4 (1968), 125–175.",
+    "type": "paper"
   },
   "ramsey-gr": {
     "short": "Grinstead and Roberts (1982)",
-    "cite": "C. Grinstead and S. Roberts, On the Ramsey Numbers R(3,8) and R(3,9), Journal of Combinatorial Theory, Series B, 33 (1982), 27–51."
+    "cite": "C. Grinstead and S. Roberts, On the Ramsey Numbers R(3,8) and R(3,9), Journal of Combinatorial Theory, Series B, 33 (1982), 27–51.",
+    "type": "paper"
   },
   "ramsey-mcz": {
     "short": "McKay and Zhang (1992)",
-    "cite": "B. D. McKay and Zhang Ke Min, The Value of the Ramsey Number R(3,8), Journal of Graph Theory, 16 (1992), 99–105."
+    "cite": "B. D. McKay and Zhang Ke Min, The Value of the Ramsey Number R(3,8), Journal of Graph Theory, 16 (1992), 99–105.",
+    "type": "paper"
   },
   "ramsey-ex5": {
     "short": "Exoo (1989)",
-    "cite": "G. Exoo, On Two Classical Ramsey Numbers of the Form R(3,n), SIAM Journal on Discrete Mathematics, 2 (1989), 488–490."
+    "cite": "G. Exoo, On Two Classical Ramsey Numbers of the Form R(3,n), SIAM Journal on Discrete Mathematics, 2 (1989), 488–490.",
+    "type": "paper"
   },
   "ramsey-ang1": {
     "short": "Angeltveit (2025)",
-    "cite": "V. Angeltveit, R(3,10) ≤ 41, Electronic Journal of Combinatorics, 32(4) (2025), P4.30."
+    "cite": "V. Angeltveit, R(3,10) ≤ 41, Electronic Journal of Combinatorics, 32(4) (2025), P4.30.",
+    "type": "paper"
   },
   "ramsey-ex20": {
     "short": "Exoo (2013)",
-    "cite": "G. Exoo, On Some Small Classical Ramsey Numbers, Electronic Journal of Combinatorics, 20(1) (2013), P68."
+    "cite": "G. Exoo, On Some Small Classical Ramsey Numbers, Electronic Journal of Combinatorics, 20(1) (2013), P68.",
+    "type": "paper"
   },
   "ramsey-goer1": {
     "short": "Goedgebeur and Radziszowski (2013)",
-    "cite": "J. Goedgebeur and S. P. Radziszowski, New Computational Upper Bounds for Ramsey Numbers R(3,k), Electronic Journal of Combinatorics, 20(1) (2013), P30."
+    "cite": "J. Goedgebeur and S. P. Radziszowski, New Computational Upper Bounds for Ramsey Numbers R(3,k), Electronic Journal of Combinatorics, 20(1) (2013), P30.",
+    "type": "paper"
   },
   "ramsey-kol1": {
     "short": "Kolodyazhny (2015)",
-    "cite": "M. Kolodyazhny, Novye Nizhnie Granitsy Chisel Ramseya R(3,12) i R(3,13) (in Russian), Matematicheskoye i Informacionnoe Modelirovanie, Tyumen, 14 (2015), 126–130."
+    "cite": "M. Kolodyazhny, Novye Nizhnie Granitsy Chisel Ramseya R(3,12) i R(3,13) (in Russian), Matematicheskoye i Informacionnoe Modelirovanie, Tyumen, 14 (2015), 126–130.",
+    "type": "paper"
   },
   "ramsey-les": {
     "short": "Lesser (2001)",
-    "cite": "A. Lesser, Theoretical and Computational Aspects of Ramsey Theory, Examensarbeten i Matematik, Matematiska Institutionen, Stockholms Universitet, 3 (2001)."
+    "cite": "A. Lesser, Theoretical and Computational Aspects of Ramsey Theory, Examensarbeten i Matematik, Matematiska Institutionen, Stockholms Universitet, 3 (2001).",
+    "type": "paper"
   },
   "ramsey-nart": {
     "short": "Nagda, Raghavan and Thakurta (2026)",
     "cite": "Ansh Nagda, Prabhakar Raghavan and Abhradeep Thakurta, Reinforced Generation of Combinatorial Structures: Ramsey Numbers, preprint, arXiv:2603.09172 (2026).",
-    "url": "https://arxiv.org/abs/2603.09172"
+    "url": "https://arxiv.org/abs/2603.09172",
+    "type": "paper"
   },
   "ramsey-kol2": {
     "short": "Kolodyazhny (2016)",
     "cite": "M. Kolodyazhny, personal communication and graph constructions (2016).",
-    "url": "http://aluarium.net/forum/wiki-article-17.html"
+    "url": "http://aluarium.net/forum/wiki-article-17.html",
+    "type": "other"
   },
   "ramsey-ka1": {
     "short": "Kalbfleisch (1965)",
-    "cite": "J. G. Kalbfleisch, Construction of Special Edge-Chromatic Graphs, Canadian Mathematical Bulletin, 8 (1965), 575–584."
+    "cite": "J. G. Kalbfleisch, Construction of Special Edge-Chromatic Graphs, Canadian Mathematical Bulletin, 8 (1965), 575–584.",
+    "type": "paper"
   },
   "ramsey-mr4": {
     "short": "McKay and Radziszowski (1995)",
-    "cite": "B. D. McKay and S. P. Radziszowski, R(4,5) = 25, Journal of Graph Theory, 19 (1995), 309–322."
+    "cite": "B. D. McKay and S. P. Radziszowski, R(4,5) = 25, Journal of Graph Theory, 19 (1995), 309–322.",
+    "type": "paper"
   },
   "ramsey-ex19": {
     "short": "Exoo (2012)",
-    "cite": "G. Exoo, On the Ramsey Number R(4,6), Electronic Journal of Combinatorics, 19(1) (2012), P66."
+    "cite": "G. Exoo, On the Ramsey Number R(4,6), Electronic Journal of Combinatorics, 19(1) (2012), P66.",
+    "type": "paper"
   },
   "ramsey-mr5": {
     "short": "McKay and Radziszowski (1997)",
-    "cite": "B. D. McKay and S. P. Radziszowski, Subgraph Counting Identities and Ramsey Numbers, Journal of Combinatorial Theory, Series B, 69 (1997), 193–209."
+    "cite": "B. D. McKay and S. P. Radziszowski, Subgraph Counting Identities and Ramsey Numbers, Journal of Combinatorial Theory, Series B, 69 (1997), 193–209.",
+    "type": "paper"
   },
   "ramsey-anm3": {
     "short": "Angeltveit and McKay (2024)",
-    "cite": "V. Angeltveit and B. D. McKay, personal communication (2024), reported in Radziszowski, Small Ramsey Numbers, revision 18."
+    "cite": "V. Angeltveit and B. D. McKay, personal communication (2024), reported in Radziszowski, Small Ramsey Numbers, revision 18.",
+    "type": "other"
   },
   "ramsey-ex3": {
     "short": "Exoo (1989)",
-    "cite": "G. Exoo, Applying Optimization Algorithm to Ramsey Problems, in Graph Theory, Combinatorics, Algorithms, and Applications, Y. Alavi (ed.), SIAM, Philadelphia (1989), 175–179."
+    "cite": "G. Exoo, Applying Optimization Algorithm to Ramsey Problems, in Graph Theory, Combinatorics, Algorithms, and Applications, Y. Alavi (ed.), SIAM, Philadelphia (1989), 175–179.",
+    "type": "paper"
   },
   "ramsey-mac": {
     "short": "Mackey (1994)",
-    "cite": "J. Mackey, Combinatorial Remedies, Ph.D. thesis, Department of Mathematics, University of Hawaii, 1994."
+    "cite": "J. Mackey, Combinatorial Remedies, Ph.D. thesis, Department of Mathematics, University of Hawaii, 1994.",
+    "type": "other"
   },
   "ramsey-ext": {
     "short": "Exoo and Tatarevic (2015)",
     "cite": "G. Exoo and M. Tatarevic, New Lower Bounds for 28 Classical Ramsey Numbers, Electronic Journal of Combinatorics, 22(3) (2015), P3.11.",
-    "url": "http://cs.indstate.edu/ge/RAMSEY/ExTa"
+    "url": "http://cs.indstate.edu/ge/RAMSEY/ExTa",
+    "type": "paper"
   },
   "ramsey-ex16": {
     "short": "Exoo (2005–2006)",
     "cite": "G. Exoo, Indiana State University, personal communication (2005–2006).",
-    "url": "http://cs.indstate.edu/ge/RAMSEY"
+    "url": "http://cs.indstate.edu/ge/RAMSEY",
+    "type": "other"
   },
   "ramsey-hakr1": {
     "short": "Harborth and Krause (2003)",
-    "cite": "H. Harborth and S. Krause, Ramsey Numbers for Circulant Colorings, Congressus Numerantium, 161 (2003), 139–150."
+    "cite": "H. Harborth and S. Krause, Ramsey Numbers for Circulant Colorings, Congressus Numerantium, 161 (2003), 139–150.",
+    "type": "paper"
   },
   "ramsey-spe4": {
     "short": "Spencer (1993–1994)",
-    "cite": "T. Spencer, University of Nebraska at Omaha, personal communication (1993), and Upper Bounds for Ramsey Numbers via Linear Programming, manuscript (1994)."
+    "cite": "T. Spencer, University of Nebraska at Omaha, personal communication (1993), and Upper Bounds for Ramsey Numbers via Linear Programming, manuscript (1994).",
+    "type": "other"
   },
   "ramsey-sull": {
     "short": "Su, Luo and Li (1998)",
-    "cite": "Su Wenlong, Luo Haipeng and Li Qiao, New Lower Bounds of Classical Ramsey Numbers R(4,12), R(5,11) and R(5,12), Chinese Science Bulletin, 43(6) (1998), 528."
+    "cite": "Su Wenlong, Luo Haipeng and Li Qiao, New Lower Bounds of Classical Ramsey Numbers R(4,12), R(5,11) and R(5,12), Chinese Science Bulletin, 43(6) (1998), 528.",
+    "type": "paper"
   },
   "ramsey-ex4": {
     "short": "Exoo (1989)",
-    "cite": "G. Exoo, A Lower Bound for R(5,5), Journal of Graph Theory, 13 (1989), 97–98."
+    "cite": "G. Exoo, A Lower Bound for R(5,5), Journal of Graph Theory, 13 (1989), 97–98.",
+    "type": "paper"
   },
   "ramsey-anm4": {
     "short": "Angeltveit and McKay (2026)",
-    "cite": "V. Angeltveit and B. D. McKay, R(5,5) ≤ 46, Journal of Graph Theory (2026), 1–11."
+    "cite": "V. Angeltveit and B. D. McKay, R(5,5) ≤ 46, Journal of Graph Theory (2026), 1–11.",
+    "type": "paper"
   },
   "ramsey-ex25": {
     "short": "Exoo (2023)",
-    "cite": "G. Exoo, A Lower Bound for R(5,6), manuscript, Indiana State University (2023)."
+    "cite": "G. Exoo, A Lower Bound for R(5,6), manuscript, Indiana State University (2023).",
+    "type": "paper"
   },
   "ramsey-hz1": {
     "short": "Huang and Zhang (1993)",
-    "cite": "Huang Yi Ru and Zhang Ke Min, A New Upper Bound Formula on Ramsey Numbers, Journal of Shanghai University, Natural Science, 7 (1993), 1–3."
+    "cite": "Huang Yi Ru and Zhang Ke Min, A New Upper Bound Formula on Ramsey Numbers, Journal of Shanghai University, Natural Science, 7 (1993), 1–3.",
+    "type": "paper"
   },
   "ramsey-caet": {
     "short": "Calkin, Erdős and Tovey (1997)",
-    "cite": "N. J. Calkin, P. Erdős and C. A. Tovey, New Ramsey Bounds from Cyclic Graphs of Prime Order, SIAM Journal on Discrete Mathematics, 10 (1997), 381–387."
+    "cite": "N. J. Calkin, P. Erdős and C. A. Tovey, New Ramsey Bounds from Cyclic Graphs of Prime Order, SIAM Journal on Discrete Mathematics, 10 (1997), 381–387.",
+    "type": "paper"
   },
   "ramsey-kuz": {
     "short": "Kuznetsov (2016)",
     "cite": "E. Kuznetsov, Computational Lower Limits on Small Ramsey Numbers, preprint, arXiv:1505.07186 (2016).",
-    "url": "https://arxiv.org/abs/1505.07186"
+    "url": "https://arxiv.org/abs/1505.07186",
+    "type": "paper"
   },
   "ramsey-hwsyzh": {
     "short": "Huang et al. (2007)",
-    "cite": "Huang Yi Ru, Wang Yuandi, Sheng Wancheng, Yang Jiansheng, Zhang Ke Min and Huang Jian, New Upper Bound Formulas with Parameters for Ramsey Numbers, Discrete Mathematics, 307 (2007), 760–763."
+    "cite": "Huang Yi Ru, Wang Yuandi, Sheng Wancheng, Yang Jiansheng, Zhang Ke Min and Huang Jian, New Upper Bound Formulas with Parameters for Ramsey Numbers, Discrete Mathematics, 307 (2007), 760–763.",
+    "type": "paper"
   },
   "ramsey-tat": {
     "short": "Tatarevic (2020)",
     "cite": "M. Tatarevic, personal communication and graph constructions for lower bounds on Ramsey numbers (2020).",
-    "url": "https://github.com/milostatarevic/ramsey-numbers/tree/master/graphs"
+    "url": "https://github.com/milostatarevic/ramsey-numbers/tree/master/graphs",
+    "type": "other"
   },
   "ramsey-math": {
     "short": "Mathon (1987)",
-    "cite": "R. Mathon, Lower Bounds for Ramsey Numbers and Association Schemes, Journal of Combinatorial Theory, Series B, 42 (1987), 122–127."
+    "cite": "R. Mathon, Lower Bounds for Ramsey Numbers and Association Schemes, Journal of Combinatorial Theory, Series B, 42 (1987), 122–127.",
+    "type": "paper"
   },
   "ramsey-hz2": {
     "short": "Huang and Zhang (1998)",
-    "cite": "Huang Yi Ru and Zhang Ke Min, An New Upper Bound Formula for Two Color Classical Ramsey Numbers, Journal of Combinatorial Mathematics and Combinatorial Computing, 28 (1998), 347–350."
+    "cite": "Huang Yi Ru and Zhang Ke Min, An New Upper Bound Formula for Two Color Classical Ramsey Numbers, Journal of Combinatorial Mathematics and Combinatorial Computing, 28 (1998), 347–350.",
+    "type": "paper"
   },
   "ramsey-xxer": {
     "short": "Xu, Xie, Exoo and Radziszowski (2004)",
-    "cite": "Xu Xiaodong, Xie Zheng, G. Exoo and S. P. Radziszowski, Constructive Lower Bounds on Classical Multicolor Ramsey Numbers, Electronic Journal of Combinatorics, 11(1) (2004), R35."
+    "cite": "Xu Xiaodong, Xie Zheng, G. Exoo and S. P. Radziszowski, Constructive Lower Bounds on Classical Multicolor Ramsey Numbers, Electronic Journal of Combinatorics, 11(1) (2004), R35.",
+    "type": "paper"
   },
   "ramsey-xsr2": {
     "short": "Xu, Shao and Radziszowski (2011)",
-    "cite": "Xiaodong Xu, Zehui Shao and S. P. Radziszowski, More Constructive Lower Bounds on Classical Ramsey Numbers, SIAM Journal on Discrete Mathematics, 25 (2011), 394–400."
+    "cite": "Xiaodong Xu, Zehui Shao and S. P. Radziszowski, More Constructive Lower Bounds on Classical Ramsey Numbers, SIAM Journal on Discrete Mathematics, 25 (2011), 394–400.",
+    "type": "paper"
   },
   "ramsey-xuxr": {
     "short": "Xu, Xie and Radziszowski (2004)",
-    "cite": "Xu Xiaodong, Xie Zheng and S. P. Radziszowski, A Constructive Approach for the Lower Bounds on the Ramsey Numbers R(s,t), Journal of Graph Theory, 47 (2004), 231–239."
+    "cite": "Xu Xiaodong, Xie Zheng and S. P. Radziszowski, A Constructive Approach for the Lower Bounds on the Ramsey Numbers R(s,t), Journal of Graph Theory, 47 (2004), 231–239.",
+    "type": "paper"
   },
   "ramsey-burr": {
     "short": "Burling and Reyner (1972)",
-    "cite": "J. P. Burling and S. W. Reyner, Some Lower Bounds of the Ramsey Numbers n(k,k), Journal of Combinatorial Theory, Series B, 13 (1972), 168–169."
+    "cite": "J. P. Burling and S. W. Reyner, Some Lower Bounds of the Ramsey Numbers n(k,k), Journal of Combinatorial Theory, Series B, 13 (1972), 168–169.",
+    "type": "paper"
   },
   "ramsey-ea1": {
     "short": "Elementary consequence",
     "cite": "Elementary combinatorial consequence of other results, as indicated by reference Ea1 in Radziszowski, Small Ramsey Numbers, revision 18.",
-    "url": "https://doi.org/10.37236/21"
+    "url": "https://doi.org/10.37236/21",
+    "type": "other"
   },
   "ramsey-shz1": {
     "short": "Shi and Zhang (2001)",
-    "cite": "Shi Ling Sheng and Zhang Ke Min, An Upper Bound Formula for Ramsey Numbers, manuscript (2001)."
+    "cite": "Shi Ling Sheng and Zhang Ke Min, An Upper Bound Formula for Ramsey Numbers, manuscript (2001).",
+    "type": "paper"
   },
   "ramsey-shi2": {
     "short": "Shi (2003)",
-    "cite": "Lingsheng Shi, Upper Bounds for Ramsey Numbers, Discrete Mathematics, 270 (2003), 251–265."
+    "cite": "Lingsheng Shi, Upper Bounds for Ramsey Numbers, Discrete Mathematics, 270 (2003), 251–265.",
+    "type": "paper"
   },
   "ramsey-ex21": {
     "short": "Exoo (2013)",
-    "cite": "G. Exoo, Ramsey Colorings from p-Groups, work in preparation (2013), reported in Radziszowski, Small Ramsey Numbers."
+    "cite": "G. Exoo, Ramsey Colorings from p-Groups, work in preparation (2013), reported in Radziszowski, Small Ramsey Numbers.",
+    "type": "other"
   },
   "ramsey-back3": {
     "short": "Backelin (2014)",
     "cite": "J. Backelin, Edge number report 1: state of the art estimates for n ≤ 43, preprint, arXiv:1410.1843 (2014).",
-    "url": "https://arxiv.org/abs/1410.1843"
+    "url": "https://arxiv.org/abs/1410.1843",
+    "type": "paper"
   },
   "ramsey-wwy1": {
     "short": "Wang, Wang and Yan (1994)",
-    "cite": "Wang Qingxian, Wang Gongben and Yan Shuda, A Search Algorithm And New Lower Bounds for Ramsey Numbers r(3,q), manuscript (1994)."
+    "cite": "Wang Qingxian, Wang Gongben and Yan Shuda, A Search Algorithm And New Lower Bounds for Ramsey Numbers r(3,q), manuscript (1994).",
+    "type": "paper"
   },
   "ramsey-back1": {
     "short": "Backelin (2000–2012)",
-    "cite": "J. Backelin, Contributions to a Ramsey Calculus, manuscript (2000–2012)."
+    "cite": "J. Backelin, Contributions to a Ramsey Calculus, manuscript (2000–2012).",
+    "type": "paper"
   },
   "ramsey-back4": {
     "short": "Backelin (2017)",
-    "cite": "J. Backelin, personal communication (2017), reported in Radziszowski, Small Ramsey Numbers."
+    "cite": "J. Backelin, personal communication (2017), reported in Radziszowski, Small Ramsey Numbers.",
+    "type": "other"
   },
   "ramsey-wslx2": {
     "short": "Wu, Su, Luo and Xu (2010)",
-    "cite": "Kang Wu, Wenlong Su, Haipeng Luo and Xiaodong Xu, A Generalization of Generalized Paley Graphs and New Lower Bounds for R(3,q), Electronic Journal of Combinatorics, 17 (2010), N25."
+    "cite": "Kang Wu, Wenlong Su, Haipeng Luo and Xiaodong Xu, A Generalization of Generalized Paley Graphs and New Lower Bounds for R(3,q), Electronic Journal of Combinatorics, 17 (2010), N25.",
+    "type": "paper"
   },
   "ramsey-back2": {
     "short": "Backelin (2013)",
-    "cite": "J. Backelin, personal communication (2013), reported in Radziszowski, Small Ramsey Numbers."
+    "cite": "J. Backelin, personal communication (2013), reported in Radziszowski, Small Ramsey Numbers.",
+    "type": "other"
   },
   "ramsey-xwcs": {
     "short": "Xu, Wu, Chen and Su (2011)",
-    "cite": "Chengzhang Xu, Kang Wu, Hong Chen and Wenlong Su, New Lower Bounds for Some Ramsey Numbers Based on Cyclic Graphs, work in preparation (2011)."
+    "cite": "Chengzhang Xu, Kang Wu, Hong Chen and Wenlong Su, New Lower Bounds for Some Ramsey Numbers Based on Cyclic Graphs, work in preparation (2011).",
+    "type": "other"
   },
   "ramsey-liawxs": {
     "short": "Liang, Wu, Xu and Su (2011)",
-    "cite": "Wenzhong Liang, Kang Wu, Xiaodong Xu and Wenlong Su, New Lower Bounds for Seven Classical Ramsey Numbers, work in preparation (2011)."
+    "cite": "Wenzhong Liang, Kang Wu, Xiaodong Xu and Wenlong Su, New Lower Bounds for Seven Classical Ramsey Numbers, work in preparation (2011).",
+    "type": "other"
   },
   "ramsey-slzl": {
     "short": "Su, Luo, Zhang and Li (1999)",
-    "cite": "Su Wenlong, Luo Haipeng, Zhang Zhengyou and Li Guiqing, New Lower Bounds of Fifteen Classical Ramsey Numbers, Australasian Journal of Combinatorics, 19 (1999), 91–99."
+    "cite": "Su Wenlong, Luo Haipeng, Zhang Zhengyou and Li Guiqing, New Lower Bounds of Fifteen Classical Ramsey Numbers, Australasian Journal of Combinatorics, 19 (1999), 91–99.",
+    "type": "paper"
   },
   "ramsey-linca": {
     "short": "Lindsay and Cain (2015)",
     "cite": "M. Lindsay and J. W. Cain, Improved Lower Bounds on the Classical Ramsey Numbers R(4,22) and R(4,25), preprint, arXiv:1510.06102 (2015).",
-    "url": "https://arxiv.org/abs/1510.06102"
+    "url": "https://arxiv.org/abs/1510.06102",
+    "type": "paper"
   },
   "ramsey-ihr": {
     "short": "Ihringer (2020)",
     "cite": "F. Ihringer, Two Small Improvements on Ramsey Numbers, unpublished report (2020).",
-    "url": "http://math.ihringer.org/publications.php"
+    "url": "http://math.ihringer.org/publications.php",
+    "type": "other"
   },
   "ramsey-slll": {
     "short": "Su, Luo, Li and Li (2002)",
-    "cite": "Su Wenlong, Luo Haipeng, Li Guiqing and Li Qiao, Lower Bounds of Ramsey Numbers Based on Cubic Residues, Discrete Mathematics, 250 (2002), 197–209."
+    "cite": "Su Wenlong, Luo Haipeng, Li Guiqing and Li Qiao, Lower Bounds of Ramsey Numbers Based on Cubic Residues, Discrete Mathematics, 250 (2002), 197–209.",
+    "type": "paper"
   },
   "ramsey-wslx1": {
     "short": "Wu, Su, Luo and Xu (2009)",
-    "cite": "Kang Wu, Wenlong Su, Haipeng Luo and Xiaodong Xu, New Lower Bound for Seven Classical Ramsey Numbers R(3,q), Applied Mathematics Letters, 22 (2009), 365–368."
+    "cite": "Kang Wu, Wenlong Su, Haipeng Luo and Xiaodong Xu, New Lower Bound for Seven Classical Ramsey Numbers R(3,q), Applied Mathematics Letters, 22 (2009), 365–368.",
+    "type": "paper"
   },
   "ramsey-fuls": {
     "short": "Furini, Ljubić and San Segundo (2021)",
     "cite": "F. Furini, I. Ljubić and P. San Segundo, New IP-based Lower Bounds for Small Ramsey Numbers Using Circulant Graphs, preprint (2021).",
-    "url": "https://www.researchgate.net/publication/354381524"
+    "url": "https://www.researchgate.net/publication/354381524",
+    "type": "paper"
   },
   "ramsey-lili": {
     "short": "Li and Li (2015)",
-    "cite": "Li Mingbo and Li Yusheng, Ramsey Numbers and Triangle-Free Cayley Graphs (in Chinese), Journal of Tongji University (Natural Science), Shanghai, 43(11) (2015), 1750–1752."
+    "cite": "Li Mingbo and Li Yusheng, Ramsey Numbers and Triangle-Free Cayley Graphs (in Chinese), Journal of Tongji University (Natural Science), Shanghai, 43(11) (2015), 1750–1752.",
+    "type": "paper"
   },
   "ramsey-liax": {
     "short": "Liang and Xu (2024)",
-    "cite": "Meilian Liang and Xiaodong Xu, Some New Lower Bounds for Ramsey Numbers R(3,k), work in preparation (2024)."
+    "cite": "Meilian Liang and Xiaodong Xu, Some New Lower Bounds for Ramsey Numbers R(3,k), work in preparation (2024).",
+    "type": "other"
   },
   "ramsey-jiltx2": {
     "short": "Jiang, Liang, Teng and Xu (2021)",
-    "cite": "Yu Jiang, Meilian Liang, Yanmei Teng and Xiaodong Xu, Random Cyclic Triangle-Free Graphs of Prime Order, Journal of Mathematics (2021), article ID 5595919."
+    "cite": "Yu Jiang, Meilian Liang, Yanmei Teng and Xiaodong Xu, Random Cyclic Triangle-Free Graphs of Prime Order, Journal of Mathematics (2021), article ID 5595919.",
+    "type": "paper"
   },
   "ramsey-lusl": {
     "short": "Luo, Su and Li (2002)",
-    "cite": "Luo Haipeng, Su Wenlong and Li Zhenchong, The Properties of Self-Complementary Graphs and New Lower Bounds for Diagonal Ramsey Numbers, Australasian Journal of Combinatorics, 25 (2002), 103–116."
+    "cite": "Luo Haipeng, Su Wenlong and Li Zhenchong, The Properties of Self-Complementary Graphs and New Lower Bounds for Diagonal Ramsey Numbers, Australasian Journal of Combinatorics, 25 (2002), 103–116.",
+    "type": "paper"
   },
   "ramsey-ex23": {
     "short": "Exoo (2017–2019)",
     "cite": "G. Exoo, Indiana State University, personal communication (2017–2019), and graph constructions for Ramsey numbers.",
-    "url": "http://cs.indstate.edu/ge/RAMSEY"
+    "url": "http://cs.indstate.edu/ge/RAMSEY",
+    "type": "other"
   },
   "ramsey-anm1": {
     "short": "Angeltveit and McKay (2018)",
-    "cite": "V. Angeltveit and B. D. McKay, R(5,5) ≤ 48, Journal of Graph Theory, 89 (2018), 5–13."
+    "cite": "V. Angeltveit and B. D. McKay, R(5,5) ≤ 48, Journal of Graph Theory, 89 (2018), 5–13.",
+    "type": "paper"
   },
   "vdw-construction": {
     "short": "van der Waerden construction",
-    "cite": "Lower bound obtained via the van der Waerden reduction; primary numerical certificate not yet verified."
+    "cite": "Lower bound obtained via the van der Waerden reduction; primary numerical certificate not yet verified.",
+    "title": "Van der Waerden construction",
+    "authors": [],
+    "publication": "Lower bound obtained via the van der Waerden reduction; primary numerical certificate not yet verified.",
+    "type": "other"
   }
 }
