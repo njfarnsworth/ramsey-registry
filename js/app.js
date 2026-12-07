@@ -272,7 +272,7 @@
         out.innerHTML =
           '<div class="home-grid">' +
           FAMS.map(f => {
-            const n = (f.entries || []).length;
+            const n = (f.entries || []).length + (f.rules || []).length;
             return `
               <a class="fam" href="#/f/${esc(f.id)}">
                 <h3>${esc(f.title)}</h3>
@@ -601,7 +601,7 @@
       pagination.hidden = !limited;
       pagination.innerHTML = limited ? `
         <span class="meta" role="status">Showing ${visible.length} of ${cards.length} entries</span>
-        <button type="button" class="btn" id="entry-toggle" aria-controls="fentries" aria-expanded="${expanded}">${expanded ? 'Show fewer' : 'Show all entries'}</button>` : '';
+        <button type="button" class="btn" id="entry-toggle" aria-controls="fentries" aria-expanded="${expanded}">${expanded ? 'Show less' : 'Show all entries'}</button>` : '';
       if (limited) {
         $('#entry-toggle').addEventListener('click', () => {
           expanded = !expanded;
