@@ -805,3 +805,46 @@ strong, b {
   .topbar .wrap { gap: 8px; }
   .topbar .links { gap: 16px; }
 }
+
+/* ---------- Entry list expansion ---------- */
+
+.entry-pagination .meta {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+#entry-toggle {
+  font-size: .85rem;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+#entry-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+/* ---------- Restore homepage header ---------- */
+
+body:has(#gq) .topbar .brand {
+  font-size: 2.25rem;
+}
+
+body:has(#gq) .topbar .wrap {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+body:has(#gq) .topbar .links {
+  gap: 18px;
+}
+
+body:has(#gq) .topbar .links a {
+  margin: 0;
+}
