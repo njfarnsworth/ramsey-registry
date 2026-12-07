@@ -537,6 +537,7 @@
       </div>
 
       <div id="fentries"></div>
+      <div id="entry-pagination" class="entry-pagination" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 20px" hidden></div>
 
       ${(f.tables || []).map(tableHtml).join('')}
       ${(f.notes || []).length ? `
@@ -558,6 +559,8 @@
       ` : ''}`;
 
     let st = '';
+    let expanded = false;
+    const entryLimit = 8;
     const setFilter = value => {
       st = value;
       view.querySelectorAll('.entry-filters button').forEach(button => {
@@ -590,7 +593,23 @@
           <div class="entry-body">Elementary result · ${lv('proved')}</div>
         </details>`);
       const cards = [...ruleCards, ...rows.map(([e,i]) => entryCard(e, 'e-' + i))];
-      out.innerHTML = cards.join('') || '<div class="slate">No entries found.</div>';
+      const limited = !q && !st && cards.length > entryLimit;
+      const visible = limited && !expanded ? cards.slice(0, entryLimit) : cards;
+      out.innerHTML = visible.join('') || '<div class="slate">No entries found.</div>';
+      const pagination = $('#entry-pagination');
+      pagination.style.display = limited ? 'flex' : 'none';
+      pagination.hidden = !limited;
+      pagination.innerHTML = limited ? `
+        <span class="meta" role="status">Showing ${visible.length} of ${cards.length} entries</span>
+        <button type="button" class="btn" id="entry-toggle" aria-controls="fentries" aria-expanded="${expanded}">${expanded ? 'Show fewer' : 'Show all entries'}</button>` : '';
+      if (limited) {
+        $('#entry-toggle').addEventListener('click', () => {
+          expanded = !expanded;
+          run();
+          $('#entry-toggle').focus({preventScroll: true});
+          if (!expanded) $('#entry-pagination').scrollIntoView({block: 'nearest'});
+        });
+      }
 
       typeset(out);
     };
@@ -615,6 +634,7 @@
 
         $('#fq').value = '';
         setFilter('');
+        expanded = true;
 
         run();
 
