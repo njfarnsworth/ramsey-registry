@@ -848,3 +848,9 @@ body:has(#gq) .topbar .links {
 body:has(#gq) .topbar .links a {
   margin: 0;
 }
+
+/* ---------- Hide family back link ---------- */
+
+#view > header > .back {
+  display: none;
+}
