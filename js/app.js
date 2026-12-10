@@ -232,10 +232,29 @@
       </div>`;
   }
 
+  function familySourceKeys(f) {
+    const refs = new Set();
+    function collect(x) {
+      if (typeof x === 'string') {
+        for (const m of x.matchAll(/\[\[([\w-]+)\]\]/g)) {
+          if (Object.hasOwn(SRC, m[1])) refs.add(m[1]);
+        }
+      } else if (x && typeof x === 'object') {
+        if (x.src && Object.hasOwn(SRC, x.src)) refs.add(x.src);
+        Object.values(x).forEach(collect);
+      }
+    }
+    [f.description, f.entries, f.rules, f.notes, f.general, f.tables].forEach(collect);
+    return refs;
+  }
+
   /* ---------- home ---------- */
 
   function viewHome() {
     document.title = SITE.title;
+    const entryCount = FAMS.reduce((n, f) => n + (f.entries || []).length + (f.rules || []).length, 0);
+    const referenceCount = new Set(FAMS.flatMap(f => [...familySourceKeys(f)])).size;
+    const count = n => n.toLocaleString('en-US');
 
     view.innerHTML = `
       <header>
@@ -243,6 +262,12 @@
         <p class="lede">${fmt(SITE.tagline || '')}</p>
       </header>
 
+      <dl class="registry-stats" aria-label="Registry statistics">
+        <div><dt>Mathematical ${FAMS.length === 1 ? 'family' : 'families'}</dt><dd>${count(FAMS.length)}</dd></div>
+        <div><dt>Recorded entries</dt><dd>${count(entryCount)}</dd></div>
+        <div><dt>References</dt><dd>${count(referenceCount)}</dd></div>
+      </dl>
+      <h2 class="browse-heading">Browse families</h2>
       <div class="tools">
         <input type="search"
                id="gq"
@@ -669,18 +694,7 @@
   function viewSources() {
     document.title = 'Sources · ' + SITE.title;
     const groups = FAMS.map(f => {
-      const refs = new Set();
-      function collect(x) {
-        if (typeof x === 'string') {
-          for (const m of x.matchAll(/\[\[([\w-]+)\]\]/g)) {
-            if (Object.hasOwn(SRC, m[1])) refs.add(m[1]);
-          }
-        } else if (x && typeof x === 'object') {
-          if (x.src && Object.hasOwn(SRC, x.src)) refs.add(x.src);
-          Object.values(x).forEach(collect);
-        }
-      }
-      [f.description, f.entries, f.rules, f.notes, f.general, f.tables].forEach(collect);
+      const refs = familySourceKeys(f);
       const key = k => (SRC[k].short || SRC[k].cite || '').replace(/^(?:[A-Z]\.\s*)+/, '');
       const sorted = [...refs].sort((a,b) => key(a).localeCompare(key(b)));
       return {f, sorted};
