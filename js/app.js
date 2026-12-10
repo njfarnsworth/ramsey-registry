@@ -713,7 +713,7 @@
       <div id="source-results"></div>`;
     let filter = '';
     const expanded = new Set();
-    const collapsed = new Set();
+    const collapsed = new Set(groups.map((_, index) => index));
     const limit = 8;
     const kind = s => ['paper','book'].includes(s.type) ? s.type : 'other';
     const authors = s => Array.isArray(s.authors) ? s.authors.join(', ') : (s.authors || '');
@@ -736,8 +736,6 @@
           <summary>${esc(f.title)} <span class="meta">(${rows.length})</span></summary>
           <div class="source-list" id="source-list-${index}">${visible.map(([k,related]) => {
             const source = SRC[k];
-            const links = [...related.values()].map(({label,target}) => target
-              ? `<a href="${esc(base + '/' + encodeURIComponent(target))}">${fmt(label)}</a>` : fmt(label));
             const structured = !!source.title;
             const publication = [source.publication,source.year].filter(Boolean).join(' · ');
             const url = /^https?:\/\//i.test(source.url || '') ? source.url : '';
@@ -746,7 +744,6 @@
                 ${url ? `<a class="source-external" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${kind(source)==='paper'?'View paper':kind(source)==='book'?'View book':'View source'} ↗</a>` : ''}</div>
               ${structured && authors(source) ? `<div class="source-authors meta">${esc(authors(source))}</div>` : ''}
               ${structured && publication ? `<div class="source-publication meta">${fmt(publication)}</div>` : ''}
-              ${links.length ? `<div class="source-related meta">Related: ${links.join(' · ')}</div>` : ''}
             </article>`;
           }).join('')}</div>
           ${limited ? `<div class="entry-pagination source-pagination"><span class="meta" role="status">Showing ${visible.length} of ${rows.length} sources</span><button type="button" class="btn source-toggle" data-group="${index}" aria-controls="source-list-${index}" aria-expanded="${all}">${all?'Show less':'Show all sources'}</button></div>` : ''}
