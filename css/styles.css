@@ -942,3 +942,7 @@ body:has(#gq) .topbar .brand {
   .registry-stats { gap: 12px 22px; }
   .registry-stats dd { font-size: 1.4rem; }
 }
+
+#view:has(#cf) > header > h1 {
+  font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+}
