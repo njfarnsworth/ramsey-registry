@@ -501,6 +501,88 @@ def check_tables(tables, fid):
         )
 
 
+# ---------- Elementary rules ----------
+
+def check_rules(rules, fid, grid, entries):
+    if not isinstance(rules, list):
+        error(f"{fid}: rules must be an array")
+        return
+    names = set()
+    if grid:
+        names.update((grid['rowParam'], grid['colParam']))
+    else:
+        for entry in entries:
+            if isinstance(entry, dict) and isinstance(entry.get('params'), dict):
+                names.update(entry['params'])
+    valid = []
+    for i, rule in enumerate(rules, 1):
+        where = f"{fid}/rules/{i}"
+        if not isinstance(rule, dict):
+            error(f"{where}: invalid rule")
+            continue
+        when = rule.get('when')
+        if not isinstance(when, dict) or not when or any(
+            k not in names or type(v) is not int or v < 1 for k, v in when.items()
+        ):
+            error(f"{where}: invalid rule conditions")
+            continue
+        if ('value' in rule) == ('valueParam' in rule):
+            error(f"{where}: specify exactly one of value or valueParam")
+            continue
+        if 'value' in rule:
+            if integer(rule['value']) is None or integer(rule['value']) < 1:
+                error(f"{where}: rule value must be a positive integer")
+                continue
+        elif not isinstance(rule['valueParam'], str) or rule['valueParam'] not in names:
+            error(f"{where}: unknown valueParam")
+            continue
+        if rule.get('src'):
+            check_source(where, rule['src'])
+        for field in ('label', 'notes'):
+            check_inline_sources(where, rule.get(field, ''))
+        valid.append((i, rule))
+
+    def expression(rule, fixed):
+        if 'value' in rule:
+            return integer(rule['value'])
+        return fixed.get(rule['valueParam'], rule['valueParam'])
+
+    # Check all positive integer parameters, not just displayed grid cells.
+    for j, (i, a) in enumerate(valid):
+        for k, b in valid[j+1:]:
+            if any(p in b['when'] and b['when'][p] != v for p, v in a['when'].items()):
+                continue
+            fixed = {**a['when'], **b['when']}
+            if expression(a, fixed) != expression(b, fixed):
+                error(f"{fid}: rules {i} and {k} can contradict each other")
+
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get('params'), dict):
+            continue
+        params = dict(entry['params'])
+        if grid and grid.get('symmetric'):
+            r, c = grid['rowParam'], grid['colParam']
+            if type(params.get(r)) is int and type(params.get(c)) is int and params[r] < params[c]:
+                params[r], params[c] = params[c], params[r]
+        for i, rule in valid:
+            if not all(params.get(p) == v for p, v in rule['when'].items()):
+                continue
+            value = expression(rule, params)
+            if type(value) is not int:
+                error(f"{fid}/{entry.get('id')}: cannot evaluate rule {i}")
+                continue
+            for side in ('lower', 'upper'):
+                bound = entry.get(side)
+                if not isinstance(bound, dict):
+                    continue
+                n = integer(bound.get('value'))
+                exact = entry.get('status') == 'exact'
+                if n is None:
+                    warn(f"{fid}/{entry.get('id')}: symbolic {side} not checked against rule {i}")
+                elif (exact and n != value) or (side == 'lower' and n > value) or (side == 'upper' and n < value):
+                    error(f"{fid}/{entry.get('id')}: {side} contradicts rule {i} (value {value})")
+
+
 # ---------- Family validation ----------
 
 def check_family(family, filename):
@@ -528,6 +610,8 @@ def check_family(family, filename):
     if not isinstance(entries, list):
         error(f"{fid}: entries must be an array")
         entries = []
+
+    check_rules(family.get("rules", []), fid, grid, entries)
 
     ids = set()
     positions = set()
