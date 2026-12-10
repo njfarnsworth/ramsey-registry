@@ -669,36 +669,21 @@
   function viewSources() {
     document.title = 'Sources · ' + SITE.title;
     const groups = FAMS.map(f => {
-      const refs = new Map();
-      const base = '#/f/' + encodeURIComponent(f.id);
-      function collect(obj, label, target) {
-        const keys = new Set();
-        function walk(x) {
-          if (typeof x === 'string') {
-            for (const m of x.matchAll(/\[\[([\w-]+)\]\]/g)) keys.add(m[1]);
-          } else if (x && typeof x === 'object') {
-            if (x.src) keys.add(x.src);
-            Object.values(x).forEach(walk);
+      const refs = new Set();
+      function collect(x) {
+        if (typeof x === 'string') {
+          for (const m of x.matchAll(/\[\[([\w-]+)\]\]/g)) {
+            if (Object.hasOwn(SRC, m[1])) refs.add(m[1]);
           }
-        }
-        walk(obj);
-        for (const k of keys) {
-          if (!Object.hasOwn(SRC, k)) continue;
-          if (!refs.has(k)) refs.set(k, new Map());
-          if (label) refs.get(k).set(target || label, {label, target});
+        } else if (x && typeof x === 'object') {
+          if (x.src && Object.hasOwn(SRC, x.src)) refs.add(x.src);
+          Object.values(x).forEach(collect);
         }
       }
-      collect(f.description);
-      (f.entries || []).forEach((e,i) => collect(e, '$' + e.id + '$', 'e-' + i));
-      (f.rules || []).forEach((r,i) => collect(r, r.label || 'Elementary identity', 'rule-' + i));
-      (f.notes || []).forEach(n => collect(n, n.title, 'note-' + n.id));
-      (f.general || []).forEach(g => collect(g, g.id));
-      (f.tables || []).forEach(t => collect(t, t.title));
-      const sorted = [...refs].sort(([a],[b]) => {
-        const key = k => (SRC[k].short || SRC[k].cite || '').replace(/^(?:[A-Z]\.\s*)+/, '');
-        return key(a).localeCompare(key(b));
-      });
-      return {f, base, sorted};
+      [f.description, f.entries, f.rules, f.notes, f.general, f.tables].forEach(collect);
+      const key = k => (SRC[k].short || SRC[k].cite || '').replace(/^(?:[A-Z]\.\s*)+/, '');
+      const sorted = [...refs].sort((a,b) => key(a).localeCompare(key(b)));
+      return {f, sorted};
     });
     view.innerHTML = `
       <header class="sources-header"><h1>Sources</h1>
@@ -706,42 +691,37 @@
       </header>
       <div class="tools">
         <input type="search" id="sq" placeholder="Search by author, title, or year…" aria-label="Search sources">
-        <div class="entry-filters" role="group" aria-label="Source type">
-          ${[['','All'],['paper','Papers'],['book','Books'],['other','Other']].map(([value,label]) => `<button type="button" data-filter="${value}" aria-pressed="${!value}">${label}</button>`).join('')}
-        </div>
       </div>
       <div id="source-results"></div>`;
-    let filter = '';
     const expanded = new Set();
     const collapsed = new Set(groups.map((_, index) => index));
     const limit = 8;
-    const kind = s => ['paper','book'].includes(s.type) ? s.type : 'other';
     const authors = s => Array.isArray(s.authors) ? s.authors.join(', ') : (s.authors || '');
     const normalize = s => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
     const run = () => {
       const q = normalize($('#sq').value.trim());
       const out = $('#source-results');
       clearMath(out);
-      out.innerHTML = groups.map(({f,base,sorted}, index) => {
-        const rows = sorted.filter(([k]) => {
+      out.innerHTML = groups.map(({f,sorted}, index) => {
+        const rows = sorted.filter(k => {
           const s = SRC[k];
           const haystack = normalize([s.short,s.cite,s.title,authors(s),s.year,s.publication].join(' '));
-          return (!filter || kind(s) === filter) && q.split(/\s+/).every(word => haystack.includes(word));
+          return q.split(/\s+/).every(word => haystack.includes(word));
         });
         if (!rows.length) return '';
-        const limited = !q && !filter && rows.length > limit;
+        const limited = !q && rows.length > limit;
         const all = expanded.has(index);
         const visible = limited && !all ? rows.slice(0,limit) : rows;
-        return `<details class="grid-panel source-family" data-group="${index}" ${q || filter || !collapsed.has(index) ? 'open' : ''}>
+        return `<details class="grid-panel source-family" data-group="${index}" ${q || !collapsed.has(index) ? 'open' : ''}>
           <summary>${esc(f.title)} <span class="meta">(${rows.length})</span></summary>
-          <div class="source-list" id="source-list-${index}">${visible.map(([k,related]) => {
+          <div class="source-list" id="source-list-${index}">${visible.map(k => {
             const source = SRC[k];
             const structured = !!source.title;
             const publication = [source.publication,source.year].filter(Boolean).join(' · ');
             const url = /^https?:\/\//i.test(source.url || '') ? source.url : '';
             return `<article class="source-record">
               <div class="source-heading"><div class="source-title">${fmt(source.title || source.cite || source.short)}</div>
-                ${url ? `<a class="source-external" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${kind(source)==='paper'?'View paper':kind(source)==='book'?'View book':'View source'} ↗</a>` : ''}</div>
+                ${url ? `<a class="source-external" href="${esc(url)}" target="_blank" rel="noopener noreferrer">View source ↗</a>` : ''}</div>
               ${structured && authors(source) ? `<div class="source-authors meta">${esc(authors(source))}</div>` : ''}
               ${structured && publication ? `<div class="source-publication meta">${fmt(publication)}</div>` : ''}
             </article>`;
@@ -768,13 +748,6 @@
       typeset(out);
     };
     $('#sq').addEventListener('input', run);
-    view.querySelectorAll('.entry-filters button').forEach(button => {
-      button.addEventListener('click', () => {
-        filter = button.dataset.filter;
-        view.querySelectorAll('.entry-filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-        run();
-      });
-    });
     run();
   }
 
