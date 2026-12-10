@@ -827,26 +827,17 @@ strong, b {
   background: var(--panel);
 }
 
-/* ---------- Restore homepage header ---------- */
+/* ---------- Homepage emphasis and active navigation ---------- */
 
 body:has(#gq) .topbar .brand {
-  font-size: 2.25rem;
+  font-size: clamp(1.65rem, 4.5vw, 2.25rem);
 }
 
-body:has(#gq) .topbar .wrap {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding-top: 12px;
-  padding-bottom: 12px;
-}
-
-body:has(#gq) .topbar .links {
-  gap: 18px;
-}
-
-body:has(#gq) .topbar .links a {
-  margin: 0;
+.topbar .links a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
 }
 
 /* ---------- Hide family back link ---------- */
