@@ -921,3 +921,24 @@ body:has(#gq) .topbar .brand {
   .source-heading { flex-wrap: wrap; gap: 4px 12px; }
   .source-title { flex: 1 1 100%; }
 }
+/* ---------- Homepage statistics ---------- */
+.registry-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin: 8px 0 0;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.registry-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.registry-stats dt { color: var(--muted); font-size: .85rem; }
+.registry-stats dd { margin: 0; font-size: 1.65rem; line-height: 1.2; }
+.browse-heading { margin: 22px 0 8px; }
+@media (max-width: 480px) {
+  .registry-stats { gap: 12px 22px; }
+  .registry-stats dd { font-size: 1.4rem; }
+}
