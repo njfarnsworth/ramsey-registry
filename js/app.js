@@ -1014,6 +1014,18 @@
     const f = FAMS.find(x => x.id === b);
     clearMath(view);
 
+    // Family pages belong to the Browse section.
+    const activeNav = a === 'sources' || a === 'contribute'
+      ? '#/' + a
+      : '#/';
+    document.querySelectorAll('.topbar .links a').forEach(link => {
+      if (link.getAttribute('href') === activeNav) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+
     if (a === 'f' && f) {
       viewFamily(f, target ? decodeURIComponent(target) : null);
     } else if (a === 'sources') {
